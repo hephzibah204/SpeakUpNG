@@ -11,7 +11,7 @@ export const INEC_2027_RIVERS_SOURCE_URL =
 export const INEC_2027_RIVERS_GOVERNORSHIP = [
   { party_code: 'A', party: 'Accord', candidate_name: 'Chibuzor Israel Rain', running_mate: 'Joy Jebba Davies Ikubogh' },
   { party_code: 'AAC', party: 'African Action Congress', candidate_name: 'Ivy West', running_mate: 'Ezekiel Ijendu Eletuo' },
-  { party_code: 'ADC', party: 'African Democratic Congress', candidate_name: 'Gabriel Pidomson', running_mate: 'David Amapakaye Okumgba' },
+  { party_code: 'ADC', party: 'African Democratic Congress', candidate_name: 'Gabriel Baritulem Pidomson', running_mate: 'David Amapakaye Okumgba' },
   { party_code: 'ADP', party: 'Action Democratic Party', candidate_name: 'Anyanate Angel Lawson', running_mate: 'Ibrahim Nyekachi Orlu' },
   { party_code: 'APC', party: 'All Progressives Congress', candidate_name: 'Kingsley Ogundu Chinda', running_mate: 'Major Miakiapuye Jack' },
   { party_code: 'APGA', party: 'All Progressives Grand Alliance', candidate_name: 'Omangima Idoniboye-Obu', running_mate: 'Geraldine John-Woke' },

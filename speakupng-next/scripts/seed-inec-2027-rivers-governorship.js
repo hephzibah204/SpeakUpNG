@@ -13,7 +13,7 @@ const SOURCE_URL = 'https://www.inecnigeria.org/documents/uploads/2026/10/81d476
 const CANDIDATES = [
   ['A','Accord','Chibuzor Israel Rain','Joy Jebba Davies Ikubogh'],
   ['AAC','African Action Congress','Ivy West','Ezekiel Ijendu Eletuo'],
-  ['ADC','African Democratic Congress','Gabriel Pidomson','David Amapakaye Okumgba'],
+  ['ADC','African Democratic Congress','Gabriel Baritulem Pidomson','David Amapakaye Okumgba'],
   ['ADP','Action Democratic Party','Anyanate Angel Lawson','Ibrahim Nyekachi Orlu'],
   ['APC','All Progressives Congress','Kingsley Ogundu Chinda','Major Miakiapuye Jack'],
   ['APGA','All Progressives Grand Alliance','Omangima Idoniboye-Obu','Geraldine John-Woke'],
