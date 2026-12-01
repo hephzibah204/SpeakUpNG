@@ -16,6 +16,7 @@ export function normalizeParty(partyInput?: string, partyCodeInput?: string): st
   if (code) {
     if (code.includes('APC')) return 'APC';
     if (code.includes('PDP')) return 'PDP';
+    if (code.includes('ZLP')) return 'ZLP';
     if (code.includes('LP')) return 'LP';
     if (code.includes('NNPP')) return 'NNPP';
     if (code.includes('ADC')) return 'ADC';
@@ -28,7 +29,6 @@ export function normalizeParty(partyInput?: string, partyCodeInput?: string): st
     if (code.includes('APM')) return 'APM';
     if (code.includes('YP')) return 'YP';
     if (code.includes('ACC')) return 'ACC';
-    if (code.includes('ZLP')) return 'ZLP';
     if (code.includes('NRM')) return 'NRM';
     if (code.includes('NDP')) return 'NDP';
     if (code.includes('DLA')) return 'DLA';
@@ -42,6 +42,7 @@ export function normalizeParty(partyInput?: string, partyCodeInput?: string): st
   const p = (partyInput || '').toLowerCase();
   if (p.includes('all progressives congress') || p.includes('apc')) return 'APC';
   if (p.includes('peoples democratic') || p.includes('pdp')) return 'PDP';
+  if (p.includes('zenith labour')) return 'ZLP';
   if (p.includes('labour party') || p.includes('lp')) return 'LP';
   if (p.includes('new nigeria') || p.includes('nnpp')) return 'NNPP';
   if (p.includes('african democratic') || p.includes('adc')) return 'ADC';
@@ -61,7 +62,6 @@ export function normalizeParty(partyInput?: string, partyCodeInput?: string): st
   if (p.includes('democratic leadership')) return 'DLA';
   if (p.includes('national democratic party')) return 'NDP';
   if (p.includes('national rescue')) return 'NRM';
-  if (p.includes('zenith labour')) return 'ZLP';
   return 'OTHER';
 }
 
@@ -87,19 +87,48 @@ export function getPartyColorHex(party?: string, partyCode?: string): string {
 }
 
 /**
- * Party colour badge — NOT the official party logo.
+ * Party logos: the files in PARTY_LOGOS are the parties' real logos,
+ * downloaded 2026-12-01 from INEC's own political parties page
+ * (inecnigeria.org/parties), which hosts each registered party's logo.
+ * They are stored locally under public/images/parties/<CODE>.<ext>.
  *
- * The previous version hand-drew simplified broom / umbrella / family /
- * basket / handshake / horse symbols and labelled them "Authentic" and
- * "official". They were not the parties' real logos, so those invented
- * symbols were removed on 2026-12-01.
+ * History: an earlier version hand-drew simplified broom / umbrella /
+ * family / basket / handshake / horse symbols and labelled them
+ * "Authentic" and "official". They were not the real logos, so they
+ * were removed. Never redraw a logo and call it official.
  *
- * This component now renders only the party's colours as stripes, with
- * the party code shown beside it in PartyFlag. To show real logos, add
- * verified logo image files (from INEC / the parties) under
- * public/images/parties/<CODE>.png and render those instead — do not
- * redraw a logo in SVG and call it official.
+ * Accord (A) has no logo file on INEC's page, so it — and any unknown
+ * party — falls back to the party-colours stripe badge, which is
+ * labelled as colours, not a logo.
  */
+const PARTY_LOGOS: Record<string, string> = {
+  AA: '/images/parties/AA.jpg',
+  AAC: '/images/parties/AAC.jpg',
+  ADC: '/images/parties/ADC.jpg',
+  ADP: '/images/parties/ADP.png',
+  APC: '/images/parties/APC.jpg',
+  APGA: '/images/parties/APGA.jpg',
+  APM: '/images/parties/APM.jpg',
+  APP: '/images/parties/APP.png',
+  BP: '/images/parties/BP.jpg',
+  DLA: '/images/parties/DLA.jpg',
+  LP: '/images/parties/LP.jpg',
+  NDC: '/images/parties/NDC.jpg',
+  NDP: '/images/parties/NDP.jpg',
+  NNPP: '/images/parties/NNPP.jpg',
+  NRM: '/images/parties/NRM.png',
+  PDP: '/images/parties/PDP.png',
+  PRP: '/images/parties/PRP.png',
+  SDP: '/images/parties/SDP.png',
+  YP: '/images/parties/YP.png',
+  YPP: '/images/parties/YPP.jpg',
+  ZLP: '/images/parties/ZLP.jpg',
+};
+
+export function getPartyLogoSrc(party?: string, partyCode?: string): string | null {
+  const code = normalizeParty(party, partyCode);
+  return PARTY_LOGOS[code] || null;
+}
 const PARTY_STRIPES: Record<string, string[]> = {
   APC: ['#008751', '#ffffff', '#0077c8'],
   PDP: ['#008751', '#ffffff', '#d63031'],
@@ -126,6 +155,18 @@ const PARTY_STRIPES: Record<string, string[]> = {
 
 export function PartyFlagSvg({ partyCode, className = 'w-6 h-4' }: { partyCode: string; className?: string }) {
   const code = partyCode.toUpperCase();
+  const logo = PARTY_LOGOS[code];
+  if (logo) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img
+        src={logo}
+        alt={`${code} party logo`}
+        className={`${className} rounded-sm overflow-hidden border border-white/20 shadow-sm flex-shrink-0 object-contain bg-white`}
+        loading="lazy"
+      />
+    );
+  }
   const stripes = PARTY_STRIPES[code] || ['#008751', '#ffffff', '#008751'];
   const w = 36 / stripes.length;
   return (
