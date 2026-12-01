@@ -166,6 +166,7 @@ export async function GET(request: Request) {
       }
       const xml = await res.text();
       const items = parseFeed(xml)
+        .filter((i) => !/\/(promoted|sponsored)\//i.test(i.url))
         .filter((i) => isRelevant(i))
         .filter((i) => !i.published_at || now - i.published_at.getTime() < MAX_AGE_MS)
         .slice(0, MAX_PER_FEED);
