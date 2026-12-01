@@ -1,16 +1,23 @@
 /**
- * Seeds 2027 Nigerian presidential candidates confirmed as party flagbearers
- * via party primaries (per BBC Pidgin reporting, 31 May 2026). Note: INEC's
- * own final consolidated candidate list has NOT been published yet — these
- * are party-level nominees, not an official INEC clearance list. Two
- * parties (PDP, Labour Party) have unresolved internal leadership disputes
- * and each has produced two rival faction candidates.
+ * Seeds 2027 Nigerian presidential candidates from INEC's FINAL LIST.
  *
- * Source:
- *   https://www.bbc.com/pidgin/articles/cx21z3g9d3qo
- *   "Nigerian political parties wey don announce dia presidential
- *   candidates for 2027 general elections" — Adesola Abisoye, BBC News
- *   Pidgin, 31 May 2026.
+ * Source (authoritative):
+ *   https://www.inecnigeria.org/documents/uploads/2026/10/b5af9099-864c-4d5e-924d-e1a2c771c529-final-list-presidential.pdf
+ *   Signed: Rose Oriaran-Anthony, Secretary, INEC.
+ *
+ * This replaces the previous seed, which was based on a BBC Pidgin
+ * party-announcement report (31 May 2026) from BEFORE the INEC final
+ * list existed. That seed was outdated: it listed rival faction
+ * candidates for PDP (Goodluck Jonathan) and LP (two entries), Peter
+ * Obi-era assumptions, a wrong YPP candidate (Anita Zugwai-Chukwu),
+ * missing running mates, and omitted AA, ADP, APP, BP, DLA, NDP,
+ * NRM and ZLP entirely.
+ *
+ * SN 1 in the INEC PDF is marked "COURT ORDER" and was not legible —
+ * it is deliberately not seeded. Do not invent it.
+ *
+ * Where news summaries differ from the INEC PDF, the PDF wins.
+ * Example: PRP running mate = Mohammed Sule (INEC), not Kabiru Rabiu.
  *
  *   npm run db:candidates
  */
@@ -22,25 +29,32 @@ const sql = createPool({
   connectionString: process.env.POSTGRES_URL || process.env.evote_POSTGRES_URL,
 });
 
-const SOURCE_URL = 'https://www.bbc.com/pidgin/articles/cx21z3g9d3qo';
+const SOURCE_URL = 'https://www.inecnigeria.org/documents/uploads/2026/10/b5af9099-864c-4d5e-924d-e1a2c771c529-final-list-presidential.pdf';
 
+// Keep in sync with lib/inec-2027-presidential.ts
 const CANDIDATES_2027 = [
-  { name: 'Bola Tinubu', party: 'All Progressives Congress', party_code: 'APC', running_mate: 'Kashim Shettima (unconfirmed for 2027)' },
-  { name: 'Atiku Abubakar', party: 'African Democratic Congress', party_code: 'ADC', running_mate: null },
-  { name: 'Peter Obi', party: 'Nigeria Democratic Congress', party_code: 'NDC', running_mate: 'Rabiu Kwankwaso' },
-  { name: 'Anita Zugwai-Chukwu', party: 'Young Progressives Party', party_code: 'YPP', running_mate: null },
-  { name: 'Seyi Makinde', party: 'Allied Peoples Movement', party_code: 'APM', running_mate: null },
-  { name: 'Kennedy Ahanotu', party: 'Labour Party (Abure faction)', party_code: 'LP', running_mate: null },
-  { name: 'Chibuzo Okereke', party: 'Labour Party (Usman faction)', party_code: 'LP', running_mate: null },
-  { name: 'Sandy Onor', party: 'Peoples Democratic Party (Wike-backed faction)', party_code: 'PDP', running_mate: null },
-  { name: 'Goodluck Jonathan', party: 'Peoples Democratic Party (rival faction)', party_code: 'PDP', running_mate: null },
-  { name: 'Omoyele Sowore', party: 'African Action Congress', party_code: 'AAC', running_mate: null },
-  { name: 'Adewole Adebayo', party: 'Social Democratic Party', party_code: 'SDP', running_mate: null },
-  { name: 'Donald Duke', party: "People's Redemption Party", party_code: 'PRP', running_mate: null },
+  { name: 'Rufai Adekunle Omo-Aje', party: 'Action Alliance', party_code: 'AA', running_mate: 'Shehu Hussaini' },
+  { name: 'Omoyele Sowore', party: 'African Action Congress', party_code: 'AAC', running_mate: 'Haruna Garba Magashi' },
+  { name: 'Atiku Abubakar', party: 'African Democratic Congress', party_code: 'ADC', running_mate: 'Chibuike Rotimi Amaechi' },
+  { name: 'Aliyu Abbas-Bin', party: 'Action Democratic Party', party_code: 'ADP', running_mate: 'Chinazam Ike' },
+  { name: 'Bola Ahmed Tinubu', party: 'All Progressives Congress', party_code: 'APC', running_mate: 'Kashim Shettima' },
+  { name: 'Oluseyi Abiodun Makinde', party: 'Allied Peoples Movement', party_code: 'APM', running_mate: 'Musa Lawal Daura' },
+  { name: 'Kabiru Yusuf', party: 'Action Peoples Party', party_code: 'APP', running_mate: 'Peace Egobia Ofordile' },
+  { name: 'Sunday Adenuga', party: 'Boot Party', party_code: 'BP', running_mate: 'Usman Turaki Mustapha' },
+  { name: 'Moses Olusoji Adebisi', party: 'Democratic Leadership Alliance', party_code: 'DLA', running_mate: 'Nafisat Usaku Abubakar' },
+  { name: 'Sunday Chibuzo Okereke', party: 'Labour Party', party_code: 'LP', running_mate: 'Hajja Bintu Konto' },
+  { name: 'Peter Gregory Obi', party: 'Nigeria Democratic Congress', party_code: 'NDC', running_mate: 'Musa Mohammed Rabiu Kwankwaso' },
+  { name: 'Ada Elizabeth Fredrick Okwori', party: 'National Democratic Party', party_code: 'NDP', running_mate: 'Uchenna Anthony Chukwuemeka' },
+  { name: 'Nkem Esther Okereke', party: 'National Rescue Movement', party_code: 'NRM', running_mate: 'Nasir Muhammed Sulaiman' },
+  { name: 'Sandy Ojang Onor', party: 'Peoples Democratic Party', party_code: 'PDP', running_mate: 'Babangida Umaru' },
+  { name: 'Donald Duke', party: "People's Redemption Party", party_code: 'PRP', running_mate: 'Mohammed Sule' },
+  { name: 'Adewole Ebenezer Adebayo', party: 'Social Democratic Party', party_code: 'SDP', running_mate: 'Usman Muhammed Bugaje' },
+  { name: 'Peter Ada Agada', party: 'Young Progressives Party', party_code: 'YPP', running_mate: 'Patience Ndidi Key' },
+  { name: 'Daniel Daberechukwu Nwanyanwu', party: 'Zenith Labour Party', party_code: 'ZLP', running_mate: 'Khalid Hassan' },
 ];
 
 async function main() {
-  console.log('Seeding 2027 presidential candidates (party-confirmed flagbearers)...');
+  console.log('Seeding 2027 presidential candidates from INEC final list...');
   try {
     await sql.query(`
       CREATE TABLE IF NOT EXISTS election_candidates (
@@ -69,14 +83,14 @@ async function main() {
     for (const c of CANDIDATES_2027) {
       await sql.query(
         `INSERT INTO election_candidates (id, election_year, election_type, candidate_name, party, party_code, running_mate, status, source_url, cleared_at)
-         VALUES ($1, 2027, 'presidential', $2, $3, $4, $5, 'confirmed', $6, '2026-05-31')`,
+         VALUES ($1, 2027, 'presidential', $2, $3, $4, $5, 'confirmed', $6, '2026-09-12')`,
         [randomUUID(), c.name, c.party, c.party_code, c.running_mate, SOURCE_URL]
       );
     }
 
-    console.log(`✅ Seeded ${CANDIDATES_2027.length} party-confirmed 2027 presidential flagbearers (PDP and Labour Party each have 2 rival faction candidates).`);
+    console.log(`Seeded ${CANDIDATES_2027.length} INEC-final-list 2027 presidential tickets.`);
   } catch (err) {
-    console.error('❌ Seeding failed:', err);
+    console.error('Seeding failed:', err);
     process.exitCode = 1;
   } finally {
     await sql.end();

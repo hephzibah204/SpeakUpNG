@@ -1,7 +1,11 @@
 /**
  * Seeds UNCONFIRMED/expected 2027 Nigerian governorship candidates.
  *
- * IMPORTANT: Unlike the presidential list, INEC has not published a
+ * IMPORTANT (updated 2026-12-01): INEC HAS now published final governorship
+ * lists for at least Rivers State (see lib/inec-2027-rivers-governorship.ts).
+ * Rivers is therefore removed from this expected list — its INEC candidate
+ * for PDP is Samuel Soni Ejekwu, NOT Siminalayi Fubara. For other states,
+ * as originally written: INEC has not published a
  * finalized governorship candidate list as of this script's writing.
  * Governorship elections are scheduled for 6 February 2027 (separate from
  * the 16 January 2027 presidential poll) and party primaries/clearance for
@@ -27,7 +31,6 @@ const SOURCE_URL = 'https://elections.civic.ng/candidates/candidates-not-yet-dec
 // (e.g. Oyo, Ogun, Bauchi successor races) are intentionally omitted —
 // seeding a placeholder name would misrepresent an empty field as data.
 const EXPECTED_GOVERNORSHIP_2027 = [
-  { name: 'Siminalayi Fubara', party: 'Peoples Democratic Party', party_code: 'PDP', state: 'Rivers' },
   { name: 'Abba Kabir Yusuf', party: 'New Nigeria Peoples Party', party_code: 'NNPP', state: 'Kano' },
   { name: 'Peter Mbah', party: 'Peoples Democratic Party', party_code: 'PDP', state: 'Enugu' },
   { name: 'Alex Otti', party: 'Labour Party', party_code: 'LP', state: 'Abia' },
@@ -60,7 +63,9 @@ async function main() {
       );
     `);
 
-    await sql.query(`DELETE FROM election_candidates WHERE election_year = 2027 AND election_type = 'governorship'`);
+    // Only delete EXPECTED rows: confirmed INEC rows (e.g. Rivers, seeded by
+    // seed-inec-2027-rivers-governorship.js) must survive a re-run of this script.
+    await sql.query(`DELETE FROM election_candidates WHERE election_year = 2027 AND election_type = 'governorship' AND status = 'expected'`);
 
     for (const c of EXPECTED_GOVERNORSHIP_2027) {
       await sql.query(

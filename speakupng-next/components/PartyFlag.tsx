@@ -28,6 +28,14 @@ export function normalizeParty(partyInput?: string, partyCodeInput?: string): st
     if (code.includes('APM')) return 'APM';
     if (code.includes('YP')) return 'YP';
     if (code.includes('ACC')) return 'ACC';
+    if (code.includes('ZLP')) return 'ZLP';
+    if (code.includes('NRM')) return 'NRM';
+    if (code.includes('NDP')) return 'NDP';
+    if (code.includes('DLA')) return 'DLA';
+    if (code.includes('APP')) return 'APP';
+    if (code.includes('ADP')) return 'ADP';
+    if (code.includes('AA')) return 'AA';
+    if (code.includes('BP')) return 'BP';
     return code;
   }
 
@@ -46,6 +54,14 @@ export function normalizeParty(partyInput?: string, partyCodeInput?: string): st
   if (p.includes('allied peoples') || p.includes('apm')) return 'APM';
   if (p.includes('youth party') || p.includes('yp')) return 'YP';
   if (p.includes('accord')) return 'ACC';
+  if (p.includes('action alliance')) return 'AA';
+  if (p.includes('action democratic')) return 'ADP';
+  if (p.includes('action peoples')) return 'APP';
+  if (p.includes('boot party')) return 'BP';
+  if (p.includes('democratic leadership')) return 'DLA';
+  if (p.includes('national democratic party')) return 'NDP';
+  if (p.includes('national rescue')) return 'NRM';
+  if (p.includes('zenith labour')) return 'ZLP';
   return 'OTHER';
 }
 
@@ -71,191 +87,54 @@ export function getPartyColorHex(party?: string, partyCode?: string): string {
 }
 
 /**
- * Authentic Nigerian Party Flag SVG
- * Features accurate party colors and official party symbols (broom, umbrella, family, handshake, horse, etc.)
+ * Party colour badge — NOT the official party logo.
+ *
+ * The previous version hand-drew simplified broom / umbrella / family /
+ * basket / handshake / horse symbols and labelled them "Authentic" and
+ * "official". They were not the parties' real logos, so those invented
+ * symbols were removed on 2026-12-01.
+ *
+ * This component now renders only the party's colours as stripes, with
+ * the party code shown beside it in PartyFlag. To show real logos, add
+ * verified logo image files (from INEC / the parties) under
+ * public/images/parties/<CODE>.png and render those instead — do not
+ * redraw a logo in SVG and call it official.
  */
+const PARTY_STRIPES: Record<string, string[]> = {
+  APC: ['#008751', '#ffffff', '#0077c8'],
+  PDP: ['#008751', '#ffffff', '#d63031'],
+  LP: ['#e30613', '#ffffff', '#008751'],
+  NNPP: ['#c0392b', '#ffffff', '#1e3799'],
+  ADC: ['#008751', '#ffffff', '#008751'],
+  SDP: ['#008751', '#ffffff', '#008751'],
+  APGA: ['#008751', '#f1c40f', '#008751'],
+  AAC: ['#e65100', '#111111', '#e65100'],
+  PRP: ['#b71540', '#b71540', '#b71540'],
+  YPP: ['#1e824c', '#f1c40f', '#1e824c'],
+  NDC: ['#1e3799', '#ffffff', '#d63031'],
+  APM: ['#008751', '#ffffff', '#2980b9'],
+  YP: ['#0c2461', '#008751', '#0c2461'],
+  AA: ['#008751', '#ffffff', '#f1c40f'],
+  ADP: ['#d63031', '#ffffff', '#008751'],
+  APP: ['#2980b9', '#ffffff', '#d63031'],
+  BP: ['#6c5ce7', '#ffffff', '#6c5ce7'],
+  DLA: ['#0a3d62', '#ffffff', '#e67e22'],
+  NDP: ['#574b90', '#ffffff', '#574b90'],
+  NRM: ['#16a085', '#ffffff', '#16a085'],
+  ZLP: ['#f39c12', '#ffffff', '#008751'],
+};
+
 export function PartyFlagSvg({ partyCode, className = 'w-6 h-4' }: { partyCode: string; className?: string }) {
   const code = partyCode.toUpperCase();
-
-  switch (code) {
-    case 'APC':
-      // APC: Green, White, Sky Blue vertical stripes with red emblem band & Broom symbol
-      return (
-        <svg viewBox="0 0 36 24" className={`${className} rounded-sm overflow-hidden border border-white/20 shadow-sm flex-shrink-0`}>
-          <rect width="12" height="24" fill="#008751" />
-          <rect x="12" width="12" height="24" fill="#ffffff" />
-          <rect x="24" width="12" height="24" fill="#0077c8" />
-          {/* Center Red shield with stylized Broom */}
-          <circle cx="18" cy="12" r="5.5" fill="#d63031" />
-          <path d="M16 16 L18 8 L20 16 Z" fill="#ffffff" />
-          <path d="M18 10 L18 15" stroke="#f1c40f" strokeWidth="1" strokeLinecap="round" />
-          <circle cx="18" cy="9" r="0.8" fill="#f1c40f" />
-        </svg>
-      );
-
-    case 'PDP':
-      // PDP: Green, White, Red horizontal stripes with the Umbrella symbol
-      return (
-        <svg viewBox="0 0 36 24" className={`${className} rounded-sm overflow-hidden border border-white/20 shadow-sm flex-shrink-0`}>
-          <rect width="36" height="8" fill="#008751" />
-          <rect y="8" width="36" height="8" fill="#ffffff" />
-          <rect y="16" width="36" height="8" fill="#d63031" />
-          {/* Umbrella symbol in white band */}
-          <path d="M13 13 C13 9 23 9 23 13 Z" fill="#008751" stroke="#2d3436" strokeWidth="0.5" />
-          <path d="M13 13 C13 11 18 11 18 13 Z" fill="#d63031" />
-          <line x1="18" y1="9" x2="18" y2="15" stroke="#2d3436" strokeWidth="0.8" />
-          <path d="M18 15 C18 16.2 16.8 16.2 16.8 15" fill="none" stroke="#2d3436" strokeWidth="0.8" />
-        </svg>
-      );
-
-    case 'LP':
-      // LP: Green, White, Orange with Papa, Mama, Pikin (Family) symbol
-      return (
-        <svg viewBox="0 0 36 24" className={`${className} rounded-sm overflow-hidden border border-white/20 shadow-sm flex-shrink-0`}>
-          <rect width="12" height="24" fill="#008751" />
-          <rect x="12" width="12" height="24" fill="#ffffff" />
-          <rect x="24" width="12" height="24" fill="#f39c12" />
-          {/* Family emblem: Father, Child, Mother silhouettes */}
-          <circle cx="15.5" cy="10" r="1.3" fill="#2d3436" />
-          <path d="M14 15 C14 12 17 12 17 15 Z" fill="#2d3436" />
-          <circle cx="20.5" cy="10.5" r="1.2" fill="#2d3436" />
-          <path d="M19 15 C19 12.5 22 12.5 22 15 Z" fill="#2d3436" />
-          <circle cx="18" cy="12" r="0.9" fill="#008751" />
-          <path d="M17 15 C17 13.5 19 13.5 19 15 Z" fill="#008751" />
-        </svg>
-      );
-
-    case 'NNPP':
-      // NNPP: Red, White, Royal Blue with Basket of fruit symbol
-      return (
-        <svg viewBox="0 0 36 24" className={`${className} rounded-sm overflow-hidden border border-white/20 shadow-sm flex-shrink-0`}>
-          <rect width="36" height="8" fill="#c0392b" />
-          <rect y="8" width="36" height="8" fill="#ffffff" />
-          <rect y="16" width="36" height="8" fill="#1e3799" />
-          {/* Basket symbol in middle */}
-          <path d="M14 10 L22 10 L20 14 L16 14 Z" fill="#f39c12" stroke="#2d3436" strokeWidth="0.5" />
-          <circle cx="16" cy="9.5" r="1" fill="#c0392b" />
-          <circle cx="18" cy="9.2" r="1.1" fill="#27ae60" />
-          <circle cx="20" cy="9.5" r="1" fill="#f1c40f" />
-        </svg>
-      );
-
-    case 'ADC':
-      // ADC: Navy Blue and Vibrant Orange with Handshake symbol
-      return (
-        <svg viewBox="0 0 36 24" className={`${className} rounded-sm overflow-hidden border border-white/20 shadow-sm flex-shrink-0`}>
-          <rect width="18" height="24" fill="#0a3d62" />
-          <rect x="18" width="18" height="24" fill="#e67e22" />
-          {/* Handshake symbol in center circle */}
-          <circle cx="18" cy="12" r="5" fill="#ffffff" />
-          <path d="M14.5 12 L17 10 L19 12 L17 14 Z" fill="#0a3d62" />
-          <path d="M21.5 12 L19 10 L17 12 L19 14 Z" fill="#e67e22" />
-        </svg>
-      );
-
-    case 'SDP':
-      // SDP: Green and White with Horse symbol
-      return (
-        <svg viewBox="0 0 36 24" className={`${className} rounded-sm overflow-hidden border border-white/20 shadow-sm flex-shrink-0`}>
-          <rect width="36" height="24" fill="#008751" />
-          <rect x="8" width="20" height="24" fill="#ffffff" />
-          {/* Galloping Horse silhouette */}
-          <path d="M15 14 L17 11 L20 10 L22 11 L21 14 L19 13 L18 16 Z" fill="#008751" />
-          <circle cx="21" cy="9.5" r="1" fill="#008751" />
-        </svg>
-      );
-
-    case 'APGA':
-      // APGA: Green and Yellow with Rooster
-      return (
-        <svg viewBox="0 0 36 24" className={`${className} rounded-sm overflow-hidden border border-white/20 shadow-sm flex-shrink-0`}>
-          <rect width="18" height="24" fill="#008751" />
-          <rect x="18" width="18" height="24" fill="#f1c40f" />
-          <circle cx="18" cy="12" r="5" fill="#ffffff" />
-          {/* Rooster silhouette */}
-          <path d="M17 14 L18 11 L20 11 L19 14 Z" fill="#c0392b" />
-          <circle cx="19" cy="10" r="1.2" fill="#c0392b" />
-        </svg>
-      );
-
-    case 'AAC':
-      // AAC: Orange and Black with Star/Fist
-      return (
-        <svg viewBox="0 0 36 24" className={`${className} rounded-sm overflow-hidden border border-white/20 shadow-sm flex-shrink-0`}>
-          <rect width="36" height="24" fill="#e65100" />
-          <polygon points="18,5 20,10 25,10 21,13 23,18 18,15 13,18 15,13 11,10 16,10" fill="#111111" />
-        </svg>
-      );
-
-    case 'PRP':
-      // PRP: Crimson Red with Key symbol
-      return (
-        <svg viewBox="0 0 36 24" className={`${className} rounded-sm overflow-hidden border border-white/20 shadow-sm flex-shrink-0`}>
-          <rect width="36" height="24" fill="#b71540" />
-          {/* Key symbol in gold */}
-          <circle cx="15" cy="12" r="3" fill="none" stroke="#f1c40f" strokeWidth="1.5" />
-          <line x1="18" y1="12" x2="23" y2="12" stroke="#f1c40f" strokeWidth="1.5" />
-          <line x1="21" y1="12" x2="21" y2="14" stroke="#f1c40f" strokeWidth="1.2" />
-          <line x1="23" y1="12" x2="23" y2="14" stroke="#f1c40f" strokeWidth="1.2" />
-        </svg>
-      );
-
-    case 'YPP':
-      // YPP: Forest Green and Gold with Leaf
-      return (
-        <svg viewBox="0 0 36 24" className={`${className} rounded-sm overflow-hidden border border-white/20 shadow-sm flex-shrink-0`}>
-          <rect width="36" height="12" fill="#1e824c" />
-          <rect y="12" width="36" height="12" fill="#f1c40f" />
-          <circle cx="18" cy="12" r="5" fill="#ffffff" />
-          {/* Sprouting plant */}
-          <path d="M18 15 L18 10 C18 9 20 8 20 10 C20 11 18 11 18 11" fill="none" stroke="#1e824c" strokeWidth="1" />
-          <path d="M18 12 C18 11 16 10 16 12 C16 13 18 13 18 13" fill="none" stroke="#1e824c" strokeWidth="1" />
-        </svg>
-      );
-
-    case 'NDC':
-      // NDC: Royal Purple and Gold with Torch
-      return (
-        <svg viewBox="0 0 36 24" className={`${className} rounded-sm overflow-hidden border border-white/20 shadow-sm flex-shrink-0`}>
-          <rect width="18" height="24" fill="#574b90" />
-          <rect x="18" width="18" height="24" fill="#f5cd79" />
-          <circle cx="18" cy="12" r="5" fill="#2d3436" />
-          {/* Torch flame */}
-          <path d="M17 15 L19 15 L18.5 12 L17.5 12 Z" fill="#e67e22" />
-          <circle cx="18" cy="10" r="1.5" fill="#f1c40f" />
-        </svg>
-      );
-
-    case 'APM':
-      // APM: Green, White, Blue
-      return (
-        <svg viewBox="0 0 36 24" className={`${className} rounded-sm overflow-hidden border border-white/20 shadow-sm flex-shrink-0`}>
-          <rect width="36" height="8" fill="#008751" />
-          <rect y="8" width="36" height="8" fill="#ffffff" />
-          <rect y="16" width="36" height="8" fill="#2980b9" />
-        </svg>
-      );
-
-    case 'YP':
-      // Youth Party: Navy & Emerald
-      return (
-        <svg viewBox="0 0 36 24" className={`${className} rounded-sm overflow-hidden border border-white/20 shadow-sm flex-shrink-0`}>
-          <rect width="18" height="24" fill="#0c2461" />
-          <rect x="18" width="18" height="24" fill="#008751" />
-          <polygon points="15,12 21,9 21,15" fill="#ffffff" />
-        </svg>
-      );
-
-    default:
-      // Default / Independent / Other: Nigerian Green-White-Green Tricolor
-      return (
-        <svg viewBox="0 0 36 24" className={`${className} rounded-sm overflow-hidden border border-white/20 shadow-sm flex-shrink-0`}>
-          <rect width="12" height="24" fill="#008751" />
-          <rect x="12" width="12" height="24" fill="#ffffff" />
-          <rect x="24" width="12" height="24" fill="#008751" />
-        </svg>
-      );
-  }
+  const stripes = PARTY_STRIPES[code] || ['#008751', '#ffffff', '#008751'];
+  const w = 36 / stripes.length;
+  return (
+    <svg viewBox="0 0 36 24" className={`${className} rounded-sm overflow-hidden border border-white/20 shadow-sm flex-shrink-0`} role="img" aria-label={`${code} party colours (not the official logo)`}>
+      {stripes.map((fill, i) => (
+        <rect key={i} x={i * w} width={w} height="24" fill={fill} />
+      ))}
+    </svg>
+  );
 }
 
 /**
