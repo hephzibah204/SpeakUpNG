@@ -40,22 +40,12 @@ export default function PredictionsPage() {
 
   // Calculations
   const calculateProjections = () => {
-    // Geopolitical zones baseline support
-    // South West baseline: APC: 55%, NDC: 35%, PDP: 10%
-    // South East baseline: APC: 10%, NDC: 80%, PDP: 10%
-    // South South baseline: APC: 20%, NDC: 55%, PDP: 25%
-    // North West baseline: APC: 50%, NDC: 35%, PDP: 15%
-    // North East baseline: APC: 45%, NDC: 20%, PDP: 35%
-    // North Central baseline: APC: 40%, NDC: 35%, PDP: 25%
-
-    const zones = baselines.length > 0 ? baselines : [
-      { name: 'South West', apc: 55, ndc: 35, pdp: 10, weight: 0.19 },
-      { name: 'South East', apc: 10, ndc: 80, pdp: 10, weight: 0.14 },
-      { name: 'South South', apc: 20, ndc: 55, pdp: 25, weight: 0.15 },
-      { name: 'North West', apc: 50, ndc: 35, pdp: 15, weight: 0.24 },
-      { name: 'North East', apc: 45, ndc: 20, pdp: 35, weight: 0.14 },
-      { name: 'North Central', apc: 40, ndc: 35, pdp: 25, weight: 0.14 }
-    ];
+    // Zonal baselines come only from /api/predictions (prediction_baselines
+    // table). There is deliberately no hardcoded fallback: invented baseline
+    // percentages presented as a forecast are fabricated data (removed
+    // 2026-12-01, AI-slop audit). With no baselines the page shows an
+    // empty state instead of numbers.
+    const zones = baselines;
 
     // Multipliers
     // Lower economic/security satisfaction decreases APC support and increases NDC/PDP support
@@ -109,6 +99,9 @@ export default function PredictionsPage() {
 
     // Normalize national scores to 100
     const nationalTotal = nationalApc + nationalNdc + nationalPdp;
+    if (!nationalTotal) {
+      return { projectedZones, finalApc: 0, finalNdc: 0, finalPdp: 0 };
+    }
     const finalApc = Math.round((nationalApc / nationalTotal) * 100);
     const finalNdc = Math.round((nationalNdc / nationalTotal) * 100);
     const finalPdp = Math.round((nationalPdp / nationalTotal) * 100);
@@ -118,15 +111,19 @@ export default function PredictionsPage() {
 
   const { projectedZones, finalApc, finalNdc, finalPdp } = calculateProjections();
 
-  // Dynamic analysis text
+  // Scenario summary text — describes the visitor's own slider settings
+  // applied to the stored baselines. It is not a forecast.
   const getAnalysis = () => {
+    if (baselines.length === 0) {
+      return `No scenario is shown because no zonal baselines are stored. Any percentages here would be invented, so this page waits for sourced baseline data instead.`;
+    }
     if (finalNdc > finalApc && finalNdc > finalPdp) {
-      return `The model predicts an **NDC victory** with ${finalNdc}% of the national votes. Highly consolidated opposition turnout paired with economic grievances pushes key swing regions (North West and South South) into the NDC column.`;
+      return `Under these settings, the scenario gives **NDC the largest share, at ${finalNdc}%** of the national vote. This follows from the slider positions and the stored zonal baselines; it is not a prediction of the actual result.`;
     }
     if (finalApc > finalNdc && finalApc > finalPdp) {
-      return `The model predicts an **APC victory** with ${finalApc}% of the national votes. The ruling party leverages strong baselines in the South West and North West, benefiting from fragmented opposition blocks and moderate economic ratings.`;
+      return `Under these settings, the scenario gives **APC the largest share, at ${finalApc}%** of the national vote. This follows from the slider positions and the stored zonal baselines; it is not a prediction of the actual result.`;
     }
-    return `The model predicts a **closely contested election**. No candidate secures an outright landslide. Key swing zones like North Central and North East remain volatile with high splits between APC, NDC, and PDP.`;
+    return `Under these settings, the scenario is **closely split** between APC, NDC, and PDP, with no party taking a clear lead. This follows from the slider positions and the stored zonal baselines; it is not a prediction of the actual result.`;
   };
 
   return (
@@ -135,12 +132,24 @@ export default function PredictionsPage() {
         
         {/* Header */}
         <div className="mb-10 text-center sm:text-left border-b border-[#2c312a] pb-6">
-          <span className="text-[10px] uppercase tracking-wider font-extrabold text-[#00b368]">Predictive Analysis</span>
-          <h1 className="text-4xl font-extrabold font-display text-white mb-3 mt-1">Election Prediction Engine</h1>
+          <span className="text-[10px] uppercase tracking-wider font-extrabold text-[#00b368]">What-If Simulator</span>
+          <h1 className="text-4xl font-extrabold font-display text-white mb-3 mt-1">Election Scenario Simulator</h1>
           <p className="text-lg text-[#6b7163]">
-            A probabilistic forecasting tool calculated using demographic baselines, economic indicators, and opposition turnout metrics.
+            A what-if tool, not a forecast and not a poll. It applies your slider settings to zonal
+            baseline figures stored in the site database and shows the result. The baselines are
+            working assumptions, not measured voter intention, so treat every number here as a
+            scenario, not a prediction.
           </p>
         </div>
+
+        {baselines.length === 0 && (
+          <div className="mb-8 bg-[#1d211b] border border-[#e8a020]/40 rounded-2xl p-6 text-sm text-zinc-300">
+            <strong className="text-white block mb-1">No baseline data loaded</strong>
+            No zonal baselines are currently stored in the database, so the simulator has nothing
+            to calculate from. Rather than invent percentages, this page shows no scenario numbers
+            until baselines from a published, sourced poll are loaded by an administrator.
+          </div>
+        )}
 
         {/* Preset Selector */}
         <div className="mb-8 space-y-3">
@@ -250,26 +259,26 @@ export default function PredictionsPage() {
             
             {/* National Probability Share */}
             <div className="bg-[#1d211b] border border-[#2c312a] rounded-2xl p-6 shadow-2xl space-y-6">
-              <h3 className="text-xs font-bold uppercase tracking-wider text-[#6b7163]">Projected National Share</h3>
+              <h3 className="text-xs font-bold uppercase tracking-wider text-[#6b7163]">Scenario National Share</h3>
               
               <div className="grid grid-cols-3 gap-4 text-center">
                 <div className="border border-[#2c312a] p-4 rounded-xl bg-[#141714]">
                   <span className="text-[9px] uppercase tracking-wider font-extrabold text-[#00b368] block">APC Share</span>
-                  <span className="text-4xl font-black text-white">{finalApc}%</span>
+                  <span className="text-4xl font-black text-white">{baselines.length ? `${finalApc}%` : '—'}</span>
                 </div>
                 <div className="border border-[#2c312a] p-4 rounded-xl bg-[#141714]">
                   <span className="text-[9px] uppercase tracking-wider font-extrabold text-[#e8a020] block">NDC Share</span>
-                  <span className="text-4xl font-black text-white">{finalNdc}%</span>
+                  <span className="text-4xl font-black text-white">{baselines.length ? `${finalNdc}%` : '—'}</span>
                 </div>
                 <div className="border border-[#2c312a] p-4 rounded-xl bg-[#141714]">
                   <span className="text-[9px] uppercase tracking-wider font-extrabold text-[#e57368] block">PDP Share</span>
-                  <span className="text-4xl font-black text-white">{finalPdp}%</span>
+                  <span className="text-4xl font-black text-white">{baselines.length ? `${finalPdp}%` : '—'}</span>
                 </div>
               </div>
 
               {/* Dynamic Analysis Card */}
               <div className="p-4 bg-zinc-900 border border-[#2c312a] rounded-xl text-xs text-zinc-300 leading-relaxed">
-                <h4 className="font-extrabold text-white mb-2 text-sm">Forecaster Rationale</h4>
+                <h4 className="font-extrabold text-white mb-2 text-sm">Scenario Summary</h4>
                 <p dangerouslySetInnerHTML={{ __html: getAnalysis().replace(/\*\*(.*?)\*\*/g, '<strong class="text-white">$1</strong>') }} />
               </div>
             </div>
@@ -283,7 +292,7 @@ export default function PredictionsPage() {
                   <div key={z.zone} className="p-4 bg-[#141714] border border-[#2c312a] rounded-xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                     <div className="min-w-[150px]">
                       <span className="font-bold text-sm text-white block">{z.zone}</span>
-                      <span className="text-[10px] text-zinc-550">Projected: <strong className={z.winnerColor}>{z.winner} Lead</strong></span>
+                      <span className="text-[10px] text-zinc-550">Scenario: <strong className={z.winnerColor}>{z.winner} Lead</strong></span>
                     </div>
 
                     {/* Progress Ratios */}

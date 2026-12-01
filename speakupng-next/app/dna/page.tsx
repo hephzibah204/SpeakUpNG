@@ -15,22 +15,19 @@ interface Official {
 }
 
 interface DnaScore {
-  id: string;
   official_id: string;
-  leadership: number;
-  integrity: number;
-  transparency: number;
   accountability: number;
-  accessibility: number;
-  youth_support: number;
-  economic_performance: number;
-  education_performance: number;
-  healthcare_performance: number;
-  innovation: number;
-  national_acceptance: number;
-  legislative_productivity: number;
+  service: number;
+  transparency: number;
+  responsiveness: number;
+  power: number;
+  security: number;
+  economic_stability: number;
+  education: number;
+  healthcare: number;
   overall_score: number;
-  updated_at: string;
+  rating_count?: number;
+  updated_at: string | null;
   full_name: string;
   common_name?: string;
   role?: string;
@@ -41,19 +38,20 @@ interface DnaScore {
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 
+// The nine categories citizens actually rate on evote.ng. The previous
+// 12 dimensions (leadership, integrity, innovation, national acceptance…)
+// were not rated by anyone — they came from an invented seed file and
+// have been removed (2026-12-01, AI-slop audit).
 const DIMENSIONS = [
-  { key: 'leadership',              label: 'Leadership' },
-  { key: 'integrity',               label: 'Integrity' },
-  { key: 'transparency',            label: 'Transparency' },
-  { key: 'accountability',          label: 'Accountability' },
-  { key: 'accessibility',           label: 'Accessibility' },
-  { key: 'youth_support',           label: 'Youth Support' },
-  { key: 'economic_performance',    label: 'Economy' },
-  { key: 'education_performance',   label: 'Education' },
-  { key: 'healthcare_performance',  label: 'Healthcare' },
-  { key: 'innovation',              label: 'Innovation' },
-  { key: 'national_acceptance',     label: 'National Acceptance' },
-  { key: 'legislative_productivity',label: 'Legislative Productivity' },
+  { key: 'accountability',     label: 'Accountability' },
+  { key: 'service',            label: 'Service Delivery' },
+  { key: 'transparency',       label: 'Transparency' },
+  { key: 'responsiveness',     label: 'Responsiveness' },
+  { key: 'power',              label: 'Power Supply' },
+  { key: 'security',           label: 'Security' },
+  { key: 'economic_stability', label: 'Economy' },
+  { key: 'education',          label: 'Education' },
+  { key: 'healthcare',         label: 'Healthcare' },
 ] as const;
 
 type DimKey = (typeof DIMENSIONS)[number]['key'];
@@ -299,9 +297,11 @@ export default function DnaScorePage() {
             </h1>
           </div>
           <p className="text-[#6b7163] text-sm max-w-2xl">
-            A 12-dimension intelligence score assessing Nigeria&apos;s political leaders across
-            leadership, integrity, transparency, economic performance, and more. Select an
-            official to reveal their Political DNA.
+            This score is calculated from the ratings citizens have submitted on evote.ng,
+            across the nine areas every official is rated on: accountability, service
+            delivery, transparency, responsiveness, power supply, security, the economy,
+            education, and healthcare. An official with no ratings has no score. It is an
+            average of public ratings on this site, not an independent assessment.
           </p>
         </div>
       </div>
@@ -380,8 +380,8 @@ export default function DnaScorePage() {
               <div className="h-full flex flex-col items-center justify-center text-center gap-3 py-24">
                 <h2 className="text-base font-semibold text-muted">Select an official</h2>
                 <p className="text-xs text-muted max-w-xs">
-                  Choose a political leader from the directory to review their Political DNA Score
-                  across 12 performance dimensions.
+                  Choose a political leader from the directory to review their Political DNA Score,
+                  calculated from citizen ratings across nine areas.
                 </p>
               </div>
             ) : loadingDna ? (
@@ -390,7 +390,7 @@ export default function DnaScorePage() {
                 <div className="h-24 rounded bg-paper-2 border border-rule" />
                 <div className="h-80 rounded bg-paper-2 border border-rule" />
                 <div className="space-y-3">
-                  {Array.from({ length: 12 }).map((_, i) => (
+                  {Array.from({ length: 9 }).map((_, i) => (
                     <div key={i} className="h-8 rounded bg-paper-2 border border-rule" />
                   ))}
                 </div>
@@ -400,7 +400,8 @@ export default function DnaScorePage() {
               <div className="h-full flex flex-col items-center justify-center text-center gap-3 py-24">
                 <h2 className="text-base font-semibold text-muted">No DNA score available</h2>
                 <p className="text-xs text-muted max-w-xs">
-                  DNA score metrics have not been recorded for this official yet.
+                  No citizen ratings have been submitted for this official yet, so there is
+                  no score to show.
                 </p>
               </div>
             ) : (
@@ -490,16 +491,10 @@ export default function DnaScorePage() {
                   </div>
                 </div>
 
-                {/* Updated at */}
+                {/* Basis of the score */}
                 <p className="text-[10px] text-[#3a403a] text-right">
-                  Last updated:{' '}
-                  {dna.updated_at
-                    ? new Date(dna.updated_at).toLocaleDateString('en-NG', {
-                        day: 'numeric',
-                        month: 'long',
-                        year: 'numeric',
-                      })
-                    : '—'}
+                  Calculated from {dna.rating_count ?? 0} citizen rating
+                  {dna.rating_count === 1 ? '' : 's'} submitted on evote.ng
                 </p>
               </div>
             )}

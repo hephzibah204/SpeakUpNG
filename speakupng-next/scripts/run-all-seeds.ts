@@ -18,9 +18,9 @@ const scriptsToRun = [
   'seed-coalitions.ts',
   'seed-manifestos.ts',
   'seed-factcheck.ts',
-  'seed-factchecks.ts',
-  'seed-dna-scores.ts',
-  'seed-performance.ts',
+  // Removed 2026-12-01 (AI-slop audit): seed-factchecks.ts (mock fact-checks),
+  // seed-dna-scores.ts (invented official scores) and seed-performance.ts
+  // (invented sector scores) fabricated data presented as real. Do not re-add.
   'seed-actual-courses.ts',
   'seed-electoral-act-course.ts',
   'seed-more-quizzes.ts'

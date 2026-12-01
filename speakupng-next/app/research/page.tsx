@@ -18,7 +18,7 @@ export default function ResearchPage() {
             Media & <em>Research Portal</em>
           </h1>
           <p className="max-w-2xl mx-auto text-zinc-400">
-            Empowering journalists, civil organizations, and policy researchers with programmatic APIs and open datasets to audit governance in Nigeria.
+            Journalists, civil society organisations, and policy researchers can download evote.ng datasets and use the public APIs to check how officials are rated and how promises are tracked.
           </p>
         </div>
       </header>

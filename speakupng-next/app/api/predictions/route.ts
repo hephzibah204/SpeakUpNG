@@ -17,17 +17,10 @@ export async function GET() {
     `);
 
     if (!baselines || baselines.length === 0) {
-      // Return hardcoded fallback if db is empty so it doesn't break
-      return NextResponse.json({
-        baselines: [
-          { name: 'North West', apc: 50, ndc: 35, pdp: 15, weight: 0.24 },
-          { name: 'South West', apc: 55, ndc: 35, pdp: 10, weight: 0.19 },
-          { name: 'South South', apc: 20, ndc: 55, pdp: 25, weight: 0.15 },
-          { name: 'North East', apc: 45, ndc: 20, pdp: 35, weight: 0.14 },
-          { name: 'North Central', apc: 40, ndc: 35, pdp: 25, weight: 0.14 },
-          { name: 'South East', apc: 10, ndc: 80, pdp: 10, weight: 0.14 }
-        ]
-      });
+      // No baselines stored. Return an empty list so the page shows an honest
+      // empty state — never invent zonal percentages (removed 2026-12-01,
+      // AI-slop audit: the previous hardcoded fallback fabricated a forecast).
+      return NextResponse.json({ baselines: [] });
     }
 
     return NextResponse.json({ baselines });

@@ -185,7 +185,7 @@ export default function ManifestosPage() {
           <div className="max-w-3xl mx-auto bg-[#1d211b] border border-[#2c312a] rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
             <h3 className="text-xl font-black text-white">Paste Manifesto for AI Assessment</h3>
             <p className="text-xs text-zinc-400">
-              Paste the official manifesto of a candidate below. The system will leverage Google Gemini to perform semantic analysis, feasibility ratings, and UN SDG alignments.
+              Paste the official manifesto of a candidate below. The text is sent to Google Gemini, which analyses it and returns feasibility ratings and UN SDG alignments. Treat the result as an AI reading of the document, not as a verified judgement.
             </p>
 
             <form onSubmit={handleFormSubmit} className="space-y-4">
