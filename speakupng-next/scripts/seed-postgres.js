@@ -280,8 +280,8 @@ async function seed() {
       ON CONFLICT(name) DO NOTHING;
 
       INSERT INTO polls (id, question, options, total_votes, status, closes_at) VALUES 
-      ('poll-1', 'How would you rate the current economic policies?', '[{"text":"Excellent","votes":150},{"text":"Fair","votes":300},{"text":"Poor","votes":850}]', 1300, 'active', NOW() + INTERVAL '7 days'),
-      ('poll-2', 'Who should be the next president?', '[{"text":"Bola Ahmed Tinubu (APC)","votes":400},{"text":"Atiku Abubakar (PDP)","votes":350},{"text":"Peter Obi (LP)","votes":600},{"text":"Rabiu Kwankwaso (NNPP)","votes":150}]', 1500, 'active', NOW() + INTERVAL '14 days')
+      ('poll-1', 'How would you rate the current economic policies?', '[{"text":"Excellent","votes":0},{"text":"Fair","votes":0},{"text":"Poor","votes":0}]', 0, 'active', NOW() + INTERVAL '7 days'),
+      ('poll-2', 'Who should be the next president?', '[{"text":"Bola Ahmed Tinubu","votes":0},{"text":"Atiku Abubakar","votes":0},{"text":"Peter Obi","votes":0},{"text":"Rabiu Kwankwaso","votes":0}]', 0, 'active', NOW() + INTERVAL '14 days')
       ON CONFLICT(id) DO NOTHING;
     `);
 
