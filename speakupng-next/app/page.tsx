@@ -35,22 +35,22 @@ const RACES = [
   },
   {
     name: 'Governorship',
-    detail: `${governorshipData.length} tickets · 28 states`,
+    detail: `${governorshipData.length.toLocaleString()} tickets · 28 states`,
     note: 'The eight off-cycle states do not vote in 2027',
   },
   {
     name: 'Senate',
-    detail: `${senateData.length} candidates · 109 districts`,
+    detail: `${senateData.length.toLocaleString()} candidates · 109 districts`,
     note: 'Three senatorial districts per state, plus the FCT',
   },
   {
     name: 'House of Representatives',
-    detail: `${repsData.length} candidates · 360 constituencies`,
+    detail: `${repsData.length.toLocaleString()} candidates · 360 constituencies`,
     note: 'Every federal constituency, every party',
   },
   {
     name: 'State Assembly',
-    detail: `${assemblyData.length} candidates · 35 states published`,
+    detail: `${assemblyData.length.toLocaleString()} candidates · 35 states published`,
     note: 'Borno’s list has not been published by INEC yet',
   },
 ];
