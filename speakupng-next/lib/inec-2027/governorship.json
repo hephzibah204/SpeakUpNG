@@ -1,0 +1,4342 @@
+[
+  {
+    "state": "Bauchi",
+    "party_code": "AA",
+    "party": "Action Alliance",
+    "candidate_name": "Zubairu Musa",
+    "running_mate": "Buba Shehu",
+    "age": 50,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/0232173a-20f9-473d-a56a-ae0492d8169d-final-list-bauchi-governorship.pdf"
+  },
+  {
+    "state": "Bauchi",
+    "party_code": "AAC",
+    "party": "African Action Congress",
+    "candidate_name": "Adamu Abdullahi",
+    "running_mate": "Imam Shehu",
+    "age": 61,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/0232173a-20f9-473d-a56a-ae0492d8169d-final-list-bauchi-governorship.pdf"
+  },
+  {
+    "state": "Bauchi",
+    "party_code": "ADC",
+    "party": "African Democratic Congress",
+    "candidate_name": "Halliru Dauda Jika Sama'ila",
+    "running_mate": "Mohammed Kabir",
+    "age": 50,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/0232173a-20f9-473d-a56a-ae0492d8169d-final-list-bauchi-governorship.pdf"
+  },
+  {
+    "state": "Bauchi",
+    "party_code": "ADP",
+    "party": "Action Democratic Party",
+    "candidate_name": "Shehu Jinda Yunusa",
+    "running_mate": "Muhammad Badia Lawan",
+    "age": 41,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/0232173a-20f9-473d-a56a-ae0492d8169d-final-list-bauchi-governorship.pdf"
+  },
+  {
+    "state": "Bauchi",
+    "party_code": "APC",
+    "party": "All Progressives Congress",
+    "candidate_name": "Abubakar Mohammed",
+    "running_mate": "Abdullahi Mustapha Farouk",
+    "age": 69,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/0232173a-20f9-473d-a56a-ae0492d8169d-final-list-bauchi-governorship.pdf"
+  },
+  {
+    "state": "Bauchi",
+    "party_code": "APGA",
+    "party": "All Progressives Grand Alliance",
+    "candidate_name": "Naziru Usman",
+    "running_mate": "Aminu Mohammed Kabiru",
+    "age": 42,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/0232173a-20f9-473d-a56a-ae0492d8169d-final-list-bauchi-governorship.pdf"
+  },
+  {
+    "state": "Bauchi",
+    "party_code": "APM",
+    "party": "Allied Peoples Movement",
+    "candidate_name": "Adamu Yakubu",
+    "running_mate": "Babamaji Mahmood",
+    "age": 46,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/0232173a-20f9-473d-a56a-ae0492d8169d-final-list-bauchi-governorship.pdf"
+  },
+  {
+    "state": "Bauchi",
+    "party_code": "APP",
+    "party": "Action Peoples Party",
+    "candidate_name": "Abdulhamid Kabiru Shuwa",
+    "running_mate": "Yunusa Mamuda",
+    "age": 54,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/0232173a-20f9-473d-a56a-ae0492d8169d-final-list-bauchi-governorship.pdf"
+  },
+  {
+    "state": "Bauchi",
+    "party_code": "LP",
+    "party": "Labour Party",
+    "candidate_name": "Aliyu Idris Muhammad",
+    "running_mate": "Samako Yilkat",
+    "age": 36,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/0232173a-20f9-473d-a56a-ae0492d8169d-final-list-bauchi-governorship.pdf"
+  },
+  {
+    "state": "Bauchi",
+    "party_code": "NDC",
+    "party": "Nigeria Democratic Congress",
+    "candidate_name": "Kashim Ibrahim Muhammad",
+    "running_mate": "Tata Alhaji",
+    "age": 65,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/0232173a-20f9-473d-a56a-ae0492d8169d-final-list-bauchi-governorship.pdf"
+  },
+  {
+    "state": "Bauchi",
+    "party_code": "NDP",
+    "party": "National Democratic Party",
+    "candidate_name": "Haruna Muhammad Ningi",
+    "running_mate": "Shehu Usman Abdu",
+    "age": 53,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/0232173a-20f9-473d-a56a-ae0492d8169d-final-list-bauchi-governorship.pdf"
+  },
+  {
+    "state": "Bauchi",
+    "party_code": "NNPP",
+    "party": "New Nigeria Peoples Party",
+    "candidate_name": "Shuaibu Ahmed Abubakar",
+    "running_mate": "Garba Zakari",
+    "age": 61,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/0232173a-20f9-473d-a56a-ae0492d8169d-final-list-bauchi-governorship.pdf"
+  },
+  {
+    "state": "Bauchi",
+    "party_code": "NRM",
+    "party": "National Rescue Movement",
+    "candidate_name": "Zaharaddin Muhammad",
+    "running_mate": "Muhammad Umar Kabiru",
+    "age": 37,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/0232173a-20f9-473d-a56a-ae0492d8169d-final-list-bauchi-governorship.pdf"
+  },
+  {
+    "state": "Bauchi",
+    "party_code": "PDP",
+    "party": "Peoples Democratic Party",
+    "candidate_name": "Adamu Usman Ahmed",
+    "running_mate": "Alin Bababa Abdulkadir",
+    "age": 48,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/0232173a-20f9-473d-a56a-ae0492d8169d-final-list-bauchi-governorship.pdf"
+  },
+  {
+    "state": "Bauchi",
+    "party_code": "PRP",
+    "party": "People's Redemption Party",
+    "candidate_name": "Umar Shehu Buba",
+    "running_mate": "Aliyu Tijjani Mohammed",
+    "age": 50,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/0232173a-20f9-473d-a56a-ae0492d8169d-final-list-bauchi-governorship.pdf"
+  },
+  {
+    "state": "Bauchi",
+    "party_code": "SDP",
+    "party": "Social Democratic Party",
+    "candidate_name": "Dauda Ayuba Katagum",
+    "running_mate": "Laminu Rabiu",
+    "age": 36,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/0232173a-20f9-473d-a56a-ae0492d8169d-final-list-bauchi-governorship.pdf"
+  },
+  {
+    "state": "Bauchi",
+    "party_code": "YPP",
+    "party": "Young Progressives Party",
+    "candidate_name": "Aliyu Umar A.g",
+    "running_mate": "Bello Buhari",
+    "age": 37,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/0232173a-20f9-473d-a56a-ae0492d8169d-final-list-bauchi-governorship.pdf"
+  },
+  {
+    "state": "Bauchi",
+    "party_code": "ZLP",
+    "party": "Zenith Labour Party",
+    "candidate_name": "Babageidam Lami",
+    "running_mate": "Aliyu Shafiu Garba",
+    "age": 56,
+    "gender": "F",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/0232173a-20f9-473d-a56a-ae0492d8169d-final-list-bauchi-governorship.pdf"
+  },
+  {
+    "state": "Zamfara",
+    "party_code": "A",
+    "party": "Accord",
+    "candidate_name": "Yusuf Musa Garba",
+    "running_mate": "Shinkafi Ya'u Jelani",
+    "age": 60,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/04ecd651-c70b-4a05-a50e-b8cce1f4b0cc-final-list-zamfara-governorship.pdf"
+  },
+  {
+    "state": "Zamfara",
+    "party_code": "AA",
+    "party": "Action Alliance",
+    "candidate_name": "Tambari S. Kaya",
+    "running_mate": "Abdullahi Saratu",
+    "age": 60,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/04ecd651-c70b-4a05-a50e-b8cce1f4b0cc-final-list-zamfara-governorship.pdf"
+  },
+  {
+    "state": "Zamfara",
+    "party_code": "AAC",
+    "party": "African Action Congress",
+    "candidate_name": "Ahmad Shehu Isah",
+    "running_mate": "Abubakar Bilyaminu",
+    "age": 60,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/04ecd651-c70b-4a05-a50e-b8cce1f4b0cc-final-list-zamfara-governorship.pdf"
+  },
+  {
+    "state": "Zamfara",
+    "party_code": "ADC",
+    "party": "African Democratic Congress",
+    "candidate_name": "Shinkafi Bilyaminu Yusuf",
+    "running_mate": "Muhammad Abdulmuddalib Auwal",
+    "age": 49,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/04ecd651-c70b-4a05-a50e-b8cce1f4b0cc-final-list-zamfara-governorship.pdf"
+  },
+  {
+    "state": "Zamfara",
+    "party_code": "ADP",
+    "party": "Action Democratic Party",
+    "candidate_name": "Usman Isah",
+    "running_mate": "Abdullahi Samira",
+    "age": 43,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/04ecd651-c70b-4a05-a50e-b8cce1f4b0cc-final-list-zamfara-governorship.pdf"
+  },
+  {
+    "state": "Zamfara",
+    "party_code": "APC",
+    "party": "All Progressives Congress",
+    "candidate_name": "Lawal Dauda",
+    "running_mate": "Mummuni Malam Mani",
+    "age": 61,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/04ecd651-c70b-4a05-a50e-b8cce1f4b0cc-final-list-zamfara-governorship.pdf"
+  },
+  {
+    "state": "Zamfara",
+    "party_code": "APGA",
+    "party": "All Progressives Grand Alliance",
+    "candidate_name": "Aliyu Bashir",
+    "running_mate": "Musa Abubakar Lawal",
+    "age": 49,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/04ecd651-c70b-4a05-a50e-b8cce1f4b0cc-final-list-zamfara-governorship.pdf"
+  },
+  {
+    "state": "Zamfara",
+    "party_code": "APM",
+    "party": "Allied Peoples Movement",
+    "candidate_name": "Salisu Sulaiman Bungudu",
+    "running_mate": "Umar Sani",
+    "age": 43,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/04ecd651-c70b-4a05-a50e-b8cce1f4b0cc-final-list-zamfara-governorship.pdf"
+  },
+  {
+    "state": "Zamfara",
+    "party_code": "APP",
+    "party": "Action Peoples Party",
+    "candidate_name": "Muazu Aminu Ab",
+    "running_mate": "Muhammed Bello Kucheri",
+    "age": 62,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/04ecd651-c70b-4a05-a50e-b8cce1f4b0cc-final-list-zamfara-governorship.pdf"
+  },
+  {
+    "state": "Zamfara",
+    "party_code": "LP",
+    "party": "Labour Party",
+    "candidate_name": "Yusuf Sani Danmasani",
+    "running_mate": "Sani Mailafiya Asmau",
+    "age": 53,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/04ecd651-c70b-4a05-a50e-b8cce1f4b0cc-final-list-zamfara-governorship.pdf"
+  },
+  {
+    "state": "Zamfara",
+    "party_code": "NDC",
+    "party": "Nigeria Democratic Congress",
+    "candidate_name": "Marafa Kabiru Garba",
+    "running_mate": "Dan-Isah Lawal Husaini",
+    "age": 66,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/04ecd651-c70b-4a05-a50e-b8cce1f4b0cc-final-list-zamfara-governorship.pdf"
+  },
+  {
+    "state": "Zamfara",
+    "party_code": "NDP",
+    "party": "National Democratic Party",
+    "candidate_name": "Idris Musa",
+    "running_mate": "Bello Abubakak Usman",
+    "age": 48,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/04ecd651-c70b-4a05-a50e-b8cce1f4b0cc-final-list-zamfara-governorship.pdf"
+  },
+  {
+    "state": "Zamfara",
+    "party_code": "NNPP",
+    "party": "New Nigeria Peoples Party",
+    "candidate_name": "Abubakar Sani",
+    "running_mate": "Salmanu Lawal",
+    "age": 53,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/04ecd651-c70b-4a05-a50e-b8cce1f4b0cc-final-list-zamfara-governorship.pdf"
+  },
+  {
+    "state": "Zamfara",
+    "party_code": "NRM",
+    "party": "National Rescue Movement",
+    "candidate_name": "Sabitu Chafe Magaji",
+    "running_mate": "Yusuf Hashimu",
+    "age": 52,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/04ecd651-c70b-4a05-a50e-b8cce1f4b0cc-final-list-zamfara-governorship.pdf"
+  },
+  {
+    "state": "Zamfara",
+    "party_code": "PDP",
+    "party": "Peoples Democratic Party",
+    "candidate_name": "Shehu-Gusau Ibrahim",
+    "running_mate": "Falale Isah Tudu",
+    "age": 56,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/04ecd651-c70b-4a05-a50e-b8cce1f4b0cc-final-list-zamfara-governorship.pdf"
+  },
+  {
+    "state": "Zamfara",
+    "party_code": "SDP",
+    "party": "Social Democratic Party",
+    "candidate_name": "Musa Hamza",
+    "running_mate": "Bala Suleiman",
+    "age": 39,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/04ecd651-c70b-4a05-a50e-b8cce1f4b0cc-final-list-zamfara-governorship.pdf"
+  },
+  {
+    "state": "Gombe",
+    "party_code": "A",
+    "party": "Accord",
+    "candidate_name": "Madaki Auwal Haruna",
+    "running_mate": "Usman Muhammad Adamu",
+    "age": 46,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/11f391de-0419-4bca-ae86-004614ad090b-final-list-gombe-governorship.pdf"
+  },
+  {
+    "state": "Gombe",
+    "party_code": "AA",
+    "party": "Action Alliance",
+    "candidate_name": "Zakariya Adamu",
+    "running_mate": "Danladi Daniel",
+    "age": 51,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/11f391de-0419-4bca-ae86-004614ad090b-final-list-gombe-governorship.pdf"
+  },
+  {
+    "state": "Gombe",
+    "party_code": "AAC",
+    "party": "African Action Congress",
+    "candidate_name": "Benson Bobo Bagwiba",
+    "running_mate": "Umar Yahaya",
+    "age": 38,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/11f391de-0419-4bca-ae86-004614ad090b-final-list-gombe-governorship.pdf"
+  },
+  {
+    "state": "Gombe",
+    "party_code": "ADC",
+    "party": "African Democratic Congress",
+    "candidate_name": "Bala Bello",
+    "running_mate": "Aliyu Ngolmo Poyilma",
+    "age": 58,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/11f391de-0419-4bca-ae86-004614ad090b-final-list-gombe-governorship.pdf"
+  },
+  {
+    "state": "Gombe",
+    "party_code": "ADP",
+    "party": "Action Democratic Party",
+    "candidate_name": "Adeh Nuhu Milah",
+    "running_mate": "Mohammed Abdullahi",
+    "age": 72,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/11f391de-0419-4bca-ae86-004614ad090b-final-list-gombe-governorship.pdf"
+  },
+  {
+    "state": "Gombe",
+    "party_code": "APC",
+    "party": "All Progressives Congress",
+    "candidate_name": "Gwamna Jamil Isyaku",
+    "running_mate": "Balah Adams",
+    "age": 60,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/11f391de-0419-4bca-ae86-004614ad090b-final-list-gombe-governorship.pdf"
+  },
+  {
+    "state": "Gombe",
+    "party_code": "APM",
+    "party": "Allied Peoples Movement",
+    "candidate_name": "Lemela Lenos Silas",
+    "running_mate": "Lawan Wadaji Umar",
+    "age": 67,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/11f391de-0419-4bca-ae86-004614ad090b-final-list-gombe-governorship.pdf"
+  },
+  {
+    "state": "Gombe",
+    "party_code": "APP",
+    "party": "Action Peoples Party",
+    "candidate_name": "Yahaya Bappaji",
+    "running_mate": "Adamu Hassan Ibrahim",
+    "age": 53,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/11f391de-0419-4bca-ae86-004614ad090b-final-list-gombe-governorship.pdf"
+  },
+  {
+    "state": "Gombe",
+    "party_code": "DLA",
+    "party": "Democratic Leadership Alliance",
+    "candidate_name": "Sani Muhammad",
+    "running_mate": "Samuel Joy",
+    "age": 51,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/11f391de-0419-4bca-ae86-004614ad090b-final-list-gombe-governorship.pdf"
+  },
+  {
+    "state": "Gombe",
+    "party_code": "LP",
+    "party": "Labour Party",
+    "candidate_name": "Muazu Zubairu Halilu",
+    "running_mate": "Defle Burga",
+    "age": 66,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/11f391de-0419-4bca-ae86-004614ad090b-final-list-gombe-governorship.pdf"
+  },
+  {
+    "state": "Gombe",
+    "party_code": "NDC",
+    "party": "Nigeria Democratic Congress",
+    "candidate_name": "Ardo Babayo Kumo",
+    "running_mate": "Umaru Sunday",
+    "age": 62,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/11f391de-0419-4bca-ae86-004614ad090b-final-list-gombe-governorship.pdf"
+  },
+  {
+    "state": "Gombe",
+    "party_code": "NDP",
+    "party": "National Democratic Party",
+    "candidate_name": "Aliyu Adamu Danmacca",
+    "running_mate": "Sulaiman Mariyatu Aliyu",
+    "age": 38,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/11f391de-0419-4bca-ae86-004614ad090b-final-list-gombe-governorship.pdf"
+  },
+  {
+    "state": "Gombe",
+    "party_code": "NRM",
+    "party": "National Rescue Movement",
+    "candidate_name": "Yahya Bashir",
+    "running_mate": "Sulaiman Kumo Mohammed",
+    "age": 46,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/11f391de-0419-4bca-ae86-004614ad090b-final-list-gombe-governorship.pdf"
+  },
+  {
+    "state": "Gombe",
+    "party_code": "PDP",
+    "party": "Peoples Democratic Party",
+    "candidate_name": "Ibrahim Isa Ali",
+    "running_mate": "Haruna Ahmadu Hasan",
+    "age": 53,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/11f391de-0419-4bca-ae86-004614ad090b-final-list-gombe-governorship.pdf"
+  },
+  {
+    "state": "Gombe",
+    "party_code": "PRP",
+    "party": "People's Redemption Party",
+    "candidate_name": "Ibrahim Abubakar Jalo",
+    "running_mate": "Anthony Augustine Maidaka",
+    "age": 35,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/11f391de-0419-4bca-ae86-004614ad090b-final-list-gombe-governorship.pdf"
+  },
+  {
+    "state": "Gombe",
+    "party_code": "SDP",
+    "party": "Social Democratic Party",
+    "candidate_name": "Ma'aji Adamu Muhammed",
+    "running_mate": "Magaji Ibrahim",
+    "age": 58,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/11f391de-0419-4bca-ae86-004614ad090b-final-list-gombe-governorship.pdf"
+  },
+  {
+    "state": "Gombe",
+    "party_code": "YPP",
+    "party": "Young Progressives Party",
+    "candidate_name": "Alkali Victor Laima",
+    "running_mate": "Samaila Ibrahim",
+    "age": 58,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/11f391de-0419-4bca-ae86-004614ad090b-final-list-gombe-governorship.pdf"
+  },
+  {
+    "state": "Gombe",
+    "party_code": "ZLP",
+    "party": "Zenith Labour Party",
+    "candidate_name": "Gana Aliyu Muhammad",
+    "running_mate": "Garba Abdullahi",
+    "age": 57,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/11f391de-0419-4bca-ae86-004614ad090b-final-list-gombe-governorship.pdf"
+  },
+  {
+    "state": "Enugu",
+    "party_code": "A",
+    "party": "Accord",
+    "candidate_name": "Alor Edwin Ikechukwu",
+    "running_mate": "Owube Godwin Chukwudi",
+    "age": 62,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4126cc16-d556-4e0e-9ff8-8947c19b5566-final-list-enugu-governorship.pdf"
+  },
+  {
+    "state": "Enugu",
+    "party_code": "ADC",
+    "party": "African Democratic Congress",
+    "candidate_name": "Ocho Obodoeze Chukwuma",
+    "running_mate": "Dilioha Angela Mertumbu",
+    "age": 53,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4126cc16-d556-4e0e-9ff8-8947c19b5566-final-list-enugu-governorship.pdf"
+  },
+  {
+    "state": "Enugu",
+    "party_code": "ADP",
+    "party": "Action Democratic Party",
+    "candidate_name": "Ayogu Sam Ayogu",
+    "running_mate": "Okechukwu Chetachi Maureen",
+    "age": 62,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4126cc16-d556-4e0e-9ff8-8947c19b5566-final-list-enugu-governorship.pdf"
+  },
+  {
+    "state": "Enugu",
+    "party_code": "APC",
+    "party": "All Progressives Congress",
+    "candidate_name": "Mbah Peter Ndubuisi",
+    "running_mate": "Ossai Ifeanyi Martins",
+    "age": 54,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4126cc16-d556-4e0e-9ff8-8947c19b5566-final-list-enugu-governorship.pdf"
+  },
+  {
+    "state": "Enugu",
+    "party_code": "APM",
+    "party": "Allied Peoples Movement",
+    "candidate_name": "Ikeh Ken",
+    "running_mate": "Christian Chimezie Omeh",
+    "age": 54,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4126cc16-d556-4e0e-9ff8-8947c19b5566-final-list-enugu-governorship.pdf"
+  },
+  {
+    "state": "Enugu",
+    "party_code": "APP",
+    "party": "Action Peoples Party",
+    "candidate_name": "Ani Afamefuna Samuel",
+    "running_mate": "Idokoh Nelson Ndudi",
+    "age": 49,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4126cc16-d556-4e0e-9ff8-8947c19b5566-final-list-enugu-governorship.pdf"
+  },
+  {
+    "state": "Enugu",
+    "party_code": "BP",
+    "party": "Boot Party",
+    "candidate_name": "Nnamani Obioma Nnaemeka",
+    "running_mate": "Ikenta Chinwendu Perpetual",
+    "age": 43,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4126cc16-d556-4e0e-9ff8-8947c19b5566-final-list-enugu-governorship.pdf"
+  },
+  {
+    "state": "Enugu",
+    "party_code": "DLA",
+    "party": "Democratic Leadership Alliance",
+    "candidate_name": "Ugwu Nnamdi",
+    "running_mate": "Omaga Gerald Chukwuka",
+    "age": 52,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4126cc16-d556-4e0e-9ff8-8947c19b5566-final-list-enugu-governorship.pdf"
+  },
+  {
+    "state": "Enugu",
+    "party_code": "LP",
+    "party": "Labour Party",
+    "candidate_name": "Ugwu Okwudilichukwu Chukwudera",
+    "running_mate": "Asogwa Eluma Kennedy",
+    "age": 59,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4126cc16-d556-4e0e-9ff8-8947c19b5566-final-list-enugu-governorship.pdf"
+  },
+  {
+    "state": "Enugu",
+    "party_code": "NDC",
+    "party": "Nigeria Democratic Congress",
+    "candidate_name": "Ohaa Chinyeaka Christian",
+    "running_mate": "Omeje Frank Okenwa",
+    "age": 65,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4126cc16-d556-4e0e-9ff8-8947c19b5566-final-list-enugu-governorship.pdf"
+  },
+  {
+    "state": "Enugu",
+    "party_code": "NNPP",
+    "party": "New Nigeria Peoples Party",
+    "candidate_name": "J. Nnaji",
+    "running_mate": "Obeta David Uchenna",
+    "age": 58,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4126cc16-d556-4e0e-9ff8-8947c19b5566-final-list-enugu-governorship.pdf"
+  },
+  {
+    "state": "Enugu",
+    "party_code": "NRM",
+    "party": "National Rescue Movement",
+    "candidate_name": "Okonkwo Christopher Ndubuisi",
+    "running_mate": "Nwabuisi Uchenna",
+    "age": 61,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4126cc16-d556-4e0e-9ff8-8947c19b5566-final-list-enugu-governorship.pdf"
+  },
+  {
+    "state": "Enugu",
+    "party_code": "PDP",
+    "party": "Peoples Democratic Party",
+    "candidate_name": "Nnaji Uchechukwu Geoffrey",
+    "running_mate": "Ngwu Robert Ogbonna",
+    "age": 63,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4126cc16-d556-4e0e-9ff8-8947c19b5566-final-list-enugu-governorship.pdf"
+  },
+  {
+    "state": "Enugu",
+    "party_code": "SDP",
+    "party": "Social Democratic Party",
+    "candidate_name": "Iloka Friday",
+    "running_mate": "Ogbodo Patience",
+    "age": 44,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4126cc16-d556-4e0e-9ff8-8947c19b5566-final-list-enugu-governorship.pdf"
+  },
+  {
+    "state": "Enugu",
+    "party_code": "YPP",
+    "party": "Young Progressives Party",
+    "candidate_name": "Udeani Anthony Ifeanyi",
+    "running_mate": "Nwachukwu Gloria",
+    "age": 52,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4126cc16-d556-4e0e-9ff8-8947c19b5566-final-list-enugu-governorship.pdf"
+  },
+  {
+    "state": "Enugu",
+    "party_code": "ZLP",
+    "party": "Zenith Labour Party",
+    "candidate_name": "Ugwoke Elvis Chinazam",
+    "running_mate": "Uchechi Lucy",
+    "age": 40,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4126cc16-d556-4e0e-9ff8-8947c19b5566-final-list-enugu-governorship.pdf"
+  },
+  {
+    "state": "Borno",
+    "party_code": "A",
+    "party": "Accord",
+    "candidate_name": "Musa Mohammed Buni",
+    "running_mate": "Ramatu Maina Mohammed",
+    "age": 59,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/41f71265-9e74-42cd-be55-5733d4e4342f-final-list-borno-governorship.pdf"
+  },
+  {
+    "state": "Borno",
+    "party_code": "ADC",
+    "party": "African Democratic Congress",
+    "candidate_name": "Babagana Buhari",
+    "running_mate": "Biu Abdulmalik Bulama",
+    "age": 58,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/41f71265-9e74-42cd-be55-5733d4e4342f-final-list-borno-governorship.pdf"
+  },
+  {
+    "state": "Borno",
+    "party_code": "ADP",
+    "party": "Action Democratic Party",
+    "candidate_name": "Monguno Rufai Alhaji",
+    "running_mate": "Abdullahi Fatima Umar",
+    "age": 56,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/41f71265-9e74-42cd-be55-5733d4e4342f-final-list-borno-governorship.pdf"
+  },
+  {
+    "state": "Borno",
+    "party_code": "APC",
+    "party": "All Progressives Congress",
+    "candidate_name": "Gubio Alhaji Mustapha",
+    "running_mate": "Isa Ali Abdullahi",
+    "age": 52,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/41f71265-9e74-42cd-be55-5733d4e4342f-final-list-borno-governorship.pdf"
+  },
+  {
+    "state": "Borno",
+    "party_code": "APM",
+    "party": "Allied Peoples Movement",
+    "candidate_name": "Ahmad Tijjani Isah",
+    "running_mate": "Bala Usman",
+    "age": 46,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/41f71265-9e74-42cd-be55-5733d4e4342f-final-list-borno-governorship.pdf"
+  },
+  {
+    "state": "Borno",
+    "party_code": "APP",
+    "party": "Action Peoples Party",
+    "candidate_name": "Garga Bukar",
+    "running_mate": "Musa Karub Jidda",
+    "age": 46,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/41f71265-9e74-42cd-be55-5733d4e4342f-final-list-borno-governorship.pdf"
+  },
+  {
+    "state": "Borno",
+    "party_code": "LP",
+    "party": "Labour Party",
+    "candidate_name": "Konto Umar",
+    "running_mate": "Mamman Habu",
+    "age": 56,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/41f71265-9e74-42cd-be55-5733d4e4342f-final-list-borno-governorship.pdf"
+  },
+  {
+    "state": "Borno",
+    "party_code": "NDC",
+    "party": "Nigeria Democratic Congress",
+    "candidate_name": "Ibrahim Sanusi Kashim",
+    "running_mate": "Ali Bala Abubakar",
+    "age": 50,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/41f71265-9e74-42cd-be55-5733d4e4342f-final-list-borno-governorship.pdf"
+  },
+  {
+    "state": "Borno",
+    "party_code": "NNPP",
+    "party": "New Nigeria Peoples Party",
+    "candidate_name": "Muhammad Bukar",
+    "running_mate": "Ahmodu Sheriff",
+    "age": 58,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/41f71265-9e74-42cd-be55-5733d4e4342f-final-list-borno-governorship.pdf"
+  },
+  {
+    "state": "Borno",
+    "party_code": "NRM",
+    "party": "National Rescue Movement",
+    "candidate_name": "Mustapha Umar Mustapha",
+    "running_mate": "Mohammed Isah Biu",
+    "age": 39,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/41f71265-9e74-42cd-be55-5733d4e4342f-final-list-borno-governorship.pdf"
+  },
+  {
+    "state": "Borno",
+    "party_code": "PDP",
+    "party": "Peoples Democratic Party",
+    "candidate_name": "Abba-Gana Ibrahim Baba",
+    "running_mate": "Mustapha Aliyu Maina Ibrahim",
+    "age": 53,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/41f71265-9e74-42cd-be55-5733d4e4342f-final-list-borno-governorship.pdf"
+  },
+  {
+    "state": "Borno",
+    "party_code": "SDP",
+    "party": "Social Democratic Party",
+    "candidate_name": "Abba Alhaji Modu",
+    "running_mate": "Usman Abubakar Maikobi",
+    "age": 48,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/41f71265-9e74-42cd-be55-5733d4e4342f-final-list-borno-governorship.pdf"
+  },
+  {
+    "state": "Borno",
+    "party_code": "ZLP",
+    "party": "Zenith Labour Party",
+    "candidate_name": "Abdulhakeem Muhammad",
+    "running_mate": "Sulum Adam Modu",
+    "age": 39,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/41f71265-9e74-42cd-be55-5733d4e4342f-final-list-borno-governorship.pdf"
+  },
+  {
+    "state": "Adamawa",
+    "party_code": "A",
+    "party": "Accord",
+    "candidate_name": "Cholli Yahaya",
+    "running_mate": "Yunusa Peter",
+    "age": 43,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/424e2528-6aa2-452f-a551-9c9a9c055a4d-final-list-adamawa-governorship.pdf"
+  },
+  {
+    "state": "Adamawa",
+    "party_code": "AA",
+    "party": "Action Alliance",
+    "candidate_name": "Dawa Philip B",
+    "running_mate": "Abdulkadir Mohammed",
+    "age": 44,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/424e2528-6aa2-452f-a551-9c9a9c055a4d-final-list-adamawa-governorship.pdf"
+  },
+  {
+    "state": "Adamawa",
+    "party_code": "AAC",
+    "party": "African Action Congress",
+    "candidate_name": "Hussaini Sulaiman Tahir",
+    "running_mate": "Calvin Yusuf Pelene",
+    "age": 71,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/424e2528-6aa2-452f-a551-9c9a9c055a4d-final-list-adamawa-governorship.pdf"
+  },
+  {
+    "state": "Adamawa",
+    "party_code": "ADC",
+    "party": "African Democratic Congress",
+    "candidate_name": "Modibbo Hammantukur",
+    "running_mate": "Ribadu Aguwa Kevin Iliya",
+    "age": 59,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/424e2528-6aa2-452f-a551-9c9a9c055a4d-final-list-adamawa-governorship.pdf"
+  },
+  {
+    "state": "Adamawa",
+    "party_code": "ADP",
+    "party": "Action Democratic Party",
+    "candidate_name": "Umaru Babangida Bajabure",
+    "running_mate": "Zakariya Suzana",
+    "age": 46,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/424e2528-6aa2-452f-a551-9c9a9c055a4d-final-list-adamawa-governorship.pdf"
+  },
+  {
+    "state": "Adamawa",
+    "party_code": "APC",
+    "party": "All Progressives Congress",
+    "candidate_name": "Aminu Ahmed Galadima",
+    "running_mate": "Usman Adamu Dali Kamale",
+    "age": 62,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/424e2528-6aa2-452f-a551-9c9a9c055a4d-final-list-adamawa-governorship.pdf"
+  },
+  {
+    "state": "Adamawa",
+    "party_code": "APGA",
+    "party": "All Progressives Grand Alliance",
+    "candidate_name": "Bashir Suleiman Alhaji",
+    "running_mate": "Leneke Elliot Jesmiel",
+    "age": 47,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/424e2528-6aa2-452f-a551-9c9a9c055a4d-final-list-adamawa-governorship.pdf"
+  },
+  {
+    "state": "Adamawa",
+    "party_code": "APP",
+    "party": "Action Peoples Party",
+    "candidate_name": "Aliyu Suleiman",
+    "running_mate": "Emmanuel Ibrahim",
+    "age": 53,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/424e2528-6aa2-452f-a551-9c9a9c055a4d-final-list-adamawa-governorship.pdf"
+  },
+  {
+    "state": "Adamawa",
+    "party_code": "DLA",
+    "party": "Democratic Leadership Alliance",
+    "candidate_name": "Tame Vadlya Tizhe",
+    "running_mate": "Ali Amina Muhammad",
+    "age": 50,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/424e2528-6aa2-452f-a551-9c9a9c055a4d-final-list-adamawa-governorship.pdf"
+  },
+  {
+    "state": "Adamawa",
+    "party_code": "LP",
+    "party": "Labour Party",
+    "candidate_name": "Ishaku Elisha Cliff",
+    "running_mate": "Jauro Faruk Sanusi",
+    "age": 46,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/424e2528-6aa2-452f-a551-9c9a9c055a4d-final-list-adamawa-governorship.pdf"
+  },
+  {
+    "state": "Adamawa",
+    "party_code": "NDC",
+    "party": "Nigeria Democratic Congress",
+    "candidate_name": "Dahiru Aishatu Ahmed",
+    "running_mate": "Dominic Emmanuel Mapeo",
+    "age": 55,
+    "gender": "F",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/424e2528-6aa2-452f-a551-9c9a9c055a4d-final-list-adamawa-governorship.pdf"
+  },
+  {
+    "state": "Adamawa",
+    "party_code": "NNPP",
+    "party": "New Nigeria Peoples Party",
+    "candidate_name": "Bundi Ahmadu Pius",
+    "running_mate": "Umar Abubakar",
+    "age": 39,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/424e2528-6aa2-452f-a551-9c9a9c055a4d-final-list-adamawa-governorship.pdf"
+  },
+  {
+    "state": "Adamawa",
+    "party_code": "NRM",
+    "party": "National Rescue Movement",
+    "candidate_name": "Samuel Faith Monday",
+    "running_mate": "Usman Hassan",
+    "age": 41,
+    "gender": "F",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/424e2528-6aa2-452f-a551-9c9a9c055a4d-final-list-adamawa-governorship.pdf"
+  },
+  {
+    "state": "Adamawa",
+    "party_code": "PDP",
+    "party": "Peoples Democratic Party",
+    "candidate_name": "Vunobolki Maurice Michael",
+    "running_mate": "Wambai Abubakar Mahmud",
+    "age": 54,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/424e2528-6aa2-452f-a551-9c9a9c055a4d-final-list-adamawa-governorship.pdf"
+  },
+  {
+    "state": "Adamawa",
+    "party_code": "YPP",
+    "party": "Young Progressives Party",
+    "candidate_name": "Theman Wafarninyi",
+    "running_mate": "Abba Ahmed Sudi",
+    "age": 55,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/424e2528-6aa2-452f-a551-9c9a9c055a4d-final-list-adamawa-governorship.pdf"
+  },
+  {
+    "state": "Adamawa",
+    "party_code": "ZLP",
+    "party": "Zenith Labour Party",
+    "candidate_name": "Alahirah Maimako",
+    "running_mate": "Adamu Abdullahi",
+    "age": 68,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/424e2528-6aa2-452f-a551-9c9a9c055a4d-final-list-adamawa-governorship.pdf"
+  },
+  {
+    "state": "Benue",
+    "party_code": "A",
+    "party": "Accord",
+    "candidate_name": "Egbe Benson Ijachi",
+    "running_mate": "Ikpeme John",
+    "age": 57,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/49a4fc1e-6899-450c-bc1f-0388cd9bc963-final-list-benue-governorship.pdf"
+  },
+  {
+    "state": "Benue",
+    "party_code": "ADC",
+    "party": "African Democratic Congress",
+    "candidate_name": "Hembe Iorwase Herman",
+    "running_mate": "Abba John Abba",
+    "age": 51,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/49a4fc1e-6899-450c-bc1f-0388cd9bc963-final-list-benue-governorship.pdf"
+  },
+  {
+    "state": "Benue",
+    "party_code": "ADP",
+    "party": "Action Democratic Party",
+    "candidate_name": "Nyibiam Kwaghshir",
+    "running_mate": "Abu Adanu",
+    "age": 44,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/49a4fc1e-6899-450c-bc1f-0388cd9bc963-final-list-benue-governorship.pdf"
+  },
+  {
+    "state": "Benue",
+    "party_code": "APC",
+    "party": "All Progressives Congress",
+    "candidate_name": "Alia Hyacinth Iormem",
+    "running_mate": "Ode Samuel",
+    "age": 60,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/49a4fc1e-6899-450c-bc1f-0388cd9bc963-final-list-benue-governorship.pdf"
+  },
+  {
+    "state": "Benue",
+    "party_code": "APM",
+    "party": "Allied Peoples Movement",
+    "candidate_name": "Adagba D. Iorhen",
+    "running_mate": "Alade Ojonugwa Martha",
+    "age": 37,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/49a4fc1e-6899-450c-bc1f-0388cd9bc963-final-list-benue-governorship.pdf"
+  },
+  {
+    "state": "Benue",
+    "party_code": "APP",
+    "party": "Action Peoples Party",
+    "candidate_name": "Ujah Mercy Engole",
+    "running_mate": "Gwanger Samuel Kavnen",
+    "age": 43,
+    "gender": "F",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/49a4fc1e-6899-450c-bc1f-0388cd9bc963-final-list-benue-governorship.pdf"
+  },
+  {
+    "state": "Benue",
+    "party_code": "DLA",
+    "party": "Democratic Leadership Alliance",
+    "candidate_name": "Ochenehi Dominic",
+    "running_mate": "Omeji Ochoechi",
+    "age": 44,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/49a4fc1e-6899-450c-bc1f-0388cd9bc963-final-list-benue-governorship.pdf"
+  },
+  {
+    "state": "Benue",
+    "party_code": "LP",
+    "party": "Labour Party",
+    "candidate_name": "Byuan Mathias Terwase",
+    "running_mate": "Obetta Juliana",
+    "age": 51,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/49a4fc1e-6899-450c-bc1f-0388cd9bc963-final-list-benue-governorship.pdf"
+  },
+  {
+    "state": "Benue",
+    "party_code": "NDC",
+    "party": "Nigeria Democratic Congress",
+    "candidate_name": "Shija Terhemba",
+    "running_mate": "Edoh Raymond",
+    "age": 65,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/49a4fc1e-6899-450c-bc1f-0388cd9bc963-final-list-benue-governorship.pdf"
+  },
+  {
+    "state": "Benue",
+    "party_code": "NRM",
+    "party": "National Rescue Movement",
+    "candidate_name": "Wombo Terese Paul",
+    "running_mate": "Ogbu Pius Ogbu",
+    "age": 35,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/49a4fc1e-6899-450c-bc1f-0388cd9bc963-final-list-benue-governorship.pdf"
+  },
+  {
+    "state": "Benue",
+    "party_code": "PRP",
+    "party": "People's Redemption Party",
+    "candidate_name": "Chenge Roseline Ada",
+    "running_mate": "Ibu Emmanuel Gwaza",
+    "age": 55,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/49a4fc1e-6899-450c-bc1f-0388cd9bc963-final-list-benue-governorship.pdf"
+  },
+  {
+    "state": "Benue",
+    "party_code": "SDP",
+    "party": "Social Democratic Party",
+    "candidate_name": "Hon Sebastine Tartenger",
+    "running_mate": "Oga Margaret",
+    "age": 58,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/49a4fc1e-6899-450c-bc1f-0388cd9bc963-final-list-benue-governorship.pdf"
+  },
+  {
+    "state": "Benue",
+    "party_code": "ZLP",
+    "party": "Zenith Labour Party",
+    "candidate_name": "Ogbe Simon Ocheme",
+    "running_mate": "Gboko Robert",
+    "age": 35,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/49a4fc1e-6899-450c-bc1f-0388cd9bc963-final-list-benue-governorship.pdf"
+  },
+  {
+    "state": "Akwa Ibom",
+    "party_code": "A",
+    "party": "Accord",
+    "candidate_name": "Akpan Ignatius Cyril",
+    "running_mate": "Essien Mfon Bassey",
+    "age": 43,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4e31eae9-3721-421d-8ccc-f8c02f3eb62a-final-list-akwa-ibom-governorship.pdf"
+  },
+  {
+    "state": "Akwa Ibom",
+    "party_code": "AA",
+    "party": "Action Alliance",
+    "candidate_name": "Otong Edidiong Effiong",
+    "running_mate": "Etto Maikhael Bassey",
+    "age": 46,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4e31eae9-3721-421d-8ccc-f8c02f3eb62a-final-list-akwa-ibom-governorship.pdf"
+  },
+  {
+    "state": "Akwa Ibom",
+    "party_code": "AAC",
+    "party": "African Action Congress",
+    "candidate_name": "Udoh Stephen Mfon",
+    "running_mate": "Anthony Emem Frank",
+    "age": 46,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4e31eae9-3721-421d-8ccc-f8c02f3eb62a-final-list-akwa-ibom-governorship.pdf"
+  },
+  {
+    "state": "Akwa Ibom",
+    "party_code": "ADC",
+    "party": "African Democratic Congress",
+    "candidate_name": "John James Akpanudoedehe",
+    "running_mate": "Nsien Mkpombuk Tommy",
+    "age": 62,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4e31eae9-3721-421d-8ccc-f8c02f3eb62a-final-list-akwa-ibom-governorship.pdf"
+  },
+  {
+    "state": "Akwa Ibom",
+    "party_code": "ADP",
+    "party": "Action Democratic Party",
+    "candidate_name": "Archibong Inimbom Nsikak",
+    "running_mate": "Ekerette Solomon",
+    "age": 39,
+    "gender": "F",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4e31eae9-3721-421d-8ccc-f8c02f3eb62a-final-list-akwa-ibom-governorship.pdf"
+  },
+  {
+    "state": "Akwa Ibom",
+    "party_code": "APC",
+    "party": "All Progressives Congress",
+    "candidate_name": "Eno Umo Bassey",
+    "running_mate": "Eyakenyi Akon Etim",
+    "age": 62,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4e31eae9-3721-421d-8ccc-f8c02f3eb62a-final-list-akwa-ibom-governorship.pdf"
+  },
+  {
+    "state": "Akwa Ibom",
+    "party_code": "APGA",
+    "party": "All Progressives Grand Alliance",
+    "candidate_name": "Jimmy Stella Monday",
+    "running_mate": "Akpaetor Augustine Augustine",
+    "age": 41,
+    "gender": "F",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4e31eae9-3721-421d-8ccc-f8c02f3eb62a-final-list-akwa-ibom-governorship.pdf"
+  },
+  {
+    "state": "Akwa Ibom",
+    "party_code": "APM",
+    "party": "Allied Peoples Movement",
+    "candidate_name": "Udokpan Nsidibe Sampson",
+    "running_mate": "Uttah Udoibe Idorcnyin",
+    "age": 61,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4e31eae9-3721-421d-8ccc-f8c02f3eb62a-final-list-akwa-ibom-governorship.pdf"
+  },
+  {
+    "state": "Akwa Ibom",
+    "party_code": "APP",
+    "party": "Action Peoples Party",
+    "candidate_name": "Umoh Emem",
+    "running_mate": "Nene Okon Ekpo",
+    "age": 36,
+    "gender": "F",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4e31eae9-3721-421d-8ccc-f8c02f3eb62a-final-list-akwa-ibom-governorship.pdf"
+  },
+  {
+    "state": "Akwa Ibom",
+    "party_code": "DLA",
+    "party": "Democratic Leadership Alliance",
+    "candidate_name": "Akpan Jeremiah Udoh",
+    "running_mate": "Afahameh Effiong Okon",
+    "age": 48,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4e31eae9-3721-421d-8ccc-f8c02f3eb62a-final-list-akwa-ibom-governorship.pdf"
+  },
+  {
+    "state": "Akwa Ibom",
+    "party_code": "LP",
+    "party": "Labour Party",
+    "candidate_name": "Mbaba Michael Bush",
+    "running_mate": "Mathew Salome Ignatius",
+    "age": 55,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4e31eae9-3721-421d-8ccc-f8c02f3eb62a-final-list-akwa-ibom-governorship.pdf"
+  },
+  {
+    "state": "Akwa Ibom",
+    "party_code": "NDC",
+    "party": "Nigeria Democratic Congress",
+    "candidate_name": "Enyong Michael Okon",
+    "running_mate": "Owoh Nnamdie Brown",
+    "age": 57,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4e31eae9-3721-421d-8ccc-f8c02f3eb62a-final-list-akwa-ibom-governorship.pdf"
+  },
+  {
+    "state": "Akwa Ibom",
+    "party_code": "NDP",
+    "party": "National Democratic Party",
+    "candidate_name": "Akpan Michael Udo",
+    "running_mate": "Orok Asuquo Ekpeyong",
+    "age": 58,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4e31eae9-3721-421d-8ccc-f8c02f3eb62a-final-list-akwa-ibom-governorship.pdf"
+  },
+  {
+    "state": "Akwa Ibom",
+    "party_code": "NNPP",
+    "party": "New Nigeria Peoples Party",
+    "candidate_name": "Inemesit Edem Akpan",
+    "running_mate": "Okodi Josephine Ntukenyin",
+    "age": 50,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4e31eae9-3721-421d-8ccc-f8c02f3eb62a-final-list-akwa-ibom-governorship.pdf"
+  },
+  {
+    "state": "Akwa Ibom",
+    "party_code": "NRM",
+    "party": "National Rescue Movement",
+    "candidate_name": "Ekong Mfon Udo",
+    "running_mate": "James Abraham Okon",
+    "age": 52,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4e31eae9-3721-421d-8ccc-f8c02f3eb62a-final-list-akwa-ibom-governorship.pdf"
+  },
+  {
+    "state": "Akwa Ibom",
+    "party_code": "PDP",
+    "party": "Peoples Democratic Party",
+    "candidate_name": "Brownson Ibanga Akpan",
+    "running_mate": "Jonathan Philomena Joe",
+    "age": 48,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4e31eae9-3721-421d-8ccc-f8c02f3eb62a-final-list-akwa-ibom-governorship.pdf"
+  },
+  {
+    "state": "Akwa Ibom",
+    "party_code": "PRP",
+    "party": "People's Redemption Party",
+    "candidate_name": "George Mfonobong Edet",
+    "running_mate": "Bassey Samuel Emmanuel Jimmy",
+    "age": 45,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4e31eae9-3721-421d-8ccc-f8c02f3eb62a-final-list-akwa-ibom-governorship.pdf"
+  },
+  {
+    "state": "Akwa Ibom",
+    "party_code": "SDP",
+    "party": "Social Democratic Party",
+    "candidate_name": "Effiong Asuomo Rosemary",
+    "running_mate": "Bassey-Esang Eti Effiong",
+    "age": 49,
+    "gender": "F",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4e31eae9-3721-421d-8ccc-f8c02f3eb62a-final-list-akwa-ibom-governorship.pdf"
+  },
+  {
+    "state": "Akwa Ibom",
+    "party_code": "ZLP",
+    "party": "Zenith Labour Party",
+    "candidate_name": "Umo Blessing Okon",
+    "running_mate": "Ebienang Bassey Udo",
+    "age": 48,
+    "gender": "F",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/4e31eae9-3721-421d-8ccc-f8c02f3eb62a-final-list-akwa-ibom-governorship.pdf"
+  },
+  {
+    "state": "Plateau",
+    "party_code": "A",
+    "party": "Accord",
+    "candidate_name": "Umaru Ankara Yakubu",
+    "running_mate": "Sati Monica Dangkat",
+    "age": 60,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/66c1890f-8fff-449e-bbb7-c479b9cd09bd-final-list-plateau-governorship.pdf"
+  },
+  {
+    "state": "Plateau",
+    "party_code": "AAC",
+    "party": "African Action Congress",
+    "candidate_name": "Ayuba Adams Pangk",
+    "running_mate": "David Eunice Irimiya",
+    "age": 47,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/66c1890f-8fff-449e-bbb7-c479b9cd09bd-final-list-plateau-governorship.pdf"
+  },
+  {
+    "state": "Plateau",
+    "party_code": "ADC",
+    "party": "African Democratic Congress",
+    "candidate_name": "Sura John Sunday Pwajok-Kele",
+    "running_mate": "Chundung Bitrus",
+    "age": 61,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/66c1890f-8fff-449e-bbb7-c479b9cd09bd-final-list-plateau-governorship.pdf"
+  },
+  {
+    "state": "Plateau",
+    "party_code": "ADP",
+    "party": "Action Democratic Party",
+    "candidate_name": "Dawop Sani Sa'idu",
+    "running_mate": "Badung Gabriel Sunday",
+    "age": 60,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/66c1890f-8fff-449e-bbb7-c479b9cd09bd-final-list-plateau-governorship.pdf"
+  },
+  {
+    "state": "Plateau",
+    "party_code": "APC",
+    "party": "All Progressives Congress",
+    "candidate_name": "Mutfwang Caleb Manasseh",
+    "running_mate": "Piyo Josephine Chundung",
+    "age": 61,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/66c1890f-8fff-449e-bbb7-c479b9cd09bd-final-list-plateau-governorship.pdf"
+  },
+  {
+    "state": "Plateau",
+    "party_code": "APGA",
+    "party": "All Progressives Grand Alliance",
+    "candidate_name": "Jega Isa Arzuka",
+    "running_mate": "Coker Olu Dayo",
+    "age": 61,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/66c1890f-8fff-449e-bbb7-c479b9cd09bd-final-list-plateau-governorship.pdf"
+  },
+  {
+    "state": "Plateau",
+    "party_code": "APM",
+    "party": "Allied Peoples Movement",
+    "candidate_name": "Danauta Kyarshik Samuel",
+    "running_mate": "Rwang-Pam Kaneng",
+    "age": 50,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/66c1890f-8fff-449e-bbb7-c479b9cd09bd-final-list-plateau-governorship.pdf"
+  },
+  {
+    "state": "Plateau",
+    "party_code": "APP",
+    "party": "Action Peoples Party",
+    "candidate_name": "Muhammad Aminu Hadi",
+    "running_mate": "Dapas Nanchin Dala",
+    "age": 38,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/66c1890f-8fff-449e-bbb7-c479b9cd09bd-final-list-plateau-governorship.pdf"
+  },
+  {
+    "state": "Plateau",
+    "party_code": "DLA",
+    "party": "Democratic Leadership Alliance",
+    "candidate_name": "Yusuf Sani Umar",
+    "running_mate": "Datit Tongriang Mildred",
+    "age": 50,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/66c1890f-8fff-449e-bbb7-c479b9cd09bd-final-list-plateau-governorship.pdf"
+  },
+  {
+    "state": "Plateau",
+    "party_code": "LP",
+    "party": "Labour Party",
+    "candidate_name": "Nura Tanko",
+    "running_mate": "Nancwat Joseph",
+    "age": 55,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/66c1890f-8fff-449e-bbb7-c479b9cd09bd-final-list-plateau-governorship.pdf"
+  },
+  {
+    "state": "Plateau",
+    "party_code": "NDC",
+    "party": "Nigeria Democratic Congress",
+    "candidate_name": "Akuns Jonathan Sunday",
+    "running_mate": "Pwajok Jonathan Jahwon",
+    "age": 64,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/66c1890f-8fff-449e-bbb7-c479b9cd09bd-final-list-plateau-governorship.pdf"
+  },
+  {
+    "state": "Plateau",
+    "party_code": "NDP",
+    "party": "National Democratic Party",
+    "candidate_name": "Yohanna Wilson Yilpan",
+    "running_mate": "Umar Zahiri Idris",
+    "age": 37,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/66c1890f-8fff-449e-bbb7-c479b9cd09bd-final-list-plateau-governorship.pdf"
+  },
+  {
+    "state": "Plateau",
+    "party_code": "NRM",
+    "party": "National Rescue Movement",
+    "candidate_name": "Cosmas Jarlath",
+    "running_mate": "Kaduna Charity",
+    "age": 53,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/66c1890f-8fff-449e-bbb7-c479b9cd09bd-final-list-plateau-governorship.pdf"
+  },
+  {
+    "state": "Plateau",
+    "party_code": "PDP",
+    "party": "Peoples Democratic Party",
+    "candidate_name": "Ropshik Kefas Wungak",
+    "running_mate": "Kim Daniel Dung",
+    "age": 50,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/66c1890f-8fff-449e-bbb7-c479b9cd09bd-final-list-plateau-governorship.pdf"
+  },
+  {
+    "state": "Plateau",
+    "party_code": "SDP",
+    "party": "Social Democratic Party",
+    "candidate_name": "Dafup Simput Eagles",
+    "running_mate": "Ruth Botsha Kim,",
+    "age": 38,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/66c1890f-8fff-449e-bbb7-c479b9cd09bd-final-list-plateau-governorship.pdf"
+  },
+  {
+    "state": "Plateau",
+    "party_code": "YPP",
+    "party": "Young Progressives Party",
+    "candidate_name": "Jonathan Dalong Dogara",
+    "running_mate": "Izi Ruth Odi",
+    "age": 37,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/66c1890f-8fff-449e-bbb7-c479b9cd09bd-final-list-plateau-governorship.pdf"
+  },
+  {
+    "state": "Plateau",
+    "party_code": "ZLP",
+    "party": "Zenith Labour Party",
+    "candidate_name": "Bingel Hurung Philomina",
+    "running_mate": "Sani Yusuf",
+    "age": 46,
+    "gender": "F",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/66c1890f-8fff-449e-bbb7-c479b9cd09bd-final-list-plateau-governorship.pdf"
+  },
+  {
+    "state": "Oyo",
+    "party_code": "A",
+    "party": "Accord",
+    "candidate_name": "Oriyomi Hamzat Abdulrahman",
+    "running_mate": "Adesokan Taiwo Bimpe",
+    "age": 46,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf"
+  },
+  {
+    "state": "Oyo",
+    "party_code": "AAC",
+    "party": "African Action Congress",
+    "candidate_name": "Oladele Saheed",
+    "running_mate": "Jaye Damola Tunrayo",
+    "age": 44,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf"
+  },
+  {
+    "state": "Oyo",
+    "party_code": "ADC",
+    "party": "African Democratic Congress",
+    "candidate_name": "Adegoke Taofeek Adegboyega",
+    "running_mate": "Salako Aderoju Oladayo",
+    "age": 62,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf"
+  },
+  {
+    "state": "Oyo",
+    "party_code": "ADP",
+    "party": "Action Democratic Party",
+    "candidate_name": "Olatunji Kunle James",
+    "running_mate": "Olanrewaju Taofeek",
+    "age": 58,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf"
+  },
+  {
+    "state": "Oyo",
+    "party_code": "APC",
+    "party": "All Progressives Congress",
+    "candidate_name": "Alli Sharafadeen Abiodun",
+    "running_mate": "Adedeji Adesoji Michael",
+    "age": 63,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf"
+  },
+  {
+    "state": "Oyo",
+    "party_code": "APGA",
+    "party": "All Progressives Grand Alliance",
+    "candidate_name": "Salami Gbolagade Tajudeen",
+    "running_mate": "Oyewole Emmanuel Oyetayo",
+    "age": 58,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf"
+  },
+  {
+    "state": "Oyo",
+    "party_code": "APM",
+    "party": "Allied Peoples Movement",
+    "candidate_name": "Adekanmbi Abimbola",
+    "running_mate": "Salawu Muftau Open",
+    "age": 53,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf"
+  },
+  {
+    "state": "Oyo",
+    "party_code": "APP",
+    "party": "Action Peoples Party",
+    "candidate_name": "Tijani Ismaila Akinboye",
+    "running_mate": "Faneye Yemisi",
+    "age": 64,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf"
+  },
+  {
+    "state": "Oyo",
+    "party_code": "LP",
+    "party": "Labour Party",
+    "candidate_name": "Kareem Thompson Sola",
+    "running_mate": "Olabode Simeon Bolaji",
+    "age": 58,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf"
+  },
+  {
+    "state": "Oyo",
+    "party_code": "NDC",
+    "party": "Nigeria Democratic Congress",
+    "candidate_name": "Yusuf Akim Adebola Olowookere",
+    "running_mate": "Monsurat Ayoade",
+    "age": 57,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf"
+  },
+  {
+    "state": "Oyo",
+    "party_code": "NDP",
+    "party": "National Democratic Party",
+    "candidate_name": "Taiwo Ibiyemi Otegbeye",
+    "running_mate": "Adeniji Seliat Olajumoke",
+    "age": 59,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf"
+  },
+  {
+    "state": "Oyo",
+    "party_code": "NNPP",
+    "party": "New Nigeria Peoples Party",
+    "candidate_name": "Ogunjimi Adewumi Joseph",
+    "running_mate": "Folawiyo Moshood Oladipupo",
+    "age": 65,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf"
+  },
+  {
+    "state": "Oyo",
+    "party_code": "NRM",
+    "party": "National Rescue Movement",
+    "candidate_name": "Afolabi Taofeek Ademola",
+    "running_mate": "Oyinola Oluwakemi Toyin",
+    "age": 60,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf"
+  },
+  {
+    "state": "Oyo",
+    "party_code": "PDP",
+    "party": "Peoples Democratic Party",
+    "candidate_name": "Gbolarumi Hazeem Ola",
+    "running_mate": "Aderoju Ademola Emmanuel",
+    "age": 69,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf"
+  },
+  {
+    "state": "Oyo",
+    "party_code": "PRP",
+    "party": "People's Redemption Party",
+    "candidate_name": "Yinusa Kazeem Ayandoye",
+    "running_mate": "Olaifa Sola Otolola",
+    "age": 52,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf"
+  },
+  {
+    "state": "Oyo",
+    "party_code": "YPP",
+    "party": "Young Progressives Party",
+    "candidate_name": "Adeyemi Idowu Adedeji",
+    "running_mate": "Adetunji Adeniyi Temitope",
+    "age": 46,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf"
+  },
+  {
+    "state": "Oyo",
+    "party_code": "ZLP",
+    "party": "Zenith Labour Party",
+    "candidate_name": "Azzan Waheed Olanrewaju",
+    "running_mate": "Oladokun Ajibola Johnson",
+    "age": 66,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/67453900-d8a3-4c9a-a123-595e678b8529-final-list-oyo-governorship.pdf"
+  },
+  {
+    "state": "Abia",
+    "party_code": "AAC",
+    "party": "African Action Congress",
+    "candidate_name": "Umezurike Doris Uzumma",
+    "running_mate": "Chionye Nnabugwu Chukwudi",
+    "age": 39,
+    "gender": "F",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/6ee29a2b-0c92-480e-b469-a457351c499d-final-list-abia-governorship.pdf"
+  },
+  {
+    "state": "Abia",
+    "party_code": "ADC",
+    "party": "African Democratic Congress",
+    "candidate_name": "Kalu Kalu Agu",
+    "running_mate": "Alozie Ogadinma Darlington",
+    "age": 53,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/6ee29a2b-0c92-480e-b469-a457351c499d-final-list-abia-governorship.pdf"
+  },
+  {
+    "state": "Abia",
+    "party_code": "ADP",
+    "party": "Action Democratic Party",
+    "candidate_name": "Ikechukwu George Nwachukwu",
+    "running_mate": "Obasi Rossy Emmanuel",
+    "age": 43,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/6ee29a2b-0c92-480e-b469-a457351c499d-final-list-abia-governorship.pdf"
+  },
+  {
+    "state": "Abia",
+    "party_code": "APC",
+    "party": "All Progressives Congress",
+    "candidate_name": "Opah Eric Chinemeucheya",
+    "running_mate": "Egbe Godswill Agu",
+    "age": 55,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/6ee29a2b-0c92-480e-b469-a457351c499d-final-list-abia-governorship.pdf"
+  },
+  {
+    "state": "Abia",
+    "party_code": "APGA",
+    "party": "All Progressives Grand Alliance",
+    "candidate_name": "Ijioma Uchechukwu Charles",
+    "running_mate": "Ehiemere Augustine Chinonye",
+    "age": 52,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/6ee29a2b-0c92-480e-b469-a457351c499d-final-list-abia-governorship.pdf"
+  },
+  {
+    "state": "Abia",
+    "party_code": "APM",
+    "party": "Allied Peoples Movement",
+    "candidate_name": "Umunnah Victor Jireh",
+    "running_mate": "Nwosu Emmanuella Nnenna",
+    "age": 51,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/6ee29a2b-0c92-480e-b469-a457351c499d-final-list-abia-governorship.pdf"
+  },
+  {
+    "state": "Abia",
+    "party_code": "APP",
+    "party": "Action Peoples Party",
+    "candidate_name": "Ijioma Nwokoro Ijioma",
+    "running_mate": "Nwoloki Lucky Eze",
+    "age": 63,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/6ee29a2b-0c92-480e-b469-a457351c499d-final-list-abia-governorship.pdf"
+  },
+  {
+    "state": "Abia",
+    "party_code": "LP",
+    "party": "Labour Party",
+    "candidate_name": "Otti Alex Chioma",
+    "running_mate": "Emetu Ikechukwu Lekwachi",
+    "age": 61,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/6ee29a2b-0c92-480e-b469-a457351c499d-final-list-abia-governorship.pdf"
+  },
+  {
+    "state": "Abia",
+    "party_code": "NDP",
+    "party": "National Democratic Party",
+    "candidate_name": "Leo Onyekwere",
+    "running_mate": "Uchenna Oleh",
+    "age": 61,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/6ee29a2b-0c92-480e-b469-a457351c499d-final-list-abia-governorship.pdf"
+  },
+  {
+    "state": "Abia",
+    "party_code": "NNPP",
+    "party": "New Nigeria Peoples Party",
+    "candidate_name": "Anthony Kelechi Apugo",
+    "running_mate": "Nwokoji Chris Nwaobilor",
+    "age": 56,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/6ee29a2b-0c92-480e-b469-a457351c499d-final-list-abia-governorship.pdf"
+  },
+  {
+    "state": "Abia",
+    "party_code": "NRM",
+    "party": "National Rescue Movement",
+    "candidate_name": "Jerry Jerry",
+    "running_mate": "Nathaniel Ngozi Oyedia",
+    "age": 61,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/6ee29a2b-0c92-480e-b469-a457351c499d-final-list-abia-governorship.pdf"
+  },
+  {
+    "state": "Abia",
+    "party_code": "PDP",
+    "party": "Peoples Democratic Party",
+    "candidate_name": "Anosike Kelechi",
+    "running_mate": "Amah Abraham Nnanna",
+    "age": 52,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/6ee29a2b-0c92-480e-b469-a457351c499d-final-list-abia-governorship.pdf"
+  },
+  {
+    "state": "Abia",
+    "party_code": "SDP",
+    "party": "Social Democratic Party",
+    "candidate_name": "Obasi Uba Ekeagbara",
+    "running_mate": "Atuzie Loveday",
+    "age": 55,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/6ee29a2b-0c92-480e-b469-a457351c499d-final-list-abia-governorship.pdf"
+  },
+  {
+    "state": "Abia",
+    "party_code": "ZLP",
+    "party": "Zenith Labour Party",
+    "candidate_name": "Onukwue Prince Chibunna",
+    "running_mate": "Abalogu Doris Odochi",
+    "age": 50,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/6ee29a2b-0c92-480e-b469-a457351c499d-final-list-abia-governorship.pdf"
+  },
+  {
+    "state": "Rivers",
+    "party_code": "A",
+    "party": "Accord",
+    "candidate_name": "Chibuzor Israel Rain",
+    "running_mate": "Davies Joy Jebba Ikubogh",
+    "age": 43,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/81d476df-5101-426b-af72-8e493dba1cb2-final-list-rivers-governorship.pdf"
+  },
+  {
+    "state": "Rivers",
+    "party_code": "AAC",
+    "party": "African Action Congress",
+    "candidate_name": "West Ivy",
+    "running_mate": "Eletuo Ezekiel Ijendu",
+    "age": 47,
+    "gender": "F",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/81d476df-5101-426b-af72-8e493dba1cb2-final-list-rivers-governorship.pdf"
+  },
+  {
+    "state": "Rivers",
+    "party_code": "ADC",
+    "party": "African Democratic Congress",
+    "candidate_name": "Pidomson Gabriel Baritulem",
+    "running_mate": "Okumgba David Amapakaye",
+    "age": 56,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/81d476df-5101-426b-af72-8e493dba1cb2-final-list-rivers-governorship.pdf"
+  },
+  {
+    "state": "Rivers",
+    "party_code": "ADP",
+    "party": "Action Democratic Party",
+    "candidate_name": "Lawson Anyanate Angel",
+    "running_mate": "Orlu Ibrahim Nyekachi",
+    "age": 50,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/81d476df-5101-426b-af72-8e493dba1cb2-final-list-rivers-governorship.pdf"
+  },
+  {
+    "state": "Rivers",
+    "party_code": "APC",
+    "party": "All Progressives Congress",
+    "candidate_name": "Chinda Kingsley Ogundu",
+    "running_mate": "Jack Major Miakiapuye",
+    "age": 60,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/81d476df-5101-426b-af72-8e493dba1cb2-final-list-rivers-governorship.pdf"
+  },
+  {
+    "state": "Rivers",
+    "party_code": "APGA",
+    "party": "All Progressives Grand Alliance",
+    "candidate_name": "Idoniboye-Obu Omangima",
+    "running_mate": "John-Woke Geraldine",
+    "age": 52,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/81d476df-5101-426b-af72-8e493dba1cb2-final-list-rivers-governorship.pdf"
+  },
+  {
+    "state": "Rivers",
+    "party_code": "APM",
+    "party": "Allied Peoples Movement",
+    "candidate_name": "Whyte Churchill Dagogo",
+    "running_mate": "Badom Zaavalo",
+    "age": 48,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/81d476df-5101-426b-af72-8e493dba1cb2-final-list-rivers-governorship.pdf"
+  },
+  {
+    "state": "Rivers",
+    "party_code": "APP",
+    "party": "Action Peoples Party",
+    "candidate_name": "Atata Okechukwu Kenneth",
+    "running_mate": "Dappa Kelvin",
+    "age": 56,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/81d476df-5101-426b-af72-8e493dba1cb2-final-list-rivers-governorship.pdf"
+  },
+  {
+    "state": "Rivers",
+    "party_code": "BP",
+    "party": "Boot Party",
+    "candidate_name": "Benjamin Abednego Oli",
+    "running_mate": "Amadi Justice",
+    "age": 44,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/81d476df-5101-426b-af72-8e493dba1cb2-final-list-rivers-governorship.pdf"
+  },
+  {
+    "state": "Rivers",
+    "party_code": "DLA",
+    "party": "Democratic Leadership Alliance",
+    "candidate_name": "Warigbani Ezekiel Zebulun",
+    "running_mate": "Joseph Parry Udo",
+    "age": 51,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/81d476df-5101-426b-af72-8e493dba1cb2-final-list-rivers-governorship.pdf"
+  },
+  {
+    "state": "Rivers",
+    "party_code": "LP",
+    "party": "Labour Party",
+    "candidate_name": "Boms Chima Ernest",
+    "running_mate": "Jumbo Jessica Robert",
+    "age": 59,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/81d476df-5101-426b-af72-8e493dba1cb2-final-list-rivers-governorship.pdf"
+  },
+  {
+    "state": "Rivers",
+    "party_code": "NDC",
+    "party": "Nigeria Democratic Congress",
+    "candidate_name": "Lilu-Briggs Dumo Owukori",
+    "running_mate": "Nwielaghi Barieenee Michael",
+    "age": 62,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/81d476df-5101-426b-af72-8e493dba1cb2-final-list-rivers-governorship.pdf"
+  },
+  {
+    "state": "Rivers",
+    "party_code": "NDP",
+    "party": "National Democratic Party",
+    "candidate_name": "Opusunju Silva",
+    "running_mate": "Darlington Derek Chibuikem Nwaigwe",
+    "age": 68,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/81d476df-5101-426b-af72-8e493dba1cb2-final-list-rivers-governorship.pdf"
+  },
+  {
+    "state": "Rivers",
+    "party_code": "NNPP",
+    "party": "New Nigeria Peoples Party",
+    "candidate_name": "Pepple Wari Dienye",
+    "running_mate": "Gorgewill Abiye",
+    "age": 43,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/81d476df-5101-426b-af72-8e493dba1cb2-final-list-rivers-governorship.pdf"
+  },
+  {
+    "state": "Rivers",
+    "party_code": "NRM",
+    "party": "National Rescue Movement",
+    "candidate_name": "Minaibim Harry",
+    "running_mate": "Njoku Nkwachukwu",
+    "age": 61,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/81d476df-5101-426b-af72-8e493dba1cb2-final-list-rivers-governorship.pdf"
+  },
+  {
+    "state": "Rivers",
+    "party_code": "PDP",
+    "party": "Peoples Democratic Party",
+    "candidate_name": "Ejekwu Samuel Soni",
+    "running_mate": "Ehuwa Pirinye Kabaka",
+    "age": 60,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/81d476df-5101-426b-af72-8e493dba1cb2-final-list-rivers-governorship.pdf"
+  },
+  {
+    "state": "Rivers",
+    "party_code": "PRP",
+    "party": "People's Redemption Party",
+    "candidate_name": "Kieghe Nature Dumale",
+    "running_mate": "Membere Ibigbeye Deborah",
+    "age": 49,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/81d476df-5101-426b-af72-8e493dba1cb2-final-list-rivers-governorship.pdf"
+  },
+  {
+    "state": "Rivers",
+    "party_code": "SDP",
+    "party": "Social Democratic Party",
+    "candidate_name": "Ben-Gurion J. Peter",
+    "running_mate": "Ugochukwu Hekerem",
+    "age": 61,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/81d476df-5101-426b-af72-8e493dba1cb2-final-list-rivers-governorship.pdf"
+  },
+  {
+    "state": "Rivers",
+    "party_code": "ZLP",
+    "party": "Zenith Labour Party",
+    "candidate_name": "Hart Victor Godwin",
+    "running_mate": "Akpelu Nnamdi Aguma",
+    "age": 47,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/81d476df-5101-426b-af72-8e493dba1cb2-final-list-rivers-governorship.pdf"
+  },
+  {
+    "state": "Yobe",
+    "party_code": "ADC",
+    "party": "African Democratic Congress",
+    "candidate_name": "Kassim Gaidam",
+    "running_mate": "Kori Lawan Mohammed",
+    "age": 67,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/823ae984-9a7e-46a3-a95a-8cba4fd301db-final-list-yobe-governorship.pdf"
+  },
+  {
+    "state": "Yobe",
+    "party_code": "ADP",
+    "party": "Action Democratic Party",
+    "candidate_name": "Mohammed Nasiru Saleh",
+    "running_mate": "Haruna Saleh Lawan",
+    "age": 45,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/823ae984-9a7e-46a3-a95a-8cba4fd301db-final-list-yobe-governorship.pdf"
+  },
+  {
+    "state": "Yobe",
+    "party_code": "APC",
+    "party": "All Progressives Congress",
+    "candidate_name": "Wali Baba Mallam",
+    "running_mate": "Samanja Saleh",
+    "age": 67,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/823ae984-9a7e-46a3-a95a-8cba4fd301db-final-list-yobe-governorship.pdf"
+  },
+  {
+    "state": "Yobe",
+    "party_code": "APM",
+    "party": "Allied Peoples Movement",
+    "candidate_name": "Ibrahim Idrissa Madaki",
+    "running_mate": "Bukar Hamza Kolo",
+    "age": 44,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/823ae984-9a7e-46a3-a95a-8cba4fd301db-final-list-yobe-governorship.pdf"
+  },
+  {
+    "state": "Yobe",
+    "party_code": "APP",
+    "party": "Action Peoples Party",
+    "candidate_name": "Adamu Umar",
+    "running_mate": "Zarau Hassan Daya",
+    "age": 47,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/823ae984-9a7e-46a3-a95a-8cba4fd301db-final-list-yobe-governorship.pdf"
+  },
+  {
+    "state": "Yobe",
+    "party_code": "LP",
+    "party": "Labour Party",
+    "candidate_name": "Kolomi Aji",
+    "running_mate": "Yawale Hassan",
+    "age": 62,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/823ae984-9a7e-46a3-a95a-8cba4fd301db-final-list-yobe-governorship.pdf"
+  },
+  {
+    "state": "Yobe",
+    "party_code": "NDC",
+    "party": "Nigeria Democratic Congress",
+    "candidate_name": "Ibrahim Mallam Shuaibu",
+    "running_mate": "Modu Kalarembe",
+    "age": 63,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/823ae984-9a7e-46a3-a95a-8cba4fd301db-final-list-yobe-governorship.pdf"
+  },
+  {
+    "state": "Yobe",
+    "party_code": "NDP",
+    "party": "National Democratic Party",
+    "candidate_name": "Umar Mohammed",
+    "running_mate": "Umar Mohammed",
+    "age": 42,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/823ae984-9a7e-46a3-a95a-8cba4fd301db-final-list-yobe-governorship.pdf"
+  },
+  {
+    "state": "Yobe",
+    "party_code": "NRM",
+    "party": "National Rescue Movement",
+    "candidate_name": "Abbagana Grema Muhammad",
+    "running_mate": "Umar Muhammad",
+    "age": 38,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/823ae984-9a7e-46a3-a95a-8cba4fd301db-final-list-yobe-governorship.pdf"
+  },
+  {
+    "state": "Yobe",
+    "party_code": "PDP",
+    "party": "Peoples Democratic Party",
+    "candidate_name": "Usman Abdullahi",
+    "running_mate": "Masta Goni Mallam",
+    "age": 46,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/823ae984-9a7e-46a3-a95a-8cba4fd301db-final-list-yobe-governorship.pdf"
+  },
+  {
+    "state": "Yobe",
+    "party_code": "SDP",
+    "party": "Social Democratic Party",
+    "candidate_name": "Bature Abba",
+    "running_mate": "Haruna Sale",
+    "age": 57,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/823ae984-9a7e-46a3-a95a-8cba4fd301db-final-list-yobe-governorship.pdf"
+  },
+  {
+    "state": "Yobe",
+    "party_code": "YPP",
+    "party": "Young Progressives Party",
+    "candidate_name": "Dawud Muhammad",
+    "running_mate": "Bashir Batta Abdallah",
+    "age": 43,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/823ae984-9a7e-46a3-a95a-8cba4fd301db-final-list-yobe-governorship.pdf"
+  },
+  {
+    "state": "Yobe",
+    "party_code": "ZLP",
+    "party": "Zenith Labour Party",
+    "candidate_name": "Abubakar Bakura",
+    "running_mate": "Musa Mohammed Abaka",
+    "age": 43,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/823ae984-9a7e-46a3-a95a-8cba4fd301db-final-list-yobe-governorship.pdf"
+  },
+  {
+    "state": "Sokoto",
+    "party_code": "AAC",
+    "party": "African Action Congress",
+    "candidate_name": "Abubakar Bello Dangaskiya",
+    "running_mate": "Sani Bello",
+    "age": 51,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/8414ae46-5809-422a-be27-8a4bf8b76e00-final-list-sokoto-governorship.pdf"
+  },
+  {
+    "state": "Sokoto",
+    "party_code": "ADC",
+    "party": "African Democratic Congress",
+    "candidate_name": "Manir Muhammad Dan'iya",
+    "running_mate": "Isah Bello Ambarura",
+    "age": 56,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/8414ae46-5809-422a-be27-8a4bf8b76e00-final-list-sokoto-governorship.pdf"
+  },
+  {
+    "state": "Sokoto",
+    "party_code": "ADP",
+    "party": "Action Democratic Party",
+    "candidate_name": "Sarkin Larabawa Nasiru",
+    "running_mate": "Muawuya Aliyu Hussaini",
+    "age": 52,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/8414ae46-5809-422a-be27-8a4bf8b76e00-final-list-sokoto-governorship.pdf"
+  },
+  {
+    "state": "Sokoto",
+    "party_code": "APC",
+    "party": "All Progressives Congress",
+    "candidate_name": "Aliyu Ahmed Sokoto",
+    "running_mate": "Mohammed Gobir Idris",
+    "age": 56,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/8414ae46-5809-422a-be27-8a4bf8b76e00-final-list-sokoto-governorship.pdf"
+  },
+  {
+    "state": "Sokoto",
+    "party_code": "APGA",
+    "party": "All Progressives Grand Alliance",
+    "candidate_name": "Ibrahim Mansur Gada",
+    "running_mate": "Bello Wadata",
+    "age": 67,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/8414ae46-5809-422a-be27-8a4bf8b76e00-final-list-sokoto-governorship.pdf"
+  },
+  {
+    "state": "Sokoto",
+    "party_code": "APM",
+    "party": "Allied Peoples Movement",
+    "candidate_name": "Abubakar Haruna",
+    "running_mate": "Hauwau Isah Bello",
+    "age": 36,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/8414ae46-5809-422a-be27-8a4bf8b76e00-final-list-sokoto-governorship.pdf"
+  },
+  {
+    "state": "Sokoto",
+    "party_code": "APP",
+    "party": "Action Peoples Party",
+    "candidate_name": "Sidi Almustapha Ahmed",
+    "running_mate": "Muhd Danmowa Hajiya Luba",
+    "age": 57,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/8414ae46-5809-422a-be27-8a4bf8b76e00-final-list-sokoto-governorship.pdf"
+  },
+  {
+    "state": "Sokoto",
+    "party_code": "LP",
+    "party": "Labour Party",
+    "candidate_name": "Haliru Abubakar Dikko",
+    "running_mate": "Jamilu Adamu",
+    "age": 64,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/8414ae46-5809-422a-be27-8a4bf8b76e00-final-list-sokoto-governorship.pdf"
+  },
+  {
+    "state": "Sokoto",
+    "party_code": "NDC",
+    "party": "Nigeria Democratic Congress",
+    "candidate_name": "Aliyu Shamsudeen",
+    "running_mate": "Ahmad Tukur Aminu",
+    "age": 45,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/8414ae46-5809-422a-be27-8a4bf8b76e00-final-list-sokoto-governorship.pdf"
+  },
+  {
+    "state": "Sokoto",
+    "party_code": "NDP",
+    "party": "National Democratic Party",
+    "candidate_name": "Auwal Umar",
+    "running_mate": "Shehu Muhammad Akwara",
+    "age": 46,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/8414ae46-5809-422a-be27-8a4bf8b76e00-final-list-sokoto-governorship.pdf"
+  },
+  {
+    "state": "Sokoto",
+    "party_code": "NNPP",
+    "party": "New Nigeria Peoples Party",
+    "candidate_name": "Malami Garba",
+    "running_mate": "Shehu Kabiru",
+    "age": 59,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/8414ae46-5809-422a-be27-8a4bf8b76e00-final-list-sokoto-governorship.pdf"
+  },
+  {
+    "state": "Sokoto",
+    "party_code": "NRM",
+    "party": "National Rescue Movement",
+    "candidate_name": "Aliyu Sulaiman",
+    "running_mate": "Abdullahi Sani",
+    "age": 58,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/8414ae46-5809-422a-be27-8a4bf8b76e00-final-list-sokoto-governorship.pdf"
+  },
+  {
+    "state": "Sokoto",
+    "party_code": "PDP",
+    "party": "Peoples Democratic Party",
+    "candidate_name": "Abdullahi Sokoto",
+    "running_mate": "Abubakar Muhammed Rabah Altine",
+    "age": 67,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/8414ae46-5809-422a-be27-8a4bf8b76e00-final-list-sokoto-governorship.pdf"
+  },
+  {
+    "state": "Sokoto",
+    "party_code": "SDP",
+    "party": "Social Democratic Party",
+    "candidate_name": "Maidamma Ahmed Tangaza",
+    "running_mate": "Musa Fatima",
+    "age": 68,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/8414ae46-5809-422a-be27-8a4bf8b76e00-final-list-sokoto-governorship.pdf"
+  },
+  {
+    "state": "Sokoto",
+    "party_code": "YPP",
+    "party": "Young Progressives Party",
+    "candidate_name": "Shehu Ibrahim",
+    "running_mate": "Ibrahim Mansur",
+    "age": 35,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/8414ae46-5809-422a-be27-8a4bf8b76e00-final-list-sokoto-governorship.pdf"
+  },
+  {
+    "state": "Sokoto",
+    "party_code": "ZLP",
+    "party": "Zenith Labour Party",
+    "candidate_name": "Mu'azu Abdullahi",
+    "running_mate": "Muhammad Habibu",
+    "age": 46,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/8414ae46-5809-422a-be27-8a4bf8b76e00-final-list-sokoto-governorship.pdf"
+  },
+  {
+    "state": "Kwara",
+    "party_code": "A",
+    "party": "Accord",
+    "candidate_name": "Adamu Usman",
+    "running_mate": "Jolayemi Michael Oyeniyi",
+    "age": 48,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/942ff700-58d1-4164-9c56-ceaa14c71663-final-list-kwara-governorship.pdf"
+  },
+  {
+    "state": "Kwara",
+    "party_code": "AA",
+    "party": "Action Alliance",
+    "candidate_name": "Kolo Ezekiel",
+    "running_mate": "Olanipekun Ismail Olabode",
+    "age": 45,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/942ff700-58d1-4164-9c56-ceaa14c71663-final-list-kwara-governorship.pdf"
+  },
+  {
+    "state": "Kwara",
+    "party_code": "ADC",
+    "party": "African Democratic Congress",
+    "candidate_name": "Zakari Mohammed",
+    "running_mate": "Olawuyi Julius Olayide",
+    "age": 56,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/942ff700-58d1-4164-9c56-ceaa14c71663-final-list-kwara-governorship.pdf"
+  },
+  {
+    "state": "Kwara",
+    "party_code": "ADP",
+    "party": "Action Democratic Party",
+    "candidate_name": "Adeshina Ajisafe",
+    "running_mate": "Sulieman Jibril",
+    "age": 49,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/942ff700-58d1-4164-9c56-ceaa14c71663-final-list-kwara-governorship.pdf"
+  },
+  {
+    "state": "Kwara",
+    "party_code": "APC",
+    "party": "All Progressives Congress",
+    "candidate_name": "Yakubu Danladi Salihu",
+    "running_mate": "Ogunniyi David Oluwaseun",
+    "age": 41,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/942ff700-58d1-4164-9c56-ceaa14c71663-final-list-kwara-governorship.pdf"
+  },
+  {
+    "state": "Kwara",
+    "party_code": "APGA",
+    "party": "All Progressives Grand Alliance",
+    "candidate_name": "Sule Ajayi",
+    "running_mate": "Afolabi Moses Folorunsho",
+    "age": 71,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/942ff700-58d1-4164-9c56-ceaa14c71663-final-list-kwara-governorship.pdf"
+  },
+  {
+    "state": "Kwara",
+    "party_code": "APM",
+    "party": "Allied Peoples Movement",
+    "candidate_name": "Jaiyeola Motunrayo",
+    "running_mate": "Oluwole Tolu",
+    "age": 46,
+    "gender": "F",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/942ff700-58d1-4164-9c56-ceaa14c71663-final-list-kwara-governorship.pdf"
+  },
+  {
+    "state": "Kwara",
+    "party_code": "APP",
+    "party": "Action Peoples Party",
+    "candidate_name": "Omotosho Bamidele Olaitan",
+    "running_mate": "Aremu Toyin Wahab",
+    "age": 57,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/942ff700-58d1-4164-9c56-ceaa14c71663-final-list-kwara-governorship.pdf"
+  },
+  {
+    "state": "Kwara",
+    "party_code": "NDC",
+    "party": "Nigeria Democratic Congress",
+    "candidate_name": "Abdulmumin Yinka Ajia",
+    "running_mate": "Ajayi Israel Awolowo",
+    "age": 51,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/942ff700-58d1-4164-9c56-ceaa14c71663-final-list-kwara-governorship.pdf"
+  },
+  {
+    "state": "Kwara",
+    "party_code": "NDP",
+    "party": "National Democratic Party",
+    "candidate_name": "Deacon Shola Victor Abioye",
+    "running_mate": "Issa Salihu",
+    "age": 69,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/942ff700-58d1-4164-9c56-ceaa14c71663-final-list-kwara-governorship.pdf"
+  },
+  {
+    "state": "Kwara",
+    "party_code": "NNPP",
+    "party": "New Nigeria Peoples Party",
+    "candidate_name": "Omokanye David Adetoyese",
+    "running_mate": "Zubair Zururat Romoke",
+    "age": 52,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/942ff700-58d1-4164-9c56-ceaa14c71663-final-list-kwara-governorship.pdf"
+  },
+  {
+    "state": "Kwara",
+    "party_code": "PDP",
+    "party": "Peoples Democratic Party",
+    "candidate_name": "Kawu Sulaiman Bolakale",
+    "running_mate": "Fawenu Cornelius Olaosebikan Sunday",
+    "age": 57,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/942ff700-58d1-4164-9c56-ceaa14c71663-final-list-kwara-governorship.pdf"
+  },
+  {
+    "state": "Kwara",
+    "party_code": "SDP",
+    "party": "Social Democratic Party",
+    "candidate_name": "Apaokagi Ridwan Salahudeen",
+    "running_mate": "Kolawole Funsho Thawphic",
+    "age": 53,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/942ff700-58d1-4164-9c56-ceaa14c71663-final-list-kwara-governorship.pdf"
+  },
+  {
+    "state": "Niger",
+    "party_code": "A",
+    "party": "Accord",
+    "candidate_name": "Usman Alhaji Abdullahi",
+    "running_mate": "John Tukura Mary",
+    "age": 38,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/94ee0809-cb19-4ced-9842-8b2a664278d9-final-list-niger-governorship.pdf"
+  },
+  {
+    "state": "Niger",
+    "party_code": "AAC",
+    "party": "African Action Congress",
+    "candidate_name": "Audu Mohammed",
+    "running_mate": "El-Abdullahi Hassana",
+    "age": 50,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/94ee0809-cb19-4ced-9842-8b2a664278d9-final-list-niger-governorship.pdf"
+  },
+  {
+    "state": "Niger",
+    "party_code": "ADC",
+    "party": "African Democratic Congress",
+    "candidate_name": "Mohammed Kpautagi",
+    "running_mate": "Musa Mamman",
+    "age": 62,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/94ee0809-cb19-4ced-9842-8b2a664278d9-final-list-niger-governorship.pdf"
+  },
+  {
+    "state": "Niger",
+    "party_code": "ADP",
+    "party": "Action Democratic Party",
+    "candidate_name": "Alhaji Idris Usman",
+    "running_mate": "Usman Kasim Bosso",
+    "age": 63,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/94ee0809-cb19-4ced-9842-8b2a664278d9-final-list-niger-governorship.pdf"
+  },
+  {
+    "state": "Niger",
+    "party_code": "APC",
+    "party": "All Progressives Congress",
+    "candidate_name": "Mohammed Umaru Bago",
+    "running_mate": "Garba Yakubu",
+    "age": 52,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/94ee0809-cb19-4ced-9842-8b2a664278d9-final-list-niger-governorship.pdf"
+  },
+  {
+    "state": "Niger",
+    "party_code": "APGA",
+    "party": "All Progressives Grand Alliance",
+    "candidate_name": "Mohammed Adamu",
+    "running_mate": "Adamu Usman B.",
+    "age": 44,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/94ee0809-cb19-4ced-9842-8b2a664278d9-final-list-niger-governorship.pdf"
+  },
+  {
+    "state": "Niger",
+    "party_code": "APM",
+    "party": "Allied Peoples Movement",
+    "candidate_name": "Abdulmalik Saidu Akpayi",
+    "running_mate": "Hadiza I. Danjuma",
+    "age": 42,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/94ee0809-cb19-4ced-9842-8b2a664278d9-final-list-niger-governorship.pdf"
+  },
+  {
+    "state": "Niger",
+    "party_code": "APP",
+    "party": "Action Peoples Party",
+    "candidate_name": "Bello Isah Mohammed",
+    "running_mate": "Bello Saadatu",
+    "age": 59,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/94ee0809-cb19-4ced-9842-8b2a664278d9-final-list-niger-governorship.pdf"
+  },
+  {
+    "state": "Niger",
+    "party_code": "LP",
+    "party": "Labour Party",
+    "candidate_name": "Mohammed Usman",
+    "running_mate": "Francis Aliyu",
+    "age": 51,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/94ee0809-cb19-4ced-9842-8b2a664278d9-final-list-niger-governorship.pdf"
+  },
+  {
+    "state": "Niger",
+    "party_code": "NDC",
+    "party": "Nigeria Democratic Congress",
+    "candidate_name": "Muhammad Yahaya Adam",
+    "running_mate": "Mamman Emmanuelkaura Diko",
+    "age": 35,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/94ee0809-cb19-4ced-9842-8b2a664278d9-final-list-niger-governorship.pdf"
+  },
+  {
+    "state": "Niger",
+    "party_code": "NDP",
+    "party": "National Democratic Party",
+    "candidate_name": "Sani Alfa",
+    "running_mate": "Abdullahi Musa",
+    "age": 54,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/94ee0809-cb19-4ced-9842-8b2a664278d9-final-list-niger-governorship.pdf"
+  },
+  {
+    "state": "Niger",
+    "party_code": "NNPP",
+    "party": "New Nigeria Peoples Party",
+    "candidate_name": "Ibrahim Aliyu Alhaji",
+    "running_mate": "Aliyu Garga Bosso",
+    "age": 40,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/94ee0809-cb19-4ced-9842-8b2a664278d9-final-list-niger-governorship.pdf"
+  },
+  {
+    "state": "Niger",
+    "party_code": "PDP",
+    "party": "Peoples Democratic Party",
+    "candidate_name": "Muhammad Mamman Nami",
+    "running_mate": "Dahir Dan'azumi Abdul",
+    "age": 58,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/94ee0809-cb19-4ced-9842-8b2a664278d9-final-list-niger-governorship.pdf"
+  },
+  {
+    "state": "Niger",
+    "party_code": "PRP",
+    "party": "People's Redemption Party",
+    "candidate_name": "Adamu Ibrahim",
+    "running_mate": "Saidu Yusuf",
+    "age": 41,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/94ee0809-cb19-4ced-9842-8b2a664278d9-final-list-niger-governorship.pdf"
+  },
+  {
+    "state": "Niger",
+    "party_code": "SDP",
+    "party": "Social Democratic Party",
+    "candidate_name": "Mohammed Ndarani Mohammed",
+    "running_mate": "Japhet Pada Samson",
+    "age": 48,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/94ee0809-cb19-4ced-9842-8b2a664278d9-final-list-niger-governorship.pdf"
+  },
+  {
+    "state": "Niger",
+    "party_code": "YPP",
+    "party": "Young Progressives Party",
+    "candidate_name": "Umar Larat Aliyu",
+    "running_mate": "Umar Saidu Shagabe",
+    "age": 66,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/94ee0809-cb19-4ced-9842-8b2a664278d9-final-list-niger-governorship.pdf"
+  },
+  {
+    "state": "Niger",
+    "party_code": "ZLP",
+    "party": "Zenith Labour Party",
+    "candidate_name": "Kolo Muhammad Aminu",
+    "running_mate": "Salihu Aminu",
+    "age": 50,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/94ee0809-cb19-4ced-9842-8b2a664278d9-final-list-niger-governorship.pdf"
+  },
+  {
+    "state": "Delta",
+    "party_code": "A",
+    "party": "Accord",
+    "candidate_name": "Obi Ijeomah Frederick",
+    "running_mate": "Ikezume Obakore Testimony",
+    "age": 54,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/97bcd644-ef9e-4751-afa8-28c4fafe8951-final-list-delta-governorship.pdf"
+  },
+  {
+    "state": "Delta",
+    "party_code": "AA",
+    "party": "Action Alliance",
+    "candidate_name": "Itokwe Simon Ekaghogho",
+    "running_mate": "Asuebi Johnson",
+    "age": 66,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/97bcd644-ef9e-4751-afa8-28c4fafe8951-final-list-delta-governorship.pdf"
+  },
+  {
+    "state": "Delta",
+    "party_code": "AAC",
+    "party": "African Action Congress",
+    "candidate_name": "Eshor Omozojie Isaac",
+    "running_mate": "Oromoni Clement Lucky",
+    "age": 43,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/97bcd644-ef9e-4751-afa8-28c4fafe8951-final-list-delta-governorship.pdf"
+  },
+  {
+    "state": "Delta",
+    "party_code": "ADC",
+    "party": "African Democratic Congress",
+    "candidate_name": "Ogboru Ovedje Great",
+    "running_mate": "Ejidoh Chinwe Regina",
+    "age": 68,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/97bcd644-ef9e-4751-afa8-28c4fafe8951-final-list-delta-governorship.pdf"
+  },
+  {
+    "state": "Delta",
+    "party_code": "ADP",
+    "party": "Action Democratic Party",
+    "candidate_name": "Egboh Michael Uwaejenume",
+    "running_mate": "Okoro Elias Ogheneochuko",
+    "age": 56,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/97bcd644-ef9e-4751-afa8-28c4fafe8951-final-list-delta-governorship.pdf"
+  },
+  {
+    "state": "Delta",
+    "party_code": "APC",
+    "party": "All Progressives Congress",
+    "candidate_name": "Oborevwori Sheriff",
+    "running_mate": "Francis Orohwedor Onyeme Monday",
+    "age": 63,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/97bcd644-ef9e-4751-afa8-28c4fafe8951-final-list-delta-governorship.pdf"
+  },
+  {
+    "state": "Delta",
+    "party_code": "APM",
+    "party": "Allied Peoples Movement",
+    "candidate_name": "Ndidi Andrew Chukwudi",
+    "running_mate": "Shenuwa Blessing",
+    "age": 40,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/97bcd644-ef9e-4751-afa8-28c4fafe8951-final-list-delta-governorship.pdf"
+  },
+  {
+    "state": "Delta",
+    "party_code": "APP",
+    "party": "Action Peoples Party",
+    "candidate_name": "Okolo Emeka Onyeamasife",
+    "running_mate": "Sawacha Eniyekediyerin",
+    "age": 61,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/97bcd644-ef9e-4751-afa8-28c4fafe8951-final-list-delta-governorship.pdf"
+  },
+  {
+    "state": "Delta",
+    "party_code": "BP",
+    "party": "Boot Party",
+    "candidate_name": "Umudjane Sylvester",
+    "running_mate": "Oyibo Jeremiah",
+    "age": 55,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/97bcd644-ef9e-4751-afa8-28c4fafe8951-final-list-delta-governorship.pdf"
+  },
+  {
+    "state": "Delta",
+    "party_code": "DLA",
+    "party": "Democratic Leadership Alliance",
+    "candidate_name": "Omo-Idonor Gavin Freeborn",
+    "running_mate": "Okafor Tony",
+    "age": 38,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/97bcd644-ef9e-4751-afa8-28c4fafe8951-final-list-delta-governorship.pdf"
+  },
+  {
+    "state": "Delta",
+    "party_code": "LP",
+    "party": "Labour Party",
+    "candidate_name": "James Esther",
+    "running_mate": "Odafe Ahworegba Alex",
+    "age": 39,
+    "gender": "F",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/97bcd644-ef9e-4751-afa8-28c4fafe8951-final-list-delta-governorship.pdf"
+  },
+  {
+    "state": "Delta",
+    "party_code": "NDC",
+    "party": "Nigeria Democratic Congress",
+    "candidate_name": "Iyovwaye Chris",
+    "running_mate": "Ossai Godwin Osumili",
+    "age": 62,
+    "gender": "F",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/97bcd644-ef9e-4751-afa8-28c4fafe8951-final-list-delta-governorship.pdf"
+  },
+  {
+    "state": "Delta",
+    "party_code": "NNPP",
+    "party": "New Nigeria Peoples Party",
+    "candidate_name": "Henry Francis Ofubu",
+    "running_mate": "Amakpo Elohor Maureen",
+    "age": 44,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/97bcd644-ef9e-4751-afa8-28c4fafe8951-final-list-delta-governorship.pdf"
+  },
+  {
+    "state": "Delta",
+    "party_code": "PDP",
+    "party": "Peoples Democratic Party",
+    "candidate_name": "Mrakpor Peter Adogbejire",
+    "running_mate": "Agbabi Onyeka Fidelis",
+    "age": 61,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/97bcd644-ef9e-4751-afa8-28c4fafe8951-final-list-delta-governorship.pdf"
+  },
+  {
+    "state": "Delta",
+    "party_code": "PRP",
+    "party": "People's Redemption Party",
+    "candidate_name": "Odigbo Ikechukwu Aloysius",
+    "running_mate": "Akpe Godwin Avwogua",
+    "age": 42,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/97bcd644-ef9e-4751-afa8-28c4fafe8951-final-list-delta-governorship.pdf"
+  },
+  {
+    "state": "Delta",
+    "party_code": "SDP",
+    "party": "Social Democratic Party",
+    "candidate_name": "Obuseh Felix Ogechukwu",
+    "running_mate": "Tebekaemi David Permobowei",
+    "age": 35,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/97bcd644-ef9e-4751-afa8-28c4fafe8951-final-list-delta-governorship.pdf"
+  },
+  {
+    "state": "Delta",
+    "party_code": "YP",
+    "party": "Youth Party",
+    "candidate_name": "Denila Joshua Akporowho",
+    "running_mate": "Olomu Ngozi Blessing",
+    "age": 52,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/97bcd644-ef9e-4751-afa8-28c4fafe8951-final-list-delta-governorship.pdf"
+  },
+  {
+    "state": "Delta",
+    "party_code": "ZLP",
+    "party": "Zenith Labour Party",
+    "candidate_name": "Nkwoala Emeka Mathias",
+    "running_mate": "Abele Heartrest Nonso",
+    "age": 53,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/97bcd644-ef9e-4751-afa8-28c4fafe8951-final-list-delta-governorship.pdf"
+  },
+  {
+    "state": "Taraba",
+    "party_code": "A",
+    "party": "Accord",
+    "candidate_name": "Prof. Jerome Nyameh",
+    "running_mate": "Ali Ibrahim Tanimu",
+    "age": 52,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/a9054bdd-3b75-4fbb-9526-16c991f3e48a-final-list-taraba-governorship.pdf"
+  },
+  {
+    "state": "Taraba",
+    "party_code": "AA",
+    "party": "Action Alliance",
+    "candidate_name": "Anas Muhammad Ayuba",
+    "running_mate": "Rimamtaatang Kitaka",
+    "age": 40,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/a9054bdd-3b75-4fbb-9526-16c991f3e48a-final-list-taraba-governorship.pdf"
+  },
+  {
+    "state": "Taraba",
+    "party_code": "AAC",
+    "party": "African Action Congress",
+    "candidate_name": "Gago Magaji Bulus",
+    "running_mate": "Sokira Salihu Mbaah Njeke",
+    "age": 43,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/a9054bdd-3b75-4fbb-9526-16c991f3e48a-final-list-taraba-governorship.pdf"
+  },
+  {
+    "state": "Taraba",
+    "party_code": "ADC",
+    "party": "African Democratic Congress",
+    "candidate_name": "Abubakar Umar Tutare",
+    "running_mate": "Kwetishe Haruna Kwenyan",
+    "age": 61,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/a9054bdd-3b75-4fbb-9526-16c991f3e48a-final-list-taraba-governorship.pdf"
+  },
+  {
+    "state": "Taraba",
+    "party_code": "ADP",
+    "party": "Action Democratic Party",
+    "candidate_name": "Hamman Abubakar Mustapha",
+    "running_mate": "Wesley Ekanah",
+    "age": 68,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/a9054bdd-3b75-4fbb-9526-16c991f3e48a-final-list-taraba-governorship.pdf"
+  },
+  {
+    "state": "Taraba",
+    "party_code": "APC",
+    "party": "All Progressives Congress",
+    "candidate_name": "Kefas Agbu",
+    "running_mate": "Ibrahim Zainab Abubakar",
+    "age": 55,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/a9054bdd-3b75-4fbb-9526-16c991f3e48a-final-list-taraba-governorship.pdf"
+  },
+  {
+    "state": "Taraba",
+    "party_code": "APGA",
+    "party": "All Progressives Grand Alliance",
+    "candidate_name": "Shiddi Danjuma Usman",
+    "running_mate": "Kawuwa Sani Muhammad",
+    "age": 58,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/a9054bdd-3b75-4fbb-9526-16c991f3e48a-final-list-taraba-governorship.pdf"
+  },
+  {
+    "state": "Taraba",
+    "party_code": "APM",
+    "party": "Allied Peoples Movement",
+    "candidate_name": "Bawa Ishaka Mohammed",
+    "running_mate": "Daren Rebecca James",
+    "age": 58,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/a9054bdd-3b75-4fbb-9526-16c991f3e48a-final-list-taraba-governorship.pdf"
+  },
+  {
+    "state": "Taraba",
+    "party_code": "APP",
+    "party": "Action Peoples Party",
+    "candidate_name": "Henry Haniel Banti",
+    "running_mate": "Jamilu Aliyu",
+    "age": 42,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/a9054bdd-3b75-4fbb-9526-16c991f3e48a-final-list-taraba-governorship.pdf"
+  },
+  {
+    "state": "Taraba",
+    "party_code": "BP",
+    "party": "Boot Party",
+    "candidate_name": "Kabiru Bala",
+    "running_mate": "Nawukari Sonweh Adams",
+    "age": 59,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/a9054bdd-3b75-4fbb-9526-16c991f3e48a-final-list-taraba-governorship.pdf"
+  },
+  {
+    "state": "Taraba",
+    "party_code": "DLA",
+    "party": "Democratic Leadership Alliance",
+    "candidate_name": "Aboki Boyonga Stephen",
+    "running_mate": "Maryam Musa Geda",
+    "age": 48,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/a9054bdd-3b75-4fbb-9526-16c991f3e48a-final-list-taraba-governorship.pdf"
+  },
+  {
+    "state": "Taraba",
+    "party_code": "LP",
+    "party": "Labour Party",
+    "candidate_name": "Nathan Sanda",
+    "running_mate": "Foku Ibrahim Gaddas",
+    "age": 38,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/a9054bdd-3b75-4fbb-9526-16c991f3e48a-final-list-taraba-governorship.pdf"
+  },
+  {
+    "state": "Taraba",
+    "party_code": "NDC",
+    "party": "Nigeria Democratic Congress",
+    "candidate_name": "Yahaya Mohammed Sani",
+    "running_mate": "Bala Susana Alfred Kona",
+    "age": 62,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/a9054bdd-3b75-4fbb-9526-16c991f3e48a-final-list-taraba-governorship.pdf"
+  },
+  {
+    "state": "Taraba",
+    "party_code": "NDP",
+    "party": "National Democratic Party",
+    "candidate_name": "Nuhu Abubakar Atta",
+    "running_mate": "Abubakar Umar Bitako",
+    "age": 44,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/a9054bdd-3b75-4fbb-9526-16c991f3e48a-final-list-taraba-governorship.pdf"
+  },
+  {
+    "state": "Taraba",
+    "party_code": "NNPP",
+    "party": "New Nigeria Peoples Party",
+    "candidate_name": "Uba Sani Abdullahi",
+    "running_mate": "Emmaunel Yakubu Luka",
+    "age": 57,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/a9054bdd-3b75-4fbb-9526-16c991f3e48a-final-list-taraba-governorship.pdf"
+  },
+  {
+    "state": "Taraba",
+    "party_code": "PDP",
+    "party": "Peoples Democratic Party",
+    "candidate_name": "Bwacha Emmanuel",
+    "running_mate": "Zakari Aminu",
+    "age": 63,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/a9054bdd-3b75-4fbb-9526-16c991f3e48a-final-list-taraba-governorship.pdf"
+  },
+  {
+    "state": "Taraba",
+    "party_code": "PRP",
+    "party": "People's Redemption Party",
+    "candidate_name": "Josiah Wukari Wasa",
+    "running_mate": "Hamman Saadu Abubakar",
+    "age": 68,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/a9054bdd-3b75-4fbb-9526-16c991f3e48a-final-list-taraba-governorship.pdf"
+  },
+  {
+    "state": "Taraba",
+    "party_code": "SDP",
+    "party": "Social Democratic Party",
+    "candidate_name": "Yusuf Ali",
+    "running_mate": "Nathan Danladi",
+    "age": 66,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/a9054bdd-3b75-4fbb-9526-16c991f3e48a-final-list-taraba-governorship.pdf"
+  },
+  {
+    "state": "Taraba",
+    "party_code": "YPP",
+    "party": "Young Progressives Party",
+    "candidate_name": "Sa’ad Hassan Abubakar",
+    "running_mate": "Abdul’alim Umar",
+    "age": 43,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/a9054bdd-3b75-4fbb-9526-16c991f3e48a-final-list-taraba-governorship.pdf"
+  },
+  {
+    "state": "Taraba",
+    "party_code": "ZLP",
+    "party": "Zenith Labour Party",
+    "candidate_name": "Bello Adamu",
+    "running_mate": "Yakubu Nuhu",
+    "age": 54,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/a9054bdd-3b75-4fbb-9526-16c991f3e48a-final-list-taraba-governorship.pdf"
+  },
+  {
+    "state": "Kebbi",
+    "party_code": "A",
+    "party": "Accord",
+    "candidate_name": "Muhammed Sani Abdullahi",
+    "running_mate": "Abdullahi Muhammed",
+    "age": 57,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/b5f953a0-fb2b-4f94-b769-955a910326c3-final-list-kebbi-governorship.pdf"
+  },
+  {
+    "state": "Kebbi",
+    "party_code": "AA",
+    "party": "Action Alliance",
+    "candidate_name": "Garba Illo Kabiru",
+    "running_mate": "Sahabi Nill",
+    "age": 43,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/b5f953a0-fb2b-4f94-b769-955a910326c3-final-list-kebbi-governorship.pdf"
+  },
+  {
+    "state": "Kebbi",
+    "party_code": "AAC",
+    "party": "African Action Congress",
+    "candidate_name": "Nataala Nura",
+    "running_mate": "Hussaini Bala Muhammad",
+    "age": 49,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/b5f953a0-fb2b-4f94-b769-955a910326c3-final-list-kebbi-governorship.pdf"
+  },
+  {
+    "state": "Kebbi",
+    "party_code": "ADC",
+    "party": "African Democratic Congress",
+    "candidate_name": "Malami Abubakar",
+    "running_mate": "Zagi Musa Mohammed",
+    "age": 59,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/b5f953a0-fb2b-4f94-b769-955a910326c3-final-list-kebbi-governorship.pdf"
+  },
+  {
+    "state": "Kebbi",
+    "party_code": "ADP",
+    "party": "Action Democratic Party",
+    "candidate_name": "Yahaya Ayuba",
+    "running_mate": "Jibrin Bala",
+    "age": 56,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/b5f953a0-fb2b-4f94-b769-955a910326c3-final-list-kebbi-governorship.pdf"
+  },
+  {
+    "state": "Kebbi",
+    "party_code": "APC",
+    "party": "All Progressives Congress",
+    "candidate_name": "Idris Nasir",
+    "running_mate": "Mohammed Ibrahim",
+    "age": 61,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/b5f953a0-fb2b-4f94-b769-955a910326c3-final-list-kebbi-governorship.pdf"
+  },
+  {
+    "state": "Kebbi",
+    "party_code": "APGA",
+    "party": "All Progressives Grand Alliance",
+    "candidate_name": "Abubakar Suru Abdullahi",
+    "running_mate": "Kabiru Haruna Muhammad",
+    "age": 43,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/b5f953a0-fb2b-4f94-b769-955a910326c3-final-list-kebbi-governorship.pdf"
+  },
+  {
+    "state": "Kebbi",
+    "party_code": "APM",
+    "party": "Allied Peoples Movement",
+    "candidate_name": "Usman Kaoje Aliyu",
+    "running_mate": "Mohammed Fatima",
+    "age": 51,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/b5f953a0-fb2b-4f94-b769-955a910326c3-final-list-kebbi-governorship.pdf"
+  },
+  {
+    "state": "Kebbi",
+    "party_code": "APP",
+    "party": "Action Peoples Party",
+    "candidate_name": "Abdullahi Nasiru",
+    "running_mate": "Maiyaki Illo Hassan Joy Habiba",
+    "age": 55,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/b5f953a0-fb2b-4f94-b769-955a910326c3-final-list-kebbi-governorship.pdf"
+  },
+  {
+    "state": "Kebbi",
+    "party_code": "BP",
+    "party": "Boot Party",
+    "candidate_name": "Umar Isah",
+    "running_mate": "Musa Salai",
+    "age": 64,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/b5f953a0-fb2b-4f94-b769-955a910326c3-final-list-kebbi-governorship.pdf"
+  },
+  {
+    "state": "Kebbi",
+    "party_code": "LP",
+    "party": "Labour Party",
+    "candidate_name": "Usman Aliyu",
+    "running_mate": "Mohammed Sabitu Saukia",
+    "age": 55,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/b5f953a0-fb2b-4f94-b769-955a910326c3-final-list-kebbi-governorship.pdf"
+  },
+  {
+    "state": "Kebbi",
+    "party_code": "NDC",
+    "party": "Nigeria Democratic Congress",
+    "candidate_name": "Muktar Faruk Alhaji",
+    "running_mate": "Ayuba Shamsudeen",
+    "age": 58,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/b5f953a0-fb2b-4f94-b769-955a910326c3-final-list-kebbi-governorship.pdf"
+  },
+  {
+    "state": "Kebbi",
+    "party_code": "NDP",
+    "party": "National Democratic Party",
+    "candidate_name": "Ahmadu Zumaru",
+    "running_mate": "Muhammad Zayyanu Abdullahi",
+    "age": 53,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/b5f953a0-fb2b-4f94-b769-955a910326c3-final-list-kebbi-governorship.pdf"
+  },
+  {
+    "state": "Kebbi",
+    "party_code": "SDP",
+    "party": "Social Democratic Party",
+    "candidate_name": "Umar Faruk",
+    "running_mate": "Mahdi Abubakar",
+    "age": 56,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/b5f953a0-fb2b-4f94-b769-955a910326c3-final-list-kebbi-governorship.pdf"
+  },
+  {
+    "state": "Kebbi",
+    "party_code": "ZLP",
+    "party": "Zenith Labour Party",
+    "candidate_name": "Basiru Musa",
+    "running_mate": "Hassan Yahaya Gezah",
+    "age": 57,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/b5f953a0-fb2b-4f94-b769-955a910326c3-final-list-kebbi-governorship.pdf"
+  },
+  {
+    "state": "Jigawa",
+    "party_code": "A",
+    "party": "Accord",
+    "candidate_name": "Adamu Isah Bello",
+    "running_mate": "Yukub Fatima",
+    "age": 49,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/b6dbe840-43b1-4bf3-bccb-4210306785fc-final-list-jigawa-governorship.pdf"
+  },
+  {
+    "state": "Jigawa",
+    "party_code": "AA",
+    "party": "Action Alliance",
+    "candidate_name": "Usman Ismail",
+    "running_mate": "Tijjani Mustapha",
+    "age": 50,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/b6dbe840-43b1-4bf3-bccb-4210306785fc-final-list-jigawa-governorship.pdf"
+  },
+  {
+    "state": "Jigawa",
+    "party_code": "ADC",
+    "party": "African Democratic Congress",
+    "candidate_name": "Sabo Mohammed Nakudu",
+    "running_mate": "Musa Ya'u Balarabe",
+    "age": 66,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/b6dbe840-43b1-4bf3-bccb-4210306785fc-final-list-jigawa-governorship.pdf"
+  },
+  {
+    "state": "Jigawa",
+    "party_code": "ADP",
+    "party": "Action Democratic Party",
+    "candidate_name": "Sulaiman Ibrahim",
+    "running_mate": "Ahmad Ali",
+    "age": 63,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/b6dbe840-43b1-4bf3-bccb-4210306785fc-final-list-jigawa-governorship.pdf"
+  },
+  {
+    "state": "Jigawa",
+    "party_code": "APC",
+    "party": "All Progressives Congress",
+    "candidate_name": "Namadi Umar A.",
+    "running_mate": "Usman Aminu",
+    "age": 63,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/b6dbe840-43b1-4bf3-bccb-4210306785fc-final-list-jigawa-governorship.pdf"
+  },
+  {
+    "state": "Jigawa",
+    "party_code": "APGA",
+    "party": "All Progressives Grand Alliance",
+    "candidate_name": "Yero Ahmed",
+    "running_mate": "Isiyaku Musa",
+    "age": 66,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/b6dbe840-43b1-4bf3-bccb-4210306785fc-final-list-jigawa-governorship.pdf"
+  },
+  {
+    "state": "Jigawa",
+    "party_code": "APM",
+    "party": "Allied Peoples Movement",
+    "candidate_name": "Umar Ahmad",
+    "running_mate": "Lawan Usman",
+    "age": 35,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/b6dbe840-43b1-4bf3-bccb-4210306785fc-final-list-jigawa-governorship.pdf"
+  },
+  {
+    "state": "Jigawa",
+    "party_code": "APP",
+    "party": "Action Peoples Party",
+    "candidate_name": "Musa Mubarak",
+    "running_mate": "Suleman Abubakar",
+    "age": 44,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/b6dbe840-43b1-4bf3-bccb-4210306785fc-final-list-jigawa-governorship.pdf"
+  },
+  {
+    "state": "Jigawa",
+    "party_code": "LP",
+    "party": "Labour Party",
+    "candidate_name": "Abdul'aziz Aminu",
+    "running_mate": "Muhammad Liman Aliyu",
+    "age": 51,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/b6dbe840-43b1-4bf3-bccb-4210306785fc-final-list-jigawa-governorship.pdf"
+  },
+  {
+    "state": "Jigawa",
+    "party_code": "NDC",
+    "party": "Nigeria Democratic Congress",
+    "candidate_name": "Dutse Aminu Sani",
+    "running_mate": "Babangida Haruna",
+    "age": 58,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/b6dbe840-43b1-4bf3-bccb-4210306785fc-final-list-jigawa-governorship.pdf"
+  },
+  {
+    "state": "Jigawa",
+    "party_code": "NRM",
+    "party": "National Rescue Movement",
+    "candidate_name": "Aminu Hassan Ibrahim",
+    "running_mate": "Bala Abbas",
+    "age": 58,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/b6dbe840-43b1-4bf3-bccb-4210306785fc-final-list-jigawa-governorship.pdf"
+  },
+  {
+    "state": "Jigawa",
+    "party_code": "PDP",
+    "party": "Peoples Democratic Party",
+    "candidate_name": "Sule Mustapha Lamido",
+    "running_mate": "Tahir Muhammad Inuwa",
+    "age": 43,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/b6dbe840-43b1-4bf3-bccb-4210306785fc-final-list-jigawa-governorship.pdf"
+  },
+  {
+    "state": "Jigawa",
+    "party_code": "PRP",
+    "party": "People's Redemption Party",
+    "candidate_name": "Ahmed Adamu Kaugama",
+    "running_mate": "Yasin Ibrahim Muhammad",
+    "age": 76,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/b6dbe840-43b1-4bf3-bccb-4210306785fc-final-list-jigawa-governorship.pdf"
+  },
+  {
+    "state": "Jigawa",
+    "party_code": "SDP",
+    "party": "Social Democratic Party",
+    "candidate_name": "Musa Namadori Garba",
+    "running_mate": "Akilu Yusuf",
+    "age": 60,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/b6dbe840-43b1-4bf3-bccb-4210306785fc-final-list-jigawa-governorship.pdf"
+  },
+  {
+    "state": "Ebonyi",
+    "party_code": "ADC",
+    "party": "African Democratic Congress",
+    "candidate_name": "Ukpai Mba Udeh",
+    "running_mate": "Onwe Daniel Ede",
+    "age": 44,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/c4ef0dc0-ba7c-4441-9db9-369ba1f48224-final-list-ebonyi-governorship.pdf"
+  },
+  {
+    "state": "Ebonyi",
+    "party_code": "ADP",
+    "party": "Action Democratic Party",
+    "candidate_name": "Okorie Ogochukwu",
+    "running_mate": "Igwe Joel",
+    "age": 39,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/c4ef0dc0-ba7c-4441-9db9-369ba1f48224-final-list-ebonyi-governorship.pdf"
+  },
+  {
+    "state": "Ebonyi",
+    "party_code": "APC",
+    "party": "All Progressives Congress",
+    "candidate_name": "Nwifuru Ogbonna Francis",
+    "running_mate": "Obila Patricia Onyemaechi",
+    "age": 51,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/c4ef0dc0-ba7c-4441-9db9-369ba1f48224-final-list-ebonyi-governorship.pdf"
+  },
+  {
+    "state": "Ebonyi",
+    "party_code": "APGA",
+    "party": "All Progressives Grand Alliance",
+    "candidate_name": "Nwodom Lucy Chinwe",
+    "running_mate": "Aluu Ogbonnaya Terry",
+    "age": 44,
+    "gender": "F",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/c4ef0dc0-ba7c-4441-9db9-369ba1f48224-final-list-ebonyi-governorship.pdf"
+  },
+  {
+    "state": "Ebonyi",
+    "party_code": "APP",
+    "party": "Action Peoples Party",
+    "candidate_name": "Nwankwo Martha Ebere",
+    "running_mate": "Naza Christian Iruka",
+    "age": 54,
+    "gender": "F",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/c4ef0dc0-ba7c-4441-9db9-369ba1f48224-final-list-ebonyi-governorship.pdf"
+  },
+  {
+    "state": "Ebonyi",
+    "party_code": "DLA",
+    "party": "Democratic Leadership Alliance",
+    "candidate_name": "Ubasinachi Destiny Chimeremeze",
+    "running_mate": "Ofoke Onyekachi Kingsley",
+    "age": 41,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/c4ef0dc0-ba7c-4441-9db9-369ba1f48224-final-list-ebonyi-governorship.pdf"
+  },
+  {
+    "state": "Ebonyi",
+    "party_code": "LP",
+    "party": "Labour Party",
+    "candidate_name": "Eze Oko Splendour",
+    "running_mate": "Nwede Joshua Igwebuike",
+    "age": 46,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/c4ef0dc0-ba7c-4441-9db9-369ba1f48224-final-list-ebonyi-governorship.pdf"
+  },
+  {
+    "state": "Ebonyi",
+    "party_code": "NDC",
+    "party": "Nigeria Democratic Congress",
+    "candidate_name": "Igwe Nwagu Paulinus",
+    "running_mate": "Uka Chris Ndubuisi",
+    "age": 67,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/c4ef0dc0-ba7c-4441-9db9-369ba1f48224-final-list-ebonyi-governorship.pdf"
+  },
+  {
+    "state": "Ebonyi",
+    "party_code": "NNPP",
+    "party": "New Nigeria Peoples Party",
+    "candidate_name": "Ojeogu Ifeanyi Stephen",
+    "running_mate": "Nnoruka Oluchi Faith",
+    "age": 47,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/c4ef0dc0-ba7c-4441-9db9-369ba1f48224-final-list-ebonyi-governorship.pdf"
+  },
+  {
+    "state": "Ebonyi",
+    "party_code": "PDP",
+    "party": "Peoples Democratic Party",
+    "candidate_name": "Chukwuma Odii Ifeanyi",
+    "running_mate": "Mgbebu Patrick Nworu",
+    "age": 51,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/c4ef0dc0-ba7c-4441-9db9-369ba1f48224-final-list-ebonyi-governorship.pdf"
+  },
+  {
+    "state": "Ebonyi",
+    "party_code": "SDP",
+    "party": "Social Democratic Party",
+    "candidate_name": "Agbo Kingsley Obinna",
+    "running_mate": "Udogu Susan",
+    "age": 49,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/c4ef0dc0-ba7c-4441-9db9-369ba1f48224-final-list-ebonyi-governorship.pdf"
+  },
+  {
+    "state": "Ebonyi",
+    "party_code": "ZLP",
+    "party": "Zenith Labour Party",
+    "candidate_name": "Nwinyinya Juliet",
+    "running_mate": "Nwali Nkiruka",
+    "age": 50,
+    "gender": "F",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/c4ef0dc0-ba7c-4441-9db9-369ba1f48224-final-list-ebonyi-governorship.pdf"
+  },
+  {
+    "state": "Cross River",
+    "party_code": "AA",
+    "party": "Action Alliance",
+    "candidate_name": "Ali Patrick",
+    "running_mate": "Ashipu Joseph Agaba",
+    "age": 58,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/c9b7e238-7a10-40ba-9e27-633b4397d136-final-list-cross-river-governorship.pdf"
+  },
+  {
+    "state": "Cross River",
+    "party_code": "ADC",
+    "party": "African Democratic Congress",
+    "candidate_name": "Nkoyo Toyo",
+    "running_mate": "Magam Dino Ntul",
+    "age": 67,
+    "gender": "F",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/c9b7e238-7a10-40ba-9e27-633b4397d136-final-list-cross-river-governorship.pdf"
+  },
+  {
+    "state": "Cross River",
+    "party_code": "ADP",
+    "party": "Action Democratic Party",
+    "candidate_name": "Joelyne Ita Hogan-Bassey",
+    "running_mate": "Obeten Etta Onen",
+    "age": 39,
+    "gender": "F",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/c9b7e238-7a10-40ba-9e27-633b4397d136-final-list-cross-river-governorship.pdf"
+  },
+  {
+    "state": "Cross River",
+    "party_code": "APC",
+    "party": "All Progressives Congress",
+    "candidate_name": "Otu Bassey Edet",
+    "running_mate": "Odey Peter Agbe",
+    "age": 66,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/c9b7e238-7a10-40ba-9e27-633b4397d136-final-list-cross-river-governorship.pdf"
+  },
+  {
+    "state": "Cross River",
+    "party_code": "APM",
+    "party": "Allied Peoples Movement",
+    "candidate_name": "Esege Ntami Nkanu",
+    "running_mate": "Umeren Prince Emmanuel",
+    "age": 46,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/c9b7e238-7a10-40ba-9e27-633b4397d136-final-list-cross-river-governorship.pdf"
+  },
+  {
+    "state": "Cross River",
+    "party_code": "APP",
+    "party": "Action Peoples Party",
+    "candidate_name": "Nya Basil Bassey",
+    "running_mate": "Oshaka Mathias Egba",
+    "age": 35,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/c9b7e238-7a10-40ba-9e27-633b4397d136-final-list-cross-river-governorship.pdf"
+  },
+  {
+    "state": "Cross River",
+    "party_code": "LP",
+    "party": "Labour Party",
+    "candidate_name": "Obu Ogar Osim",
+    "running_mate": "Unoh Ikoh",
+    "age": 49,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/c9b7e238-7a10-40ba-9e27-633b4397d136-final-list-cross-river-governorship.pdf"
+  },
+  {
+    "state": "Cross River",
+    "party_code": "NDC",
+    "party": "Nigeria Democratic Congress",
+    "candidate_name": "Odey John Upan Archibong",
+    "running_mate": "Stella Charles",
+    "age": 48,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/c9b7e238-7a10-40ba-9e27-633b4397d136-final-list-cross-river-governorship.pdf"
+  },
+  {
+    "state": "Cross River",
+    "party_code": "NRM",
+    "party": "National Rescue Movement",
+    "candidate_name": "Chigbe Chioma Vivian",
+    "running_mate": "Etim Offiong Effiong",
+    "age": 46,
+    "gender": "F",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/c9b7e238-7a10-40ba-9e27-633b4397d136-final-list-cross-river-governorship.pdf"
+  },
+  {
+    "state": "Katsina",
+    "party_code": "AAC",
+    "party": "African Action Congress",
+    "candidate_name": "Kado Mashi Babangida",
+    "running_mate": "Bala Jibrin Audu",
+    "age": 56,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/cd3e7a87-3b65-4a2e-9ea9-f10bec69262a-final-list-katsina-governorship.pdf"
+  },
+  {
+    "state": "Katsina",
+    "party_code": "ADC",
+    "party": "African Democratic Congress",
+    "candidate_name": "Ahmad Babba Kaita",
+    "running_mate": "Aminu Yar'adua Ahmed",
+    "age": 58,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/cd3e7a87-3b65-4a2e-9ea9-f10bec69262a-final-list-katsina-governorship.pdf"
+  },
+  {
+    "state": "Katsina",
+    "party_code": "ADP",
+    "party": "Action Democratic Party",
+    "candidate_name": "Ahmed Murtala",
+    "running_mate": "Sama'ila Bello",
+    "age": 51,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/cd3e7a87-3b65-4a2e-9ea9-f10bec69262a-final-list-katsina-governorship.pdf"
+  },
+  {
+    "state": "Katsina",
+    "party_code": "APC",
+    "party": "All Progressives Congress",
+    "candidate_name": "Umaru Dikko Radda",
+    "running_mate": "Lawal Faruk",
+    "age": 57,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/cd3e7a87-3b65-4a2e-9ea9-f10bec69262a-final-list-katsina-governorship.pdf"
+  },
+  {
+    "state": "Katsina",
+    "party_code": "APM",
+    "party": "Allied Peoples Movement",
+    "candidate_name": "Abdullahi Nura",
+    "running_mate": "Salihu Sade",
+    "age": 62,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/cd3e7a87-3b65-4a2e-9ea9-f10bec69262a-final-list-katsina-governorship.pdf"
+  },
+  {
+    "state": "Katsina",
+    "party_code": "NDC",
+    "party": "Nigeria Democratic Congress",
+    "candidate_name": "Ilu-Barde Aliyu",
+    "running_mate": "Suleiman Abdullahi",
+    "age": 44,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/cd3e7a87-3b65-4a2e-9ea9-f10bec69262a-final-list-katsina-governorship.pdf"
+  },
+  {
+    "state": "Katsina",
+    "party_code": "NDP",
+    "party": "National Democratic Party",
+    "candidate_name": "Ahmad Tijani",
+    "running_mate": "Salisu Babangid Ibrahim",
+    "age": 43,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/cd3e7a87-3b65-4a2e-9ea9-f10bec69262a-final-list-katsina-governorship.pdf"
+  },
+  {
+    "state": "Katsina",
+    "party_code": "NNPP",
+    "party": "New Nigeria Peoples Party",
+    "candidate_name": "Umar Ahmad Jibrin",
+    "running_mate": "Tukur Hauwa",
+    "age": 47,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/cd3e7a87-3b65-4a2e-9ea9-f10bec69262a-final-list-katsina-governorship.pdf"
+  },
+  {
+    "state": "Katsina",
+    "party_code": "NRM",
+    "party": "National Rescue Movement",
+    "candidate_name": "Sade Salisu",
+    "running_mate": "Sa'idu Abdulhamid",
+    "age": 60,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/cd3e7a87-3b65-4a2e-9ea9-f10bec69262a-final-list-katsina-governorship.pdf"
+  },
+  {
+    "state": "Katsina",
+    "party_code": "PDP",
+    "party": "Peoples Democratic Party",
+    "candidate_name": "Garba Yakubu Lado",
+    "running_mate": "Mamman Rumah Yakubu",
+    "age": 64,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/cd3e7a87-3b65-4a2e-9ea9-f10bec69262a-final-list-katsina-governorship.pdf"
+  },
+  {
+    "state": "Katsina",
+    "party_code": "PRP",
+    "party": "People's Redemption Party",
+    "candidate_name": "Kabir Hassan Yar'adua",
+    "running_mate": "Muhammad Musa Kankara",
+    "age": 46,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/cd3e7a87-3b65-4a2e-9ea9-f10bec69262a-final-list-katsina-governorship.pdf"
+  },
+  {
+    "state": "Katsina",
+    "party_code": "SDP",
+    "party": "Social Democratic Party",
+    "candidate_name": "Dansarai Mni",
+    "running_mate": "Magajio Aliyu Sani Abdullahi Mustapha",
+    "age": 67,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/cd3e7a87-3b65-4a2e-9ea9-f10bec69262a-final-list-katsina-governorship.pdf"
+  },
+  {
+    "state": "Kano",
+    "party_code": "A",
+    "party": "Accord",
+    "candidate_name": "Gashash Mukhtar",
+    "running_mate": "Mohammed Safiyanu",
+    "age": 56,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/cd543ff1-1260-4166-8d7f-23410db9ad34-final-list-kano-governorship.pdf"
+  },
+  {
+    "state": "Kano",
+    "party_code": "AA",
+    "party": "Action Alliance",
+    "candidate_name": "Haruna Abdullahi",
+    "running_mate": "Ismail Abdulmajin Nuhu",
+    "age": 52,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/cd543ff1-1260-4166-8d7f-23410db9ad34-final-list-kano-governorship.pdf"
+  },
+  {
+    "state": "Kano",
+    "party_code": "AAC",
+    "party": "African Action Congress",
+    "candidate_name": "Sharif Abba",
+    "running_mate": "Idris Uzairu",
+    "age": 52,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/cd543ff1-1260-4166-8d7f-23410db9ad34-final-list-kano-governorship.pdf"
+  },
+  {
+    "state": "Kano",
+    "party_code": "ADC",
+    "party": "African Democratic Congress",
+    "candidate_name": "Ibrahim Ali Amin",
+    "running_mate": "Shehu Abdulkadir Bari",
+    "age": 62,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/cd543ff1-1260-4166-8d7f-23410db9ad34-final-list-kano-governorship.pdf"
+  },
+  {
+    "state": "Kano",
+    "party_code": "ADP",
+    "party": "Action Democratic Party",
+    "candidate_name": "Muhammad Abdullahi",
+    "running_mate": "Mainika Rabiu",
+    "age": 48,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/cd543ff1-1260-4166-8d7f-23410db9ad34-final-list-kano-governorship.pdf"
+  },
+  {
+    "state": "Kano",
+    "party_code": "APC",
+    "party": "All Progressives Congress",
+    "candidate_name": "Yusuf Abba Kabir",
+    "running_mate": "Garo Murtala Sule",
+    "age": 63,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/cd543ff1-1260-4166-8d7f-23410db9ad34-final-list-kano-governorship.pdf"
+  },
+  {
+    "state": "Kano",
+    "party_code": "APGA",
+    "party": "All Progressives Grand Alliance",
+    "candidate_name": "Tijjani Sukairaju Tijjani",
+    "running_mate": "Auwalu Ismail Yahaya",
+    "age": 47,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/cd543ff1-1260-4166-8d7f-23410db9ad34-final-list-kano-governorship.pdf"
+  },
+  {
+    "state": "Kano",
+    "party_code": "APM",
+    "party": "Allied Peoples Movement",
+    "candidate_name": "Muhammad Bashir Galadanchi",
+    "running_mate": "Umar Abdullahi",
+    "age": 47,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/cd543ff1-1260-4166-8d7f-23410db9ad34-final-list-kano-governorship.pdf"
+  },
+  {
+    "state": "Kano",
+    "party_code": "APP",
+    "party": "Action Peoples Party",
+    "candidate_name": "Tukur Aliyu Malam",
+    "running_mate": "Muhammad Ibrahim",
+    "age": 54,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/cd543ff1-1260-4166-8d7f-23410db9ad34-final-list-kano-governorship.pdf"
+  },
+  {
+    "state": "Kano",
+    "party_code": "BP",
+    "party": "Boot Party",
+    "candidate_name": "Ahmad Furera",
+    "running_mate": "Muhammad Usman",
+    "age": 45,
+    "gender": "F",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/cd543ff1-1260-4166-8d7f-23410db9ad34-final-list-kano-governorship.pdf"
+  },
+  {
+    "state": "Kano",
+    "party_code": "DLA",
+    "party": "Democratic Leadership Alliance",
+    "candidate_name": "Bari Mustapha Bello",
+    "running_mate": "Musa Abubakar Isyaku",
+    "age": 56,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/cd543ff1-1260-4166-8d7f-23410db9ad34-final-list-kano-governorship.pdf"
+  },
+  {
+    "state": "Kano",
+    "party_code": "LP",
+    "party": "Labour Party",
+    "candidate_name": "Santuraki Hamisu",
+    "running_mate": "Ibrahim Abbas",
+    "age": 52,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/cd543ff1-1260-4166-8d7f-23410db9ad34-final-list-kano-governorship.pdf"
+  },
+  {
+    "state": "Kano",
+    "party_code": "NDP",
+    "party": "National Democratic Party",
+    "candidate_name": "Abdullahi Mustapha",
+    "running_mate": "Samira Bala Usman",
+    "age": 41,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/cd543ff1-1260-4166-8d7f-23410db9ad34-final-list-kano-governorship.pdf"
+  },
+  {
+    "state": "Kano",
+    "party_code": "NNPP",
+    "party": "New Nigeria Peoples Party",
+    "candidate_name": "Muhammed Babayo Abdullahi",
+    "running_mate": "Zubairu Abdulkadir Musa",
+    "age": 61,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/cd543ff1-1260-4166-8d7f-23410db9ad34-final-list-kano-governorship.pdf"
+  },
+  {
+    "state": "Kano",
+    "party_code": "PDP",
+    "party": "Peoples Democratic Party",
+    "candidate_name": "Abacha Muhammed Sani",
+    "running_mate": "Kibiya Yusuf Ado",
+    "age": 59,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/cd543ff1-1260-4166-8d7f-23410db9ad34-final-list-kano-governorship.pdf"
+  },
+  {
+    "state": "Kano",
+    "party_code": "PRP",
+    "party": "People's Redemption Party",
+    "candidate_name": "Koguna Nasiru Hassan",
+    "running_mate": "Kabir Abdulhamid Abdulhamid",
+    "age": 56,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/cd543ff1-1260-4166-8d7f-23410db9ad34-final-list-kano-governorship.pdf"
+  },
+  {
+    "state": "Kano",
+    "party_code": "SDP",
+    "party": "Social Democratic Party",
+    "candidate_name": "Hussaini Bello Ado",
+    "running_mate": "Garba Lurwan Gaya",
+    "age": 52,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/cd543ff1-1260-4166-8d7f-23410db9ad34-final-list-kano-governorship.pdf"
+  },
+  {
+    "state": "Kano",
+    "party_code": "YPP",
+    "party": "Young Progressives Party",
+    "candidate_name": "Yakubu Uba",
+    "running_mate": "Badamasi Sulaiman",
+    "age": 40,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/cd543ff1-1260-4166-8d7f-23410db9ad34-final-list-kano-governorship.pdf"
+  },
+  {
+    "state": "Kano",
+    "party_code": "ZLP",
+    "party": "Zenith Labour Party",
+    "candidate_name": "Nuhu Isa",
+    "running_mate": "Rabi\"u Ibrahim",
+    "age": 60,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/cd543ff1-1260-4166-8d7f-23410db9ad34-final-list-kano-governorship.pdf"
+  },
+  {
+    "state": "Ogun",
+    "party_code": "A",
+    "party": "Accord",
+    "candidate_name": "Okewole Shuaib Olaniyi",
+    "running_mate": "Oke Rotimi",
+    "age": 53,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/d104f3ab-b5b8-4565-ad1d-3445e698e37e-final-list-ogun-governorship.pdf"
+  },
+  {
+    "state": "Ogun",
+    "party_code": "AA",
+    "party": "Action Alliance",
+    "candidate_name": "Awofala Awolola Awoniyi",
+    "running_mate": "Joseph Abosede Oladunni",
+    "age": 60,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/d104f3ab-b5b8-4565-ad1d-3445e698e37e-final-list-ogun-governorship.pdf"
+  },
+  {
+    "state": "Ogun",
+    "party_code": "ADC",
+    "party": "African Democratic Congress",
+    "candidate_name": "Lawal Jimi Adebisi",
+    "running_mate": "Olutayo Florence Funlola Folake",
+    "age": 66,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/d104f3ab-b5b8-4565-ad1d-3445e698e37e-final-list-ogun-governorship.pdf"
+  },
+  {
+    "state": "Ogun",
+    "party_code": "APC",
+    "party": "All Progressives Congress",
+    "candidate_name": "Adeola Solomon Olamilekan",
+    "running_mate": "Balogun Kudirat Abiodun",
+    "age": 57,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/d104f3ab-b5b8-4565-ad1d-3445e698e37e-final-list-ogun-governorship.pdf"
+  },
+  {
+    "state": "Ogun",
+    "party_code": "APM",
+    "party": "Allied Peoples Movement",
+    "candidate_name": "Babajide Rotimi Mathew",
+    "running_mate": "Akinwade Abosede Deborah",
+    "age": 47,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/d104f3ab-b5b8-4565-ad1d-3445e698e37e-final-list-ogun-governorship.pdf"
+  },
+  {
+    "state": "Ogun",
+    "party_code": "APP",
+    "party": "Action Peoples Party",
+    "candidate_name": "Layi Labode Halima",
+    "running_mate": "Olugbenga Adeniyi",
+    "age": 58,
+    "gender": "F",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/d104f3ab-b5b8-4565-ad1d-3445e698e37e-final-list-ogun-governorship.pdf"
+  },
+  {
+    "state": "Ogun",
+    "party_code": "BP",
+    "party": "Boot Party",
+    "candidate_name": "Adenuga Adekunle Dreher",
+    "running_mate": "Olokodana Mary Oluwabunmi",
+    "age": 60,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/d104f3ab-b5b8-4565-ad1d-3445e698e37e-final-list-ogun-governorship.pdf"
+  },
+  {
+    "state": "Ogun",
+    "party_code": "NDP",
+    "party": "National Democratic Party",
+    "candidate_name": "Dasaolu Oluwaseyi Olamilekan",
+    "running_mate": "Akanni Suliat Arike",
+    "age": 42,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/d104f3ab-b5b8-4565-ad1d-3445e698e37e-final-list-ogun-governorship.pdf"
+  },
+  {
+    "state": "Ogun",
+    "party_code": "NNPP",
+    "party": "New Nigeria Peoples Party",
+    "candidate_name": "Akinbola Hammed Rotham",
+    "running_mate": "Adelowo Taiwo",
+    "age": 44,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/d104f3ab-b5b8-4565-ad1d-3445e698e37e-final-list-ogun-governorship.pdf"
+  },
+  {
+    "state": "Ogun",
+    "party_code": "NRM",
+    "party": "National Rescue Movement",
+    "candidate_name": "Fayoyin Olujobi Ezekiel",
+    "running_mate": "Olayinka Bisola Deborah",
+    "age": 39,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/d104f3ab-b5b8-4565-ad1d-3445e698e37e-final-list-ogun-governorship.pdf"
+  },
+  {
+    "state": "Ogun",
+    "party_code": "SDP",
+    "party": "Social Democratic Party",
+    "candidate_name": "Ola Willams Adeyinka Penuel",
+    "running_mate": "Fadeyi Abiodun",
+    "age": 35,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/d104f3ab-b5b8-4565-ad1d-3445e698e37e-final-list-ogun-governorship.pdf"
+  },
+  {
+    "state": "Ogun",
+    "party_code": "YPP",
+    "party": "Young Progressives Party",
+    "candidate_name": "Johnson Cyrus Oluwaseun",
+    "running_mate": "Aluko Mojisoza Temitayo",
+    "age": 53,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/d104f3ab-b5b8-4565-ad1d-3445e698e37e-final-list-ogun-governorship.pdf"
+  },
+  {
+    "state": "Lagos",
+    "party_code": "A",
+    "party": "Accord",
+    "candidate_name": "Sowore Otitoloju Robert",
+    "running_mate": "Chinyere Akabueze",
+    "age": 58,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/d93fe7ec-8438-4222-94a3-405d2aa2d0e6-final-list-lagos-governorship.pdf"
+  },
+  {
+    "state": "Lagos",
+    "party_code": "AA",
+    "party": "Action Alliance",
+    "candidate_name": "Salawu Kamarudeen",
+    "running_mate": "Ganiu Ismail Samuel",
+    "age": 47,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/d93fe7ec-8438-4222-94a3-405d2aa2d0e6-final-list-lagos-governorship.pdf"
+  },
+  {
+    "state": "Lagos",
+    "party_code": "AAC",
+    "party": "African Action Congress",
+    "candidate_name": "Sol-Nuyi Oluwadamola",
+    "running_mate": "Adesoca Samson Emem Efuntola",
+    "age": 55,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/d93fe7ec-8438-4222-94a3-405d2aa2d0e6-final-list-lagos-governorship.pdf"
+  },
+  {
+    "state": "Lagos",
+    "party_code": "ADC",
+    "party": "African Democratic Congress",
+    "candidate_name": "Gbadebo Rhodes Vivour",
+    "running_mate": "Gbadamosi Babatunde Olalere",
+    "age": 43,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/d93fe7ec-8438-4222-94a3-405d2aa2d0e6-final-list-lagos-governorship.pdf"
+  },
+  {
+    "state": "Lagos",
+    "party_code": "ADP",
+    "party": "Action Democratic Party",
+    "candidate_name": "Bolaji Nasir Adewale",
+    "running_mate": "Ojo Olaojo Samuel",
+    "age": 73,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/d93fe7ec-8438-4222-94a3-405d2aa2d0e6-final-list-lagos-governorship.pdf"
+  },
+  {
+    "state": "Lagos",
+    "party_code": "APC",
+    "party": "All Progressives Congress",
+    "candidate_name": "Hamzat Kadri Obafemi",
+    "running_mate": "James Damilola Sonayon",
+    "age": 62,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/d93fe7ec-8438-4222-94a3-405d2aa2d0e6-final-list-lagos-governorship.pdf"
+  },
+  {
+    "state": "Lagos",
+    "party_code": "APM",
+    "party": "Allied Peoples Movement",
+    "candidate_name": "Adeoye Adelaja Azeez",
+    "running_mate": "Adenuga Oluwakemi Rahmat",
+    "age": 45,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/d93fe7ec-8438-4222-94a3-405d2aa2d0e6-final-list-lagos-governorship.pdf"
+  },
+  {
+    "state": "Lagos",
+    "party_code": "APP",
+    "party": "Action Peoples Party",
+    "candidate_name": "Adeyemi Abiola",
+    "running_mate": "Olaoye Solomon Adekunle",
+    "age": 49,
+    "gender": "F",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/d93fe7ec-8438-4222-94a3-405d2aa2d0e6-final-list-lagos-governorship.pdf"
+  },
+  {
+    "state": "Lagos",
+    "party_code": "LP",
+    "party": "Labour Party",
+    "candidate_name": "Odunaike Oluwapemilerin",
+    "running_mate": "Olurotimi Adele Lateef Adekunle Ayinla",
+    "age": 49,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/d93fe7ec-8438-4222-94a3-405d2aa2d0e6-final-list-lagos-governorship.pdf"
+  },
+  {
+    "state": "Lagos",
+    "party_code": "NDC",
+    "party": "Nigeria Democratic Congress",
+    "candidate_name": "Doherty Olufunso Adeshina",
+    "running_mate": "Anmashaun Moriam Tolani",
+    "age": 58,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/d93fe7ec-8438-4222-94a3-405d2aa2d0e6-final-list-lagos-governorship.pdf"
+  },
+  {
+    "state": "Lagos",
+    "party_code": "NDP",
+    "party": "National Democratic Party",
+    "candidate_name": "Obadia Akinola",
+    "running_mate": "Sonitan Grace Motunrayo",
+    "age": 56,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/d93fe7ec-8438-4222-94a3-405d2aa2d0e6-final-list-lagos-governorship.pdf"
+  },
+  {
+    "state": "Lagos",
+    "party_code": "NNPP",
+    "party": "New Nigeria Peoples Party",
+    "candidate_name": "Onifade Ademoyegun Taiwo",
+    "running_mate": "Wonopwa Dauda Magagi",
+    "age": 62,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/d93fe7ec-8438-4222-94a3-405d2aa2d0e6-final-list-lagos-governorship.pdf"
+  },
+  {
+    "state": "Lagos",
+    "party_code": "NRM",
+    "party": "National Rescue Movement",
+    "candidate_name": "Onigbokun Ademola Joseph",
+    "running_mate": "Onanuga Abimbola",
+    "age": 53,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/d93fe7ec-8438-4222-94a3-405d2aa2d0e6-final-list-lagos-governorship.pdf"
+  },
+  {
+    "state": "Lagos",
+    "party_code": "PDP",
+    "party": "Peoples Democratic Party",
+    "candidate_name": "Doherty Adedeji Olugbemiga",
+    "running_mate": "Bello Khadijat Abike",
+    "age": 64,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/d93fe7ec-8438-4222-94a3-405d2aa2d0e6-final-list-lagos-governorship.pdf"
+  },
+  {
+    "state": "Lagos",
+    "party_code": "SDP",
+    "party": "Social Democratic Party",
+    "candidate_name": "Olaniyi Olufemi",
+    "running_mate": "Kayode Evelyn Aderiyike",
+    "age": 52,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/d93fe7ec-8438-4222-94a3-405d2aa2d0e6-final-list-lagos-governorship.pdf"
+  },
+  {
+    "state": "Lagos",
+    "party_code": "YPP",
+    "party": "Young Progressives Party",
+    "candidate_name": "Taiwo Temitope Elijah",
+    "running_mate": "Anibiniran Iyabode Omolabake",
+    "age": 46,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/d93fe7ec-8438-4222-94a3-405d2aa2d0e6-final-list-lagos-governorship.pdf"
+  },
+  {
+    "state": "Lagos",
+    "party_code": "ZLP",
+    "party": "Zenith Labour Party",
+    "candidate_name": "Peter Helen Ojotule",
+    "running_mate": "Adenipebi Adelani Oriyomi",
+    "age": 36,
+    "gender": "F",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/d93fe7ec-8438-4222-94a3-405d2aa2d0e6-final-list-lagos-governorship.pdf"
+  },
+  {
+    "state": "Kaduna",
+    "party_code": "A",
+    "party": "Accord",
+    "candidate_name": "Mohammed Jamilu",
+    "running_mate": "Muhammad Aliyu",
+    "age": 49,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/ef32cc91-2a28-4883-af97-a027de583755-final-list-kaduna-governorship.pdf"
+  },
+  {
+    "state": "Kaduna",
+    "party_code": "AA",
+    "party": "Action Alliance",
+    "candidate_name": "Adamu Alhaji Ahamed",
+    "running_mate": "Yakubu Emmaunel Yav",
+    "age": 65,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/ef32cc91-2a28-4883-af97-a027de583755-final-list-kaduna-governorship.pdf"
+  },
+  {
+    "state": "Kaduna",
+    "party_code": "ADC",
+    "party": "African Democratic Congress",
+    "candidate_name": "Isa Mohammed Ashiru",
+    "running_mate": "Kantiok Irmiya Ishaku",
+    "age": 63,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/ef32cc91-2a28-4883-af97-a027de583755-final-list-kaduna-governorship.pdf"
+  },
+  {
+    "state": "Kaduna",
+    "party_code": "ADP",
+    "party": "Action Democratic Party",
+    "candidate_name": "Solomon John Yayock",
+    "running_mate": "Mohammed Rahinatu",
+    "age": 38,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/ef32cc91-2a28-4883-af97-a027de583755-final-list-kaduna-governorship.pdf"
+  },
+  {
+    "state": "Kaduna",
+    "party_code": "APC",
+    "party": "All Progressives Congress",
+    "candidate_name": "Sani Uba",
+    "running_mate": "Adams Jerry",
+    "age": 55,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/ef32cc91-2a28-4883-af97-a027de583755-final-list-kaduna-governorship.pdf"
+  },
+  {
+    "state": "Kaduna",
+    "party_code": "APGA",
+    "party": "All Progressives Grand Alliance",
+    "candidate_name": "Tukur Rabiu",
+    "running_mate": "Silas Tanko Musa",
+    "age": 39,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/ef32cc91-2a28-4883-af97-a027de583755-final-list-kaduna-governorship.pdf"
+  },
+  {
+    "state": "Kaduna",
+    "party_code": "APM",
+    "party": "Allied Peoples Movement",
+    "candidate_name": "Haruna Yunusa Saeed",
+    "running_mate": "Ahmad Rufai Shehu",
+    "age": 66,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/ef32cc91-2a28-4883-af97-a027de583755-final-list-kaduna-governorship.pdf"
+  },
+  {
+    "state": "Kaduna",
+    "party_code": "DLA",
+    "party": "Democratic Leadership Alliance",
+    "candidate_name": "Chado Adamu Idrisu",
+    "running_mate": "Mustapha Shuaibu",
+    "age": 43,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/ef32cc91-2a28-4883-af97-a027de583755-final-list-kaduna-governorship.pdf"
+  },
+  {
+    "state": "Kaduna",
+    "party_code": "LP",
+    "party": "Labour Party",
+    "candidate_name": "Rilwanu Muhammad Lawal",
+    "running_mate": "Esuga Faith Zainab",
+    "age": 52,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/ef32cc91-2a28-4883-af97-a027de583755-final-list-kaduna-governorship.pdf"
+  },
+  {
+    "state": "Kaduna",
+    "party_code": "NDC",
+    "party": "Nigeria Democratic Congress",
+    "candidate_name": "Mohammed Sani Abbas",
+    "running_mate": "Suleiman Jokthan Sabo",
+    "age": 66,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/ef32cc91-2a28-4883-af97-a027de583755-final-list-kaduna-governorship.pdf"
+  },
+  {
+    "state": "Kaduna",
+    "party_code": "NDP",
+    "party": "National Democratic Party",
+    "candidate_name": "Ali Godday",
+    "running_mate": "Sani Uba Usman",
+    "age": 39,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/ef32cc91-2a28-4883-af97-a027de583755-final-list-kaduna-governorship.pdf"
+  },
+  {
+    "state": "Kaduna",
+    "party_code": "NNPP",
+    "party": "New Nigeria Peoples Party",
+    "candidate_name": "Abubakar Abdullahi",
+    "running_mate": "Abdullahi Salima Likko",
+    "age": 47,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/ef32cc91-2a28-4883-af97-a027de583755-final-list-kaduna-governorship.pdf"
+  },
+  {
+    "state": "Kaduna",
+    "party_code": "NRM",
+    "party": "National Rescue Movement",
+    "candidate_name": "Kallah Yahaya Musa",
+    "running_mate": "Samuel Zippora Bijeh",
+    "age": 41,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/ef32cc91-2a28-4883-af97-a027de583755-final-list-kaduna-governorship.pdf"
+  },
+  {
+    "state": "Kaduna",
+    "party_code": "PDP",
+    "party": "Peoples Democratic Party",
+    "candidate_name": "Bawa Shehu Usman",
+    "running_mate": "Adamu Amos Gandu",
+    "age": 53,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/ef32cc91-2a28-4883-af97-a027de583755-final-list-kaduna-governorship.pdf"
+  },
+  {
+    "state": "Kaduna",
+    "party_code": "SDP",
+    "party": "Social Democratic Party",
+    "candidate_name": "Idris Adamu Abubakar",
+    "running_mate": "Shamaki Dorcas Arthus",
+    "age": 62,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/ef32cc91-2a28-4883-af97-a027de583755-final-list-kaduna-governorship.pdf"
+  },
+  {
+    "state": "Kaduna",
+    "party_code": "YPP",
+    "party": "Young Progressives Party",
+    "candidate_name": "Mohammed Jamila",
+    "running_mate": "Ramson Nwoha",
+    "age": 44,
+    "gender": "F",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/ef32cc91-2a28-4883-af97-a027de583755-final-list-kaduna-governorship.pdf"
+  },
+  {
+    "state": "Kaduna",
+    "party_code": "ZLP",
+    "party": "Zenith Labour Party",
+    "candidate_name": "Makama Yahaya",
+    "running_mate": "Usman Abdulrahaham",
+    "age": 40,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/ef32cc91-2a28-4883-af97-a027de583755-final-list-kaduna-governorship.pdf"
+  },
+  {
+    "state": "Nasarawa",
+    "party_code": "A",
+    "party": "Accord",
+    "candidate_name": "Shuaibu Umaru Kubi",
+    "running_mate": "Juliana Soseph Shekoagye",
+    "age": 39,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/f718eb8f-7ea3-4590-b527-6720335a0bf7-final-list-nasarawa-governorship.pdf"
+  },
+  {
+    "state": "Nasarawa",
+    "party_code": "ADC",
+    "party": "African Democratic Congress",
+    "candidate_name": "Nuhu Angbazo",
+    "running_mate": "Hassan Yakubu Anya",
+    "age": 59,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/f718eb8f-7ea3-4590-b527-6720335a0bf7-final-list-nasarawa-governorship.pdf"
+  },
+  {
+    "state": "Nasarawa",
+    "party_code": "ADP",
+    "party": "Action Democratic Party",
+    "candidate_name": "Christopher Mamman",
+    "running_mate": "Abubakar Mukaila",
+    "age": 64,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/f718eb8f-7ea3-4590-b527-6720335a0bf7-final-list-nasarawa-governorship.pdf"
+  },
+  {
+    "state": "Nasarawa",
+    "party_code": "APC",
+    "party": "All Progressives Congress",
+    "candidate_name": "Aliyu Ahmed Wadada",
+    "running_mate": "Michael Emmanuel Ombugadu",
+    "age": 61,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/f718eb8f-7ea3-4590-b527-6720335a0bf7-final-list-nasarawa-governorship.pdf"
+  },
+  {
+    "state": "Nasarawa",
+    "party_code": "APGA",
+    "party": "All Progressives Grand Alliance",
+    "candidate_name": "Ibrahim Kasimu Aboh",
+    "running_mate": "Osu Ede",
+    "age": 61,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/f718eb8f-7ea3-4590-b527-6720335a0bf7-final-list-nasarawa-governorship.pdf"
+  },
+  {
+    "state": "Nasarawa",
+    "party_code": "APM",
+    "party": "Allied Peoples Movement",
+    "candidate_name": "Onawo Mohammed Ogoshi",
+    "running_mate": "Dangana Faith",
+    "age": 74,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/f718eb8f-7ea3-4590-b527-6720335a0bf7-final-list-nasarawa-governorship.pdf"
+  },
+  {
+    "state": "Nasarawa",
+    "party_code": "APP",
+    "party": "Action Peoples Party",
+    "candidate_name": "Dahiru Musa Doma",
+    "running_mate": "Arimiku Donatus Lewa",
+    "age": 59,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/f718eb8f-7ea3-4590-b527-6720335a0bf7-final-list-nasarawa-governorship.pdf"
+  },
+  {
+    "state": "Nasarawa",
+    "party_code": "LP",
+    "party": "Labour Party",
+    "candidate_name": "Gaza Jonathan Gbefwi",
+    "running_mate": "Blanzou Adamu Bako",
+    "age": 51,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/f718eb8f-7ea3-4590-b527-6720335a0bf7-final-list-nasarawa-governorship.pdf"
+  },
+  {
+    "state": "Nasarawa",
+    "party_code": "NDC",
+    "party": "Nigeria Democratic Congress",
+    "candidate_name": "Shammah Danladi Dogo",
+    "running_mate": "Osokunu Simon Atukpa",
+    "age": 62,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/f718eb8f-7ea3-4590-b527-6720335a0bf7-final-list-nasarawa-governorship.pdf"
+  },
+  {
+    "state": "Nasarawa",
+    "party_code": "NRM",
+    "party": "National Rescue Movement",
+    "candidate_name": "Khalid Muhammad",
+    "running_mate": "Jacob James Oladipo",
+    "age": 55,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/f718eb8f-7ea3-4590-b527-6720335a0bf7-final-list-nasarawa-governorship.pdf"
+  },
+  {
+    "state": "Nasarawa",
+    "party_code": "PDP",
+    "party": "Peoples Democratic Party",
+    "candidate_name": "Emmanuel David Ombugadu",
+    "running_mate": "Usman Yahaya Ohinoyi",
+    "age": 48,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/f718eb8f-7ea3-4590-b527-6720335a0bf7-final-list-nasarawa-governorship.pdf"
+  },
+  {
+    "state": "Nasarawa",
+    "party_code": "PRP",
+    "party": "People's Redemption Party",
+    "candidate_name": "Abdullahi Omame Abisabo",
+    "running_mate": "Yahuda Francis Sule",
+    "age": 35,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/f718eb8f-7ea3-4590-b527-6720335a0bf7-final-list-nasarawa-governorship.pdf"
+  },
+  {
+    "state": "Nasarawa",
+    "party_code": "YPP",
+    "party": "Young Progressives Party",
+    "candidate_name": "Kigbu Tanko John",
+    "running_mate": "James Umbugadu",
+    "age": 61,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/f718eb8f-7ea3-4590-b527-6720335a0bf7-final-list-nasarawa-governorship.pdf"
+  },
+  {
+    "state": "Nasarawa",
+    "party_code": "ZLP",
+    "party": "Zenith Labour Party",
+    "candidate_name": "Giza Abubakar Abdu",
+    "running_mate": "Ekwadaga Kagbu Nuhu",
+    "age": 69,
+    "gender": "M",
+    "source_url": "https://www.inecnigeria.org/documents/uploads/2026/10/f718eb8f-7ea3-4590-b527-6720335a0bf7-final-list-nasarawa-governorship.pdf"
+  }
+]
