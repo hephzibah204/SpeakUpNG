@@ -1,5 +1,89 @@
 import { NextResponse } from 'next/server';
 import { queryAll } from '@/lib/db';
+import { INEC_2027_PRESIDENTIAL, INEC_2027_SOURCE_URL } from '@/lib/inec-2027-presidential';
+import governorshipData from '@/lib/inec-2027/governorship.json';
+import senateData from '@/lib/inec-2027/senate.json';
+import repsData from '@/lib/inec-2027/reps.json';
+import assemblyData from '@/lib/inec-2027/assembly.json';
+
+/**
+ * 2027 candidates: served from the INEC final lists bundled in
+ * lib/inec-2027/ (parsed from INEC's own published PDFs, every row
+ * carrying its INEC source_url), NOT from the election_candidates
+ * table. The table still holds pre-INEC rows seeded 2026-10-31 by
+ * scripts/update-website-latest-2026.ts (wrong tickets: Atiku as PDP,
+ * Obi as LP, Fubara as a Rivers candidate, etc.). Until the INEC seed
+ * scripts have run against the live DB, this static source is the only
+ * correct one, so the API prefers it for the five INEC-covered races.
+ * Other years and types (e.g. lga, which INEC does not publish) still
+ * read from the database below.
+ */
+
+interface InecRow {
+  state?: string;
+  district?: string;
+  party_code: string;
+  party: string;
+  candidate_name: string;
+  running_mate?: string;
+  age?: number | null;
+  gender?: string;
+  source_url: string;
+}
+
+function shapeStatic(type: string, rows: InecRow[], stateFilter: string) {
+  return rows
+    .filter((r) => !stateFilter || r.state === stateFilter)
+    .map((r, i) => ({
+      id: `inec-2027-${type}-${i}`,
+      election_year: 2027,
+      election_type: type,
+      candidate_name: r.candidate_name,
+      running_mate: r.running_mate || null,
+      party: r.party,
+      party_code: r.party_code,
+      state: r.state || '',
+      district: r.district || null,
+      constituency: r.district || null,
+      age: r.age ?? null,
+      gender: r.gender || null,
+      status: 'confirmed',
+      source_url: r.source_url,
+      photo_url: null,
+    }))
+    .sort((a, b) =>
+      (a.state || '').localeCompare(b.state || '') ||
+      a.candidate_name.localeCompare(b.candidate_name)
+    );
+}
+
+function inec2027(type: string, state: string) {
+  switch (type) {
+    case 'presidential':
+      return shapeStatic(
+        type,
+        INEC_2027_PRESIDENTIAL.map((t) => ({
+          party_code: t.party_code,
+          party: t.party,
+          candidate_name: t.candidate_name,
+          running_mate: t.running_mate,
+          age: t.candidate_age,
+          source_url: INEC_2027_SOURCE_URL,
+        })),
+        state
+      );
+    case 'governorship':
+      return shapeStatic(type, governorshipData as InecRow[], state);
+    case 'senate':
+      return shapeStatic(type, senateData as InecRow[], state);
+    case 'reps':
+      return shapeStatic(type, repsData as InecRow[], state);
+    case 'assembly':
+      return shapeStatic(type, assemblyData as InecRow[], state);
+    default:
+      return null;
+  }
+}
 
 export async function GET(request: Request) {
   try {
@@ -7,6 +91,13 @@ export async function GET(request: Request) {
     const year = searchParams.get('year') || '2027';
     const type = searchParams.get('type') || 'presidential';
     const state = searchParams.get('state') || '';
+
+    if (year === '2027') {
+      const staticCandidates = inec2027(type, state);
+      if (staticCandidates) {
+        return NextResponse.json({ candidates: staticCandidates });
+      }
+    }
 
     // Join with politicians and officials to dynamically retrieve any uploaded photo_url
     let sql = `
