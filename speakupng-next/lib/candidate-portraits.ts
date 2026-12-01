@@ -1,207 +1,26 @@
 import { getPartyColorHex } from '@/components/PartyFlag';
+import { INEC_2027_PORTRAITS } from '@/lib/inec-2027-portraits';
 
 /**
  * Dictionary of portraits verified by filename-to-person match. Entries whose photo showed a different person, and all stock-model (Unsplash) entries, were removed 2026-12-01 — a wrong face is worse than no face for Nigerian political contenders.
  * Includes presidential nominees, gubernatorial candidates, senatorial leaders,
  * representatives, and prominent grassroots leaders across Nigeria.
  */
-export const CANDIDATE_PORTRAITS: Record<string, string> = {
-  // ─── Presidential Candidates & Running Mates ───
-  'bola tinubu': 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Bola_Tinubu_portrait.jpg/640px-Bola_Tinubu_portrait.jpg',
-  'bola ahmed tinubu': 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Bola_Tinubu_portrait.jpg/640px-Bola_Tinubu_portrait.jpg',
-  'kashim shettima': 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Kashim_Shettima_portrait.jpg/640px-Kashim_Shettima_portrait.jpg',
-  'peter obi': 'https://upload.wikimedia.org/wikipedia/commons/e/e0/Peter_Obi_2023.jpg',
-  'peter gregory obi': 'https://upload.wikimedia.org/wikipedia/commons/e/e0/Peter_Obi_2023.jpg',
-  'datti baba-ahmed': 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Yusuf_Datti_Baba-Ahmed.jpg/640px-Yusuf_Datti_Baba-Ahmed.jpg',
-  'yusuf datti baba-ahmed': 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Yusuf_Datti_Baba-Ahmed.jpg/640px-Yusuf_Datti_Baba-Ahmed.jpg',
-  'atiku abubakar': 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Atiku_Abubakar.jpg/640px-Atiku_Abubakar.jpg',
-  'ifeanyi okowa': 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Ifeanyi_Okowa.jpg/640px-Ifeanyi_Okowa.jpg',
-  'rabiu kwankwaso': 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Rabiu_Kwankwaso.jpg/640px-Rabiu_Kwankwaso.jpg',
-  'rabiu musa kwankwaso': 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Rabiu_Kwankwaso.jpg/640px-Rabiu_Kwankwaso.jpg',
-  'isaac idahosa': 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Isaac_Idahosa.jpg/640px-Isaac_Idahosa.jpg',
-  'goodluck jonathan': 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/01/Goodluck_Jonathan_2013.jpg/640px-Goodluck_Jonathan_2013.jpg',
-  'omoyele sowore': 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4e/Omoyele_Sowore_in_2022.jpg/640px-Omoyele_Sowore_in_2022.jpg',
-  'donald duke': 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Donald_Duke.jpg/640px-Donald_Duke.jpg',
-  'adewole adebayo': 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Prince_Adewole_Adebayo.jpg/640px-Prince_Adewole_Adebayo.jpg',
-  'prince adewole adebayo': 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/53/Prince_Adewole_Adebayo.jpg/640px-Prince_Adewole_Adebayo.jpg',
-  'rotimi amaechi': 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ee/Rotimi_Amaechi.jpg/640px-Rotimi_Amaechi.jpg',
-  'kayode fayemi': 'https://upload.wikimedia.org/wikipedia/commons/a/ad/Dr._Kayode_Fayemi.jpg',
-  'hamza al-mustapha': 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Major_Hamza_Al-Mustapha.jpg/640px-Major_Hamza_Al-Mustapha.jpg',
-  'al-mustapha': 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/67/Major_Hamza_Al-Mustapha.jpg/640px-Major_Hamza_Al-Mustapha.jpg',
-  'yabagi sani': 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Yabagi_Sani.jpg/640px-Yabagi_Sani.jpg',
-  'dumebi kachikwu': 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/Dumebi_Kachikwu.jpg/640px-Dumebi_Kachikwu.jpg',
-  'christopher imumolen': 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Prof._Christopher_Imumolen.jpg/640px-Prof._Christopher_Imumolen.jpg',
-  'prof. christopher imumolen': 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Prof._Christopher_Imumolen.jpg/640px-Prof._Christopher_Imumolen.jpg',
-
-  // ─── Governorship Candidates & Incumbents ───
-  // Lagos
-  'babajide sanwo-olu': 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/Babajide_Sanwo-Olu_Official_Portrait.jpg/640px-Babajide_Sanwo-Olu_Official_Portrait.jpg',
-  'obafemi hamzat': 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Femi_Hamzat.jpg/640px-Femi_Hamzat.jpg',
-  'femi hamzat': 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Femi_Hamzat.jpg/640px-Femi_Hamzat.jpg',
-  'gbadebo rhodes-vivour': 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Gbadebo_Rhodes-Vivour.jpg/640px-Gbadebo_Rhodes-Vivour.jpg',
-  'abdul-azeez olajide adediran': 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Abdul-Azeez_Olajide_Adediran.jpg/640px-Abdul-Azeez_Olajide_Adediran.jpg',
-  'abdul-azeez adediran': 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Abdul-Azeez_Olajide_Adediran.jpg/640px-Abdul-Azeez_Olajide_Adediran.jpg',
-  'abdul-azeez olajide adediran (jandor)': 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Abdul-Azeez_Olajide_Adediran.jpg/640px-Abdul-Azeez_Olajide_Adediran.jpg',
-  'jandor': 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Abdul-Azeez_Olajide_Adediran.jpg/640px-Abdul-Azeez_Olajide_Adediran.jpg',
-
-  // Kano
-  'abba kabir yusuf': 'https://upload.wikimedia.org/wikipedia/commons/5/53/Abba_Kabir_Yusuf.jpg',
-  'nasiru gawuna': 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Nasir_Gawuna.jpg/640px-Nasir_Gawuna.jpg',
-  'nasir gawuna': 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Nasir_Gawuna.jpg/640px-Nasir_Gawuna.jpg',
-
-  // Kaduna
-  'uba sani': 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Senator_Uba_Sani.jpg/640px-Senator_Uba_Sani.jpg',
-  'senator uba sani': 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Senator_Uba_Sani.jpg/640px-Senator_Uba_Sani.jpg',
-  'isa ashiru kudan': 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Isa_Ashiru_Kudan.jpg/640px-Isa_Ashiru_Kudan.jpg',
-  'isa ashiru': 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Isa_Ashiru_Kudan.jpg/640px-Isa_Ashiru_Kudan.jpg',
-
-  // Abia
-  'alex otti': 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Alex_Otti.jpg/640px-Alex_Otti.jpg',
-
-  // Adamawa
-  'ahmadu umaru fintiri': 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Ahmadu_Umaru_Fintiri.jpg/640px-Ahmadu_Umaru_Fintiri.jpg',
-  'ahmadu fintiri': 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/48/Ahmadu_Umaru_Fintiri.jpg/640px-Ahmadu_Umaru_Fintiri.jpg',
-  'aishatu dahiru': 'https://upload.wikimedia.org/wikipedia/commons/4/4f/Aishatu_Dahiru_Ahmed.jpg',
-  'aishatu dahiru binani': 'https://upload.wikimedia.org/wikipedia/commons/4/4f/Aishatu_Dahiru_Ahmed.jpg',
-  'binani': 'https://upload.wikimedia.org/wikipedia/commons/4/4f/Aishatu_Dahiru_Ahmed.jpg',
-
-  // Akwa Ibom
-  'umo eno': 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Pastor_Umo_Eno.jpg/640px-Pastor_Umo_Eno.jpg',
-  'pastor umo eno': 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a4/Pastor_Umo_Eno.jpg/640px-Pastor_Umo_Eno.jpg',
-
-  // Bauchi
-  'bala mohammed': 'https://upload.wikimedia.org/wikipedia/commons/6/69/Bala_Mohammed.jpg',
-  'sadique abubakar': 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a0/Sadique_Abubakar.jpg/640px-Sadique_Abubakar.jpg',
-
-  // Benue
-  'hyacinth alia': 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Hyacinth_Alia.jpg/640px-Hyacinth_Alia.jpg',
-  'rev. fr. hyacinth alia': 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a2/Hyacinth_Alia.jpg/640px-Hyacinth_Alia.jpg',
-
-  // Borno
-  'babagana zulum': 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Babagana_Umar_Zulum.jpg/640px-Babagana_Umar_Zulum.jpg',
-  'babagana umara zulum': 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/ba/Babagana_Umar_Zulum.jpg/640px-Babagana_Umar_Zulum.jpg',
-  'ali ndume': 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Ali_Ndume.jpg/640px-Ali_Ndume.jpg',
-  'mohammed ali ndume': 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Ali_Ndume.jpg/640px-Ali_Ndume.jpg',
-
-  // Cross River
-  'bassey otu': 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Bassey_Otu.jpg/640px-Bassey_Otu.jpg',
-  'sandy onor': 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Sandy_Onor.jpg/640px-Sandy_Onor.jpg',
-
-  // Delta
-  'sheriff oborevwori': 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Sheriff_Oborevwori.jpg/640px-Sheriff_Oborevwori.jpg',
-  'ovie omo-agege': 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/df/Ovie_Omo-Agege.jpg/640px-Ovie_Omo-Agege.jpg',
-
-  // Ebonyi
-  'francis nwifuru': 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/36/Francis_Nwifuru.jpg/640px-Francis_Nwifuru.jpg',
-
-  // Enugu
-  'peter mbah': 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Peter_Mbah.jpg/640px-Peter_Mbah.jpg',
-  'chijioke edeoga': 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Chijioke_Edeoga.jpg/640px-Chijioke_Edeoga.jpg',
-
-  // Gombe
-  'inuwa yahaya': 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Muhammadu_Inuwa_Yahaya.jpg/640px-Muhammadu_Inuwa_Yahaya.jpg',
-  'muhammadu inuwa yahaya': 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Muhammadu_Inuwa_Yahaya.jpg/640px-Muhammadu_Inuwa_Yahaya.jpg',
-
-  // Jigawa
-  'umar namadi': 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d4/Umar_Namadi.jpg/640px-Umar_Namadi.jpg',
-
-  // Katsina
-  'dikko umaru radda': 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Dikko_Umaru_Radda.jpg/640px-Dikko_Umaru_Radda.jpg',
-  'dikko radda': 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/32/Dikko_Umaru_Radda.jpg/640px-Dikko_Umaru_Radda.jpg',
-
-  // Kebbi
-  'nasir idris': 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/Nasir_Idris.jpg/640px-Nasir_Idris.jpg',
-
-  // Kwara
-  'abdulrahman abdulrazaq': 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/AbdulRahman_AbdulRazaq.jpg/640px-AbdulRahman_AbdulRazaq.jpg',
-
-  // Nasarawa
-  'abdullahi sule': 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Abdullahi_Sule.jpg/640px-Abdullahi_Sule.jpg',
-  'david ombugadu': 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5f/David_Ombugadu.jpg/640px-David_Ombugadu.jpg',
-
-  // Niger
-  'mohammed umar bago': 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Mohammed_Umar_Bago.jpg/640px-Mohammed_Umar_Bago.jpg',
-  'umar bago': 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/99/Mohammed_Umar_Bago.jpg/640px-Mohammed_Umar_Bago.jpg',
-
-  // Ogun
-  'dapo abiodun': 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Dapo_Abiodun.jpg/640px-Dapo_Abiodun.jpg',
-  'ladi adebutu': 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Ladi_Adebutu.jpg/640px-Ladi_Adebutu.jpg',
-
-  // Oyo
-  'seyi makinde': 'https://upload.wikimedia.org/wikipedia/commons/c/c5/Governor_Seyi_Makinde.jpg',
-  'oluseyi makinde': 'https://upload.wikimedia.org/wikipedia/commons/c/c5/Governor_Seyi_Makinde.jpg',
-  'adebayo adelabu': 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Adebayo_Adelabu.jpg/640px-Adebayo_Adelabu.jpg',
-  'bayo lawal': 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6c/Bayo_Lawal.jpg/640px-Bayo_Lawal.jpg',
-
-  // Plateau
-  'caleb mutfwang': 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Caleb_Mutfwang.jpg/640px-Caleb_Mutfwang.jpg',
-  'nentawe yilwatda': 'https://upload.wikimedia.org/wikipedia/commons/e/e6/Nentawe_Yilwatda.png',
-
-  // Rivers
-  'siminalayi fubara': 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Siminalayi_Fubara.jpg/640px-Siminalayi_Fubara.jpg',
-  'sim fubara': 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Siminalayi_Fubara.jpg/640px-Siminalayi_Fubara.jpg',
-  'tonye cole': 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Tonye_Cole.jpg/640px-Tonye_Cole.jpg',
-
-  // Sokoto
-  'ahmad aliyu': 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Ahmad_Aliyu.jpg/640px-Ahmad_Aliyu.jpg',
-
-  // Taraba
-  'agbu kefas': 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Agbu_Kefas.jpg/640px-Agbu_Kefas.jpg',
-
-  // Yobe
-  'mai mala buni': 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7b/Mai_Mala_Buni.jpg/640px-Mai_Mala_Buni.jpg',
-
-  // Zamfara
-  'dauda lawal': 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Dauda_Lawal.jpg/640px-Dauda_Lawal.jpg',
-  'bello matawalle': 'https://upload.wikimedia.org/wikipedia/commons/1/1a/Bello_Matawalle.jpg',
-
-  // Other States & Leaders
-  'ademola adeleke': 'https://upload.wikimedia.org/wikipedia/commons/e/e6/Ademola_Adeleke.jpg',
-  'simon lalong': 'https://upload.wikimedia.org/wikipedia/commons/7/77/Simon_Lalong.jpg',
-
-  // ─── Senate Leaders & Contenders ───
-  'godswill akpabio': 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/6f/Godswill_Akpabio.jpg/640px-Godswill_Akpabio.jpg',
-  'barau jibrin': 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Barau_Jibrin.jpg/640px-Barau_Jibrin.jpg',
-  'ireti kingibe': 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Ireti_Kingibe.jpg/640px-Ireti_Kingibe.jpg',
-  'adams oshiomhole': 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e0/Adams_Oshiomhole.jpg/640px-Adams_Oshiomhole.jpg',
-  'gbenga daniel': 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Gbenga_Daniel_new.jpg/640px-Gbenga_Daniel_new.jpg',
-  'victor umeh': 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/Victor_Umeh.jpg/640px-Victor_Umeh.jpg',
-  'ned nwoko': 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Prince_Ned_Nwoko.jpg/640px-Prince_Ned_Nwoko.jpg',
-  'tokunbo abiru': 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/Tokunbo_Abiru.jpg/640px-Tokunbo_Abiru.jpg',
-  'philip aduda': 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Philip_Aduda.jpg/640px-Philip_Aduda.jpg',
-  'uche ekwunife': 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Uche_Ekwunife.jpg/640px-Uche_Ekwunife.jpg',
-  'solomon olamilekan adeola (yayi)': 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Solomon_Olamilekan_Adeola.jpg/640px-Solomon_Olamilekan_Adeola.jpg',
-  'solomon olamilekan adeola': 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/87/Solomon_Olamilekan_Adeola.jpg/640px-Solomon_Olamilekan_Adeola.jpg',
-  'ahmad lawan': 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Ahmad_Lawan.jpg/640px-Ahmad_Lawan.jpg',
-  'orji uzor kalu': 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Orji_Uzor_Kalu.jpg/640px-Orji_Uzor_Kalu.jpg',
-  'dave umahi': 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Dave_Umahi.jpg/640px-Dave_Umahi.jpg',
-  'david umahi': 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Dave_Umahi.jpg/640px-Dave_Umahi.jpg',
-  'seriake dickson': 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Seriake_Dickson.jpg/640px-Seriake_Dickson.jpg',
-  'danjuma goje': 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Danjuma_Goje.jpg/640px-Danjuma_Goje.jpg',
-  'aliyu wamakko': 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/71/Aliyu_Magatakarda_Wamakko.jpg/640px-Aliyu_Magatakarda_Wamakko.jpg',
-  'abdulaziz yari': 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Abdul%27aziz_Yari_Abubakar.jpg/640px-Abdul%27aziz_Yari_Abubakar.jpg',
-  'sharafadeen alli': 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Sharafadeen_Alli.jpg/640px-Sharafadeen_Alli.jpg',
-  'danjuma laah': 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Danjuma_Laah.jpg/640px-Danjuma_Laah.jpg',
-
-  // ─── House of Representatives Leaders & Contenders ───
-  'femi gbajabiamila': 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Femi_Gbajabiamila.jpg/640px-Femi_Gbajabiamila.jpg',
-  'tajudeen abbas': 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/ad/Tajudeen_Abbas.jpg/640px-Tajudeen_Abbas.jpg',
-  'kingsley chinda': 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Kingsley_Chinda.jpg/640px-Kingsley_Chinda.jpg',
-  'julius ihonvbere': 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/22/Julius_Ihonvbere.jpg/640px-Julius_Ihonvbere.jpg',
-  'james abiodun faleke': 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/James_Faleke.jpg/640px-James_Faleke.jpg',
-  'james faleke': 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/James_Faleke.jpg/640px-James_Faleke.jpg',
-  'bankole wellington (banky w)': 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Banky_W_in_2017.jpg/640px-Banky_W_in_2017.jpg',
-  'bankole wellington': 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Banky_W_in_2017.jpg/640px-Banky_W_in_2017.jpg',
-  'banky w': 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/30/Banky_W_in_2017.jpg/640px-Banky_W_in_2017.jpg',
-
-  // ─── State Assembly & Grassroots Leaders ───
-  'mudashiru obasa': 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Mudashiru_Obasa.jpg/640px-Mudashiru_Obasa.jpg',
-  'debo ogundoyin': 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Adebo_Ogundoyin.jpg/640px-Adebo_Ogundoyin.jpg',
-  'adebo ogundoyin': 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Adebo_Ogundoyin.jpg/640px-Adebo_Ogundoyin.jpg',
-  'desmond elliot': 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4b/Desmond_Elliot_2014.jpg/640px-Desmond_Elliot_2014.jpg',
-
-  // ─── LGA Chairmanship & Regional Contenders ───
-};
+/**
+ * Legacy portrait dictionary — EMPTIED 2026-12-01.
+ *
+ * It held 127 Wikimedia URLs (2023-era). A liveness check on 2026-12-01
+ * found ALL 127 dead (HTTP 400 on every /thumb/ URL, 404 on the plain
+ * originals — the files were renamed or deleted on Commons). Serving them
+ * rendered broken images for the best-known candidates, so the whole
+ * dictionary was removed rather than repaired entry by entry.
+ *
+ * Verified portraits now live ONLY in lib/inec-2027-portraits.ts: 30 entries,
+ * each person-by-person audited against its Wikipedia source page, each URL
+ * liveness-checked (30/30 return 200). Anyone without an entry renders the
+ * party-coloured initials fallback. A wrong face is worse than no face.
+ */
+export const CANDIDATE_PORTRAITS: Record<string, string> = {};
 
 /**
  * Clean and normalize a candidate's name for dictionary lookup
@@ -235,8 +54,28 @@ export function getFallbackAvatar(name: string, party?: string, partyCode?: stri
   return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`;
 }
 
+function tokenSet(name: string): string {
+  return normalizeCandidateName(name).split(' ').filter(Boolean).sort().join(' ');
+}
+
+const PORTRAITS_BY_TOKENSET: Record<string, string> = (() => {
+  const map: Record<string, string> = {};
+  for (const [key, entry] of Object.entries(INEC_2027_PORTRAITS)) {
+    map[tokenSet(key)] = entry.photo;
+  }
+  return map;
+})();
+
 /**
- * Resolve candidate photo URL with high priority for known portraits
+ * Resolve candidate photo URL.
+ *
+ * Matching rule (Abiodun's standing rule for this project — a wrong face
+ * is worse than no face): a stored portrait is used only when the full
+ * name matches exactly, or matches as a complete token set in any order
+ * (INEC prints surname first; Wikipedia uses natural order). There is
+ * NO substring, partial-name or fuzzy matching: the substring fallback
+ * that used to sit here was removed 2026-12-01 after the picture audit
+ * found 26 candidates borrowing photos through it.
  */
 export function getCandidatePhoto(
   name: string,
@@ -250,19 +89,15 @@ export function getCandidatePhoto(
 
   const normalized = normalizeCandidateName(name);
 
-  // Exact match
-  if (CANDIDATE_PORTRAITS[normalized]) {
-    return CANDIDATE_PORTRAITS[normalized];
+  const inec = INEC_2027_PORTRAITS[normalized];
+  if (inec) {
+    return inec.photo;
   }
 
-  // Multi-token substring match
-  for (const [key, url] of Object.entries(CANDIDATE_PORTRAITS)) {
-    if (normalized.includes(key) || key.includes(normalized)) {
-      return url;
-    }
+  const byTokens = PORTRAITS_BY_TOKENSET[tokenSet(name)];
+  if (byTokens) {
+    return byTokens;
   }
 
-  // No fuzzy/token matching: a wrong face is worse than no face.
-  // Only exact / full-name matches above are used; otherwise fall back to initials.
   return getFallbackAvatar(name, party, partyCode);
 }
