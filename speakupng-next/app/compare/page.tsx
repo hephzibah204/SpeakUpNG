@@ -200,6 +200,10 @@ export default function ComparePage() {
                         src={candidateA.photo_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(candidateA.full_name)}&size=256&background=0B5D43&color=ffffff&rounded=true&bold=true&format=svg`}
                         alt={candidateA.full_name}
                         className="w-full h-full object-cover"
+                        onError={(e) => {
+                          const target = e.target as HTMLImageElement;
+                          target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(candidateA.full_name)}&size=256&background=0B5D43&color=ffffff&rounded=true&bold=true&format=svg`;
+                        }}
                       />
                     </div>
                     <div>
@@ -270,6 +274,10 @@ export default function ComparePage() {
                         src={candidateB.photo_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(candidateB.full_name)}&size=256&background=0B5D43&color=ffffff&rounded=true&bold=true&format=svg`}
                         alt={candidateB.full_name}
                         className="w-full h-full object-cover"
+                        onError={(e) => {
+                          const target = e.target as HTMLImageElement;
+                          target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(candidateB.full_name)}&size=256&background=0B5D43&color=ffffff&rounded=true&bold=true&format=svg`;
+                        }}
                       />
                     </div>
                     <div>
