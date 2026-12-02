@@ -42,7 +42,7 @@
 const { createPool } = require('@vercel/postgres');
 require('dotenv').config({ path: '.env.local' });
 
-const sql = createPool({
+const pool = createPool({
   connectionString: process.env.POSTGRES_URL || process.env.evote_POSTGRES_URL,
 });
 
@@ -68,26 +68,26 @@ async function main() {
   let planned = 0, applied = 0, skipped = 0;
 
   for (const [id, oldUrl, newUrl] of OFFICIAL_FIXES) {
-    const { rows } = await sql`SELECT photo_url FROM officials WHERE id = ${id}`;
+    const { rows } = await pool.query('SELECT photo_url FROM officials WHERE id = $1', [id]);
     if (!rows.length || rows[0].photo_url !== oldUrl) { skipped++; continue; }
     planned++;
     console.log(`${EXECUTE ? 'UPDATE' : 'WOULD UPDATE'} officials Seyi Makinde -> ${newUrl}`);
-    if (EXECUTE) { await sql`UPDATE officials SET photo_url = ${newUrl} WHERE id = ${id} AND photo_url = ${oldUrl}`; applied++; }
+    if (EXECUTE) { await pool.query('UPDATE officials SET photo_url = $1 WHERE id = $2 AND photo_url = $3', [newUrl, id, oldUrl]); applied++; }
   }
   for (const [id, oldUrl] of OFFICIAL_NULLS) {
-    const { rows } = await sql`SELECT photo_url, full_name FROM officials WHERE id = ${id}`;
+    const { rows } = await pool.query('SELECT photo_url, full_name FROM officials WHERE id = $1', [id]);
     if (!rows.length || rows[0].photo_url !== oldUrl) { skipped++; continue; }
     planned++;
     console.log(`${EXECUTE ? 'UPDATE' : 'WOULD UPDATE'} officials ${rows[0].full_name} -> NULL (dead/wrong photo)`);
-    if (EXECUTE) { await sql`UPDATE officials SET photo_url = NULL WHERE id = ${id} AND photo_url = ${oldUrl}`; applied++; }
+    if (EXECUTE) { await pool.query('UPDATE officials SET photo_url = NULL WHERE id = $1 AND photo_url = $2', [id, oldUrl]); applied++; }
   }
   for (const [name, oldUrl, newUrl] of POLITICIAN_FIXES) {
-    const { rows } = await sql`SELECT photo_url FROM politicians WHERE full_name = ${name}`;
+    const { rows } = await pool.query('SELECT photo_url FROM politicians WHERE full_name = $1', [name]);
     if (!rows.length) { skipped++; continue; }
     if (oldUrl !== null && rows[0].photo_url !== oldUrl) { skipped++; continue; }
     planned++;
     console.log(`${EXECUTE ? 'UPDATE' : 'WOULD UPDATE'} politicians ${name} -> ${newUrl ?? 'NULL'}`);
-    if (EXECUTE) { await sql`UPDATE politicians SET photo_url = ${newUrl} WHERE full_name = ${name}`; applied++; }
+    if (EXECUTE) { await pool.query('UPDATE politicians SET photo_url = $1 WHERE full_name = $2', [newUrl, name]); applied++; }
   }
 
   console.log(`\nplanned: ${planned}, applied: ${applied}, skipped (already changed/missing): ${skipped}`);
