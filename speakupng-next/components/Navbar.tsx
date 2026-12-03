@@ -38,6 +38,7 @@ const MENU: NavCategory[] = [
       { href: '/predictions', label: 'Predictions', desc: 'Electoral forecasts & trends' },
       { href: '/elections', label: 'Elections Hub', desc: 'Historical election datasets' },
       { href: '/elections/2027', label: '2027 Elections', desc: 'Race tracker & candidate roster' },
+      { href: '/my-ballot', label: 'My Ballot', desc: 'Build & share your 2027 lineup' },
       { href: '/fact-check', label: 'Fact Checks', desc: 'Verifications of political claims' },
       { href: '/political-events', label: 'Events Radar', desc: 'Campaigns, summits & protests' },
       { href: '/coalitions', label: 'Coalitions', desc: 'Political alliances & alignments' },

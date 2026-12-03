@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useParams } from 'next/navigation';
 import { RatingModal } from '@/components/RatingModal';
+import { ShareScoreCard } from '@/components/ShareScoreCard';
 import { getCategoryProfileForOfficial } from '@/lib/categories';
 import { RadarChart } from '@/components/RadarChart';
 import { AiAssistant } from '@/components/AiAssistant';
@@ -584,6 +585,8 @@ export default function OfficialPage() {
                   >
                     Rate Performance
                   </button>
+
+                  <ShareScoreCard official={official} slug={slug} />
                 </div>
 
                 {/* Middle Side: Radar Chart + DNA Score */}

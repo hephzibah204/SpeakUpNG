@@ -125,10 +125,10 @@ export default async function HomePage() {
               See the 2027 candidates
             </Link>
             <Link
-              href="/elections/2027"
+              href="/my-ballot"
               className="px-8 py-3 bg-paper-3 hover:bg-paper-2 border border-rule text-accent font-semibold rounded-xl transition-colors text-sm focus-visible:outline-2 focus-visible:outline-focus active:translate-y-0.5 inline-flex items-center gap-2"
             >
-              <span>Cast a mock vote</span>
+              <span>Build &amp; share your ballot</span>
             </Link>
             <a
               href="#directory"
