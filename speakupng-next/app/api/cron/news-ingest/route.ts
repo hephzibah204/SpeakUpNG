@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { createHash, randomUUID } from 'crypto';
 import { queryAll, queryRun } from '@/lib/db';
+import { ensureBrief, BriefSourceRow } from '@/lib/news-brief';
 
 /**
  * Real-news ingestion for SpeakUpNG / Evote.ng.
@@ -95,6 +96,10 @@ interface FeedItem {
   summary: string;
   image_url: string | null;
   categories: string[];
+  /** Full story text when the outlet's own feed carries it
+   *  (<content:encoded>) — used only as the fact source for the
+   *  original Evote brief, never republished verbatim. */
+  full_text: string | null;
 }
 
 function parseFeed(xml: string): FeedItem[] {
@@ -108,6 +113,8 @@ function parseFeed(xml: string): FeedItem[] {
     const pub = tag(b, 'pubDate') || tag(b, 'dc:date');
     const date = pub ? new Date(pub) : null;
     const summary = stripHtml(tag(b, 'description')).slice(0, 400);
+    const encoded = tag(b, 'content:encoded').replace(/<!\[CDATA\[|\]\]>/g, '');
+    const fullText = stripHtml(encoded).replace(/\s+/g, ' ').trim().slice(0, 12000);
     const image =
       tagAttr(b, 'media:content', 'url') ||
       tagAttr(b, 'media:thumbnail', 'url') ||
@@ -121,6 +128,7 @@ function parseFeed(xml: string): FeedItem[] {
       summary,
       image_url: /^https?:\/\//.test(image) && /\.(jpe?g|png|webp)/i.test(image) ? image : null,
       categories,
+      full_text: fullText.length > 700 ? fullText : null,
     });
   }
   return items;
@@ -182,6 +190,7 @@ export async function GET(request: Request) {
           published_at: item.published_at?.toISOString() || null,
           category: 'News',
           via: 'rss-ingest',
+          full_text: item.full_text,
         };
         const r = await queryRun(
           `INSERT INTO news_items
@@ -214,5 +223,25 @@ export async function GET(request: Request) {
     }
   }
 
-  return NextResponse.json({ ok: true, totalInserted, results });
+  // Pre-warm Evote briefs for the newest stories so most article pages
+  // open instantly; anything left generates on first read (see /news/[id]).
+  // Best-effort: a failure here never fails the ingest itself.
+  let briefsWarmed = 0;
+  try {
+    const pending = await queryAll(
+      `SELECT id, title, summary, site_name, url, content_text, raw_json
+       FROM news_items
+       WHERE moderation_status = 'approved' AND (content_text IS NULL OR content_text = '')
+       ORDER BY published_at DESC
+       LIMIT 4`
+    );
+    for (const row of pending) {
+      const brief = await ensureBrief(row as unknown as BriefSourceRow);
+      if (brief) briefsWarmed++;
+    }
+  } catch {
+    // Brief warming is optional; the ingest result stands without it.
+  }
+
+  return NextResponse.json({ ok: true, totalInserted, results, briefsWarmed });
 }

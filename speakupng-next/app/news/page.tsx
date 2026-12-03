@@ -192,9 +192,7 @@ function FeaturedCard({ article, large }: { article: NewsArticle; large: boolean
   const catClass = CATEGORY_COLORS[article.category || ''] || 'bg-zinc-700/20 text-zinc-400 border-zinc-700/30';
   return (
     <a
-      href={article.url}
-      target="_blank"
-      rel="noopener noreferrer"
+      href={`/news/${article.id}`}
       className={`group block bg-[#1d211b] border border-[#2c312a] rounded-2xl overflow-hidden hover:border-[#00b368]/50 transition-all duration-300 ${large ? 'md:row-span-1' : ''}`}
     >
       <div className="p-6">
@@ -232,9 +230,7 @@ function ArticleCard({ article }: { article: NewsArticle }) {
   const catClass = CATEGORY_COLORS[article.category || ''] || 'bg-zinc-700/20 text-zinc-400 border-zinc-700/30';
   return (
     <a
-      href={article.url}
-      target="_blank"
-      rel="noopener noreferrer"
+      href={`/news/${article.id}`}
       className="group block bg-[#1d211b] border border-[#2c312a] rounded-2xl overflow-hidden hover:border-[#00b368]/50 transition-all duration-300"
     >
       <div className="p-5">

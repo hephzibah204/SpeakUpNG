@@ -57,6 +57,7 @@ const RACES = [
 ];
 
 interface NewsItem {
+  id: string;
   title: string;
   url: string;
   summary?: string;
@@ -80,7 +81,7 @@ async function getStats() {
 async function getLatestNews(): Promise<NewsItem[]> {
   try {
     return await queryAll<NewsItem>(
-      `SELECT title, url, summary, site_name, published_at, image_url
+      `SELECT id, title, url, summary, site_name, published_at, image_url
        FROM news_items
        WHERE moderation_status = 'approved'
        ORDER BY published_at DESC
@@ -244,10 +245,8 @@ export default async function HomePage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
             {news.map((item) => (
               <a
-                key={item.url}
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
+                key={item.id}
+                href={`/news/${item.id}`}
                 className="bg-paper-2 border border-rule hover:border-accent rounded-2xl overflow-hidden transition-colors flex flex-col"
               >
                 {item.image_url && (
