@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { ElectionCountdown } from '@/components/ElectionCountdown';
 import PartyFlag from '@/components/PartyFlag';
 import HomeDirectory from '@/components/HomeDirectory';
+import { CandidateAvatar } from '@/components/CandidateAvatar';
 import { queryAll, queryFirst } from '@/lib/db';
 import { INEC_2027_PRESIDENTIAL } from '@/lib/inec-2027-presidential';
 import governorshipData from '@/lib/inec-2027/governorship.json';
@@ -187,8 +188,13 @@ export default async function HomePage() {
                   <div className="text-muted text-xs truncate">{t.party}</div>
                 </div>
               </div>
-              <div className="font-semibold text-ink text-sm leading-snug">{t.candidate_name}</div>
-              <div className="text-muted text-xs mt-1">Running mate: {t.running_mate}</div>
+              <div className="flex items-center gap-3">
+                <CandidateAvatar name={t.candidate_name} party={t.party} partyCode={t.party_code} className="w-12 h-12" />
+                <div className="min-w-0">
+                  <div className="font-semibold text-ink text-sm leading-snug">{t.candidate_name}</div>
+                  <div className="text-muted text-xs mt-1">Running mate: {t.running_mate}</div>
+                </div>
+              </div>
             </Link>
           ))}
         </div>
