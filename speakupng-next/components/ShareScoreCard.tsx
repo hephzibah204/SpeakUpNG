@@ -2,6 +2,27 @@
 
 import React, { useRef, useState } from 'react';
 import { downloadNodeAsPng, shareNodeAsImage } from '@/lib/share-image';
+import { getDeviceFingerprint } from '@/lib/device-fingerprint';
+
+/**
+ * Fire-and-forget DOSR earn notification, sent only after a share
+ * or download has completed. Best-effort: any failure (no device
+ * fingerprint, DOSR unconfigured or down) is silently ignored and
+ * never affects the share itself.
+ */
+async function notifyScorecardShared(cardId: string): Promise<void> {
+  try {
+    const deviceHash = await getDeviceFingerprint();
+    if (!/^[0-9a-f]{64}$/i.test(deviceHash)) return;
+    await fetch('/api/dosr/scorecard-shared', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ card_id: cardId, device_hash: deviceHash }),
+    });
+  } catch {
+    // ignore — sharing already succeeded
+  }
+}
 
 export interface ScoreCardOfficial {
   full_name: string;
@@ -49,10 +70,12 @@ export function ShareScoreCard({ official, slug }: { official: ScoreCardOfficial
     try {
       const result = await shareNodeAsImage(cardRef.current, `evote-score-${slug}.png`, shareText);
       if (result === 'downloaded') setNotice('Card downloaded — attach it to your post or WhatsApp status.');
+      void notifyScorecardShared(slug);
     } catch {
       try {
         await downloadNodeAsPng(cardRef.current!, `evote-score-${slug}.png`);
         setNotice('Card downloaded — attach it to your post or WhatsApp status.');
+        void notifyScorecardShared(slug);
       } catch {
         setNotice('Could not generate the card on this device.');
       }
