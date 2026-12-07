@@ -84,6 +84,7 @@ async function seed() {
         poll_id VARCHAR NOT NULL REFERENCES polls(id) ON DELETE CASCADE,
         anon_id VARCHAR NOT NULL,
         option_index INTEGER NOT NULL,
+        device_hash VARCHAR,
         created_at TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT CURRENT_TIMESTAMP,
         UNIQUE(poll_id, anon_id)
       );
