@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { getDeviceFingerprint } from '@/lib/device-fingerprint';
 import { AccountAuthForm, type AuthAccount } from '@/components/AccountAuthForm';
+import { DOSR_LAUNCH_LINE } from '@/lib/dosr/rules';
 
 interface PollOption {
   text: string;
@@ -233,6 +234,9 @@ export default function PollsPage() {
           <p className="text-[#a7ada0]">
             Vote in a poll and earn 5 DOSR. You can change your vote any time; DOSR is earned on your first vote in each poll.
             Create a free account to claim your DOSR.
+          </p>
+          <p className="mt-4 rounded-lg border border-[#00b368]/40 bg-[#00b368]/10 px-4 py-3 font-semibold text-[#00b368]">
+            {DOSR_LAUNCH_LINE}
           </p>
 
           {unclaimedTotal > 0 && (

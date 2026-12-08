@@ -29,3 +29,14 @@ export const DOSR_EVENT_CAPS: Record<DosrEventType, number> = {
 export function isDosrEventType(value: unknown): value is DosrEventType {
   return typeof value === "string" && (DOSR_EVENT_TYPES as readonly string[]).includes(value);
 }
+
+/**
+ * The DOSR launch line, shown on the sensitization surfaces
+ * (/polls Vote & Earn block, the dashboard DOSR card). Copy
+ * discipline: it says DOSR becomes tradeable at its public
+ * launch — nothing about price or value, no investment
+ * language. The only value figure ever used for DOSR is the
+ * ₦50 in-app reference, and it does not appear here.
+ */
+export const DOSR_LAUNCH_LINE =
+  "DOSR is a real cryptocurrency. It launches publicly in February 2027, when it becomes tradeable — earn it free now.";

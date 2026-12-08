@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import { getDeviceFingerprint } from '@/lib/device-fingerprint';
 import { AccountAuthForm, type AuthAccount } from '@/components/AccountAuthForm';
+import { DOSR_LAUNCH_LINE } from '@/lib/dosr/rules';
 
 interface DashboardActivity {
   label: string;
@@ -313,6 +314,10 @@ export default function DashboardPage() {
             {/* DOSR */}
             <div className={`${cardCls} border-[#00b368]/40`}>
               <h2 className="text-2xl font-extrabold font-display text-white mb-4">Your DOSR</h2>
+
+              <p className="mb-5 rounded-lg border border-[#00b368]/40 bg-[#00b368]/10 px-4 py-3 font-semibold text-[#00b368]">
+                {DOSR_LAUNCH_LINE}
+              </p>
 
               {data.dosr.balance !== null ? (
                 <p className="text-lg">

@@ -25,6 +25,7 @@ import {
   verifyPassword,
   verifyUserSessionToken,
 } from "../lib/user-auth";
+import { DOSR_LAUNCH_LINE } from "../lib/dosr/rules";
 import type { UserAccount } from "../lib/user-accounts";
 import { FakeAccountStore, FakeClaimsStore } from "./fakes";
 
@@ -316,6 +317,17 @@ test("password change: too-short new password refused before any write", async (
   assert.equal(res.ok, false);
   if (!res.ok) assert.equal(res.status, 400);
   assert.equal((await store.findById(ACCOUNT.id))?.sessionVersion, 0);
+});
+
+test("launch line copy discipline: tradeable at launch, no price/value/investment promises", () => {
+  assert.match(DOSR_LAUNCH_LINE, /February 2027/);
+  assert.match(DOSR_LAUNCH_LINE, /tradeable/);
+  for (const banned of ["₦", "price", "invest", "profit", "yield", "guarantee", "worth"]) {
+    assert.ok(
+      !DOSR_LAUNCH_LINE.toLowerCase().includes(banned),
+      `launch line must not contain "${banned}"`,
+    );
+  }
 });
 
 test("shapeVote: percentages, my choice, open/closed from status and close date", () => {
