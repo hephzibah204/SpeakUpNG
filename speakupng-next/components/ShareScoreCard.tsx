@@ -5,10 +5,12 @@ import { downloadNodeAsPng, shareNodeAsImage } from '@/lib/share-image';
 import { getDeviceFingerprint } from '@/lib/device-fingerprint';
 
 /**
- * Fire-and-forget DOSR earn notification, sent only after a share
- * or download has completed. Best-effort: any failure (no device
- * fingerprint, DOSR unconfigured or down) is silently ignored and
- * never affects the share itself.
+ * Fire-and-forget DOSR accrual notification, sent only after a
+ * share or download has completed. Under the claim model this
+ * accrues a 1 DOSR pending claim on the sharer's device; the
+ * DOSR is credited only when an Evote account claims it.
+ * Best-effort: any failure (no device fingerprint, accrual
+ * store down) is silently ignored and never affects the share.
  */
 async function notifyScorecardShared(cardId: string): Promise<void> {
   try {

@@ -4,18 +4,20 @@
  * Server-side only: this module reads DOSR_PLATFORM_KEY from the
  * environment and must never be imported from client code.
  *
- * Evote has no user accounts and no phone numbers. A user's identity
- * here is their device fingerprint (lib/device-fingerprint.ts), a
- * 64-character SHA-256 hex string. The partner API accepts that
- * pre-hashed form as `user_phone`, and it is also sent as
- * `platform_user_id`.
+ * CLAIM MODEL (2026-12-08): DOSR is credited only when a user
+ * with an Evote account CLAIMS their accrued earnings. The earn
+ * identity is therefore the account's phone number (the DOSR
+ * identity) as `user_phone`, with the Evote account id as
+ * `platform_user_id`. Before the claim model, earns were credited
+ * directly under the voter's device fingerprint; any balance
+ * credited that way stays credited under that device identity,
+ * which is why `balance()` still accepts any identity string.
  *
  * Every call is strictly best-effort: a DOSR outage, a missing key
  * or a declined earn must NEVER fail or delay the underlying Evote
- * action (a poll vote, a score-card share), so nothing in this
- * module throws — outcomes are returned as values and the caller
- * logs failures and moves on. When DOSR_PLATFORM_KEY is absent the
- * module is fully inert.
+ * action, so nothing in this module throws — outcomes are returned
+ * as values and the caller logs failures and moves on. When
+ * DOSR_PLATFORM_KEY is absent the module is fully inert.
  */
 
 export interface DosrEarnOutcome {
@@ -43,7 +45,10 @@ const TIMEOUT_MS = 5_000;
 export interface DosrClient {
   configured: boolean;
   earn(input: {
-    identity: string;
+    /** The claiming account's phone number — the DOSR identity. */
+    phone: string;
+    /** The claiming Evote account's id. */
+    platformUserId: string;
     eventType: string;
     idempotencyKey: string;
     reference?: string;
@@ -76,8 +81,8 @@ export function createDosrClient(deps: DosrClientDeps = {}): DosrClient {
             "X-Platform-Key": key,
           },
           body: JSON.stringify({
-            user_phone: input.identity,
-            platform_user_id: input.identity,
+            user_phone: input.phone,
+            platform_user_id: input.platformUserId,
             event_type: input.eventType,
             idempotency_key: input.idempotencyKey,
             ...(input.reference ? { reference: input.reference } : {}),
@@ -137,7 +142,8 @@ export function dosrConfigured(): boolean {
 }
 
 export async function earnDosr(input: {
-  identity: string;
+  phone: string;
+  platformUserId: string;
   eventType: string;
   idempotencyKey: string;
   reference?: string;

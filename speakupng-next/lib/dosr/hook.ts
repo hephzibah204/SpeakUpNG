@@ -1,81 +1,83 @@
-import { earnDosr, type DosrEarnOutcome } from "./client";
+import { accrueDosrEvent, type AccrueResult } from "./claims";
+import type { DosrClaimsStore } from "./claims";
 
 /**
- * DOSR earn hooks — fire-and-log.
+ * DOSR accrual hooks — fire-and-log.
  *
- * Each hook fires exactly one earn event for one completed Evote
- * action and logs a failure to the server console (Evote's operator
- * log) when the partner API declines or is unreachable. Hooks never
- * throw and never block the underlying action: a poll vote or a
- * score-card share completes whether or not DOSR credits.
+ * CLAIM MODEL (2026-12-08): a poll vote or a score-card share no
+ * longer credits DOSR directly. Each hook writes ONE pending
+ * claim (an accrual) tied to the voter's device hash; the DOSR
+ * itself is credited later, when a user with an Evote account
+ * claims from that device (see lib/dosr/claim-service.ts).
  *
- * Identity is the device fingerprint (64-char SHA-256 hex). Only
- * fingerprinted ("verified device") users earn; callers must not
- * invoke these hooks without one.
+ * Hooks never throw and never block the underlying action: a
+ * vote or a share completes whether or not the accrual writes.
+ * Only fingerprinted ("verified device") users accrue; callers
+ * must not invoke these hooks without a valid device hash.
+ *
+ * The production store is imported lazily so unit tests can
+ * import this module (with a fake store) without touching the
+ * database layer.
  */
 
-type EarnFn = (input: {
-  identity: string;
-  eventType: string;
-  idempotencyKey: string;
-  reference?: string;
-}) => Promise<DosrEarnOutcome>;
-
-function logFailure(eventType: string, outcome: DosrEarnOutcome): void {
-  // not_configured is the inert state (no key provisioned yet) —
-  // expected, not an operator failure.
-  if (outcome.code === "not_configured") return;
-  console.error(`[dosr] earn failed for ${eventType}:`, outcome.code, outcome.message ?? "");
+async function defaultStore(): Promise<DosrClaimsStore> {
+  const mod = await import("./claims-store");
+  return mod.dosrClaimsStore;
 }
 
-/** First vote in a poll: event `poll_vote`, idempotency `${pollId}:${deviceHash}`. */
-export async function earnForPollVote(
+function logFailure(eventType: string, result: AccrueResult): void {
+  // already_accrued and cap_exceeded are ordinary outcomes of the
+  // rules, not operator failures.
+  if (result.code === "already_accrued" || result.code === "cap_exceeded") return;
+  console.error(`[dosr] accrual failed for ${eventType}:`, result.code, result.message ?? "");
+}
+
+/** First vote in a poll accrues one `poll_vote` claim (5 DOSR). */
+export async function accrueForPollVote(
   deviceHash: string,
   pollId: string,
-  earn: EarnFn = earnDosr,
-): Promise<DosrEarnOutcome> {
+  store?: DosrClaimsStore,
+): Promise<AccrueResult> {
   try {
-    const outcome = await earn({
-      identity: deviceHash,
+    const result = await accrueDosrEvent(store ?? (await defaultStore()), {
+      deviceHash,
       eventType: "poll_vote",
-      idempotencyKey: `${pollId}:${deviceHash}`,
-      reference: pollId,
+      refId: pollId,
     });
-    if (!outcome.ok) logFailure("poll_vote", outcome);
-    return outcome;
+    if (!result.accrued) logFailure("poll_vote", result);
+    return result;
   } catch (err) {
-    const outcome: DosrEarnOutcome = {
-      ok: false,
-      code: "network_error",
-      message: err instanceof Error ? err.message : "DOSR earn request failed.",
+    const result: AccrueResult = {
+      accrued: false,
+      code: "store_error",
+      message: err instanceof Error ? err.message : "Accrual failed.",
     };
-    logFailure("poll_vote", outcome);
-    return outcome;
+    logFailure("poll_vote", result);
+    return result;
   }
 }
 
-/** Score card shared/downloaded: event `scorecard_shared`, idempotency `${deviceHash}:${cardId}`. */
-export async function earnForScorecardShared(
+/** A shared/downloaded score card accrues one `scorecard_share` claim (1 DOSR). */
+export async function accrueForScorecardShared(
   deviceHash: string,
   cardId: string,
-  earn: EarnFn = earnDosr,
-): Promise<DosrEarnOutcome> {
+  store?: DosrClaimsStore,
+): Promise<AccrueResult> {
   try {
-    const outcome = await earn({
-      identity: deviceHash,
-      eventType: "scorecard_shared",
-      idempotencyKey: `${deviceHash}:${cardId}`,
-      reference: cardId,
+    const result = await accrueDosrEvent(store ?? (await defaultStore()), {
+      deviceHash,
+      eventType: "scorecard_share",
+      refId: cardId,
     });
-    if (!outcome.ok) logFailure("scorecard_shared", outcome);
-    return outcome;
+    if (!result.accrued) logFailure("scorecard_share", result);
+    return result;
   } catch (err) {
-    const outcome: DosrEarnOutcome = {
-      ok: false,
-      code: "network_error",
-      message: err instanceof Error ? err.message : "DOSR earn request failed.",
+    const result: AccrueResult = {
+      accrued: false,
+      code: "store_error",
+      message: err instanceof Error ? err.message : "Accrual failed.",
     };
-    logFailure("scorecard_shared", outcome);
-    return outcome;
+    logFailure("scorecard_share", result);
+    return result;
   }
 }

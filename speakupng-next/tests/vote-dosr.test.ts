@@ -7,7 +7,9 @@ import {
   type PollVoteStore,
 } from "../lib/polls/vote-logic";
 import { createDosrClient } from "../lib/dosr/client";
-import { earnForPollVote, earnForScorecardShared } from "../lib/dosr/hook";
+import { accrueForPollVote, accrueForScorecardShared } from "../lib/dosr/hook";
+import { accrueDosrEvent } from "../lib/dosr/claims";
+import { FakeClaimsStore } from "./fakes";
 
 const HASH = "a".repeat(64);
 const HASH_B = "b".repeat(64);
@@ -69,7 +71,9 @@ class FakeStore implements PollVoteStore {
   }
 }
 
-function recordingEarn(outcome: { ok: boolean; code?: string } = { ok: true }) {
+function recordingAccrue(
+  outcome: { accrued: boolean; code?: string } = { accrued: true },
+) {
   const calls: { deviceHash: string; pollId: string }[] = [];
   const fn = async (input: { deviceHash: string; pollId: string }) => {
     calls.push(input);
@@ -78,41 +82,41 @@ function recordingEarn(outcome: { ok: boolean; code?: string } = { ok: true }) {
   return { calls, fn };
 }
 
-test("first vote by a fingerprinted user earns once and records the vote", async () => {
+test("first vote by a fingerprinted user accrues once and records the vote", async () => {
   const store = new FakeStore();
-  const earn = recordingEarn();
+  const accrue = recordingAccrue();
   const result = await castPollVote(
-    { store, earn: earn.fn },
+    { store, accrue: accrue.fn },
     { pollId: POLL, anonId: "anon-1", optionIndex: 1, deviceHash: HASH },
   );
   assert.equal(result.status, "created");
-  assert.equal(result.dosrEarned, true);
-  assert.equal(earn.calls.length, 1);
-  assert.deepEqual(earn.calls[0], { deviceHash: HASH, pollId: POLL });
+  assert.equal(result.dosrAccrued, true);
+  assert.equal(accrue.calls.length, 1);
+  assert.deepEqual(accrue.calls[0], { deviceHash: HASH, pollId: POLL });
   assert.equal(store.rows.length, 1);
   assert.equal(store.rows[0].device_hash, HASH);
   assert.deepEqual(store.counts, [0, 1, 0]);
 });
 
-test("repeat vote on the same option earns nothing and moves nothing", async () => {
+test("repeat vote on the same option accrues nothing and moves nothing", async () => {
   const store = new FakeStore();
-  const earn = recordingEarn();
-  const deps = { store, earn: earn.fn };
+  const accrue = recordingAccrue();
+  const deps = { store, accrue: accrue.fn };
   await castPollVote(deps, { pollId: POLL, anonId: "anon-1", optionIndex: 0, deviceHash: HASH });
   const again = await castPollVote(
     deps,
     { pollId: POLL, anonId: "anon-1", optionIndex: 0, deviceHash: HASH },
   );
   assert.equal(again.status, "unchanged");
-  assert.equal(again.dosrEarned, false);
-  assert.equal(earn.calls.length, 1);
+  assert.equal(again.dosrAccrued, false);
+  assert.equal(accrue.calls.length, 1);
   assert.deepEqual(store.counts, [1, 0, 0]);
 });
 
-test("changing a vote moves the count, keeps the total, and earns nothing", async () => {
+test("changing a vote moves the count, keeps the total, and accrues nothing", async () => {
   const store = new FakeStore();
-  const earn = recordingEarn();
-  const deps = { store, earn: earn.fn };
+  const accrue = recordingAccrue();
+  const deps = { store, accrue: accrue.fn };
   await castPollVote(deps, { pollId: POLL, anonId: "anon-1", optionIndex: 0, deviceHash: HASH });
   const totalBefore = store.totalCounted();
   const changed = await castPollVote(
@@ -120,8 +124,8 @@ test("changing a vote moves the count, keeps the total, and earns nothing", asyn
     { pollId: POLL, anonId: "anon-1", optionIndex: 2, deviceHash: HASH },
   );
   assert.equal(changed.status, "changed");
-  assert.equal(changed.dosrEarned, false);
-  assert.equal(earn.calls.length, 1, "vote change must not fire an earn");
+  assert.equal(changed.dosrAccrued, false);
+  assert.equal(accrue.calls.length, 1, "vote change must not fire an accrual");
   assert.deepEqual(store.counts, [0, 0, 1]);
   assert.equal(store.totalCounted(), totalBefore);
   assert.equal(store.rows.length, 1);
@@ -130,8 +134,8 @@ test("changing a vote moves the count, keeps the total, and earns nothing", asyn
 
 test("a vote found by device hash can be changed even with a fresh anon_id", async () => {
   const store = new FakeStore();
-  const earn = recordingEarn();
-  const deps = { store, earn: earn.fn };
+  const accrue = recordingAccrue();
+  const deps = { store, accrue: accrue.fn };
   await castPollVote(deps, { pollId: POLL, anonId: "anon-1", optionIndex: 0, deviceHash: HASH });
   const changed = await castPollVote(
     deps,
@@ -140,32 +144,87 @@ test("a vote found by device hash can be changed even with a fresh anon_id", asy
   assert.equal(changed.status, "changed");
   assert.equal(store.rows.length, 1);
   assert.deepEqual(store.counts, [0, 1, 0]);
-  assert.equal(earn.calls.length, 1);
+  assert.equal(accrue.calls.length, 1);
 });
 
-test("unverified user (no fingerprint) can vote but earns nothing", async () => {
+test("unverified user (no fingerprint) can vote but accrues nothing", async () => {
   const store = new FakeStore();
-  const earn = recordingEarn();
+  const accrue = recordingAccrue();
   const result = await castPollVote(
-    { store, earn: earn.fn },
+    { store, accrue: accrue.fn },
     { pollId: POLL, anonId: "anon-9", optionIndex: 1 },
   );
   assert.equal(result.status, "created");
-  assert.equal(result.dosrEarned, false);
+  assert.equal(result.dosrAccrued, false);
   assert.equal(result.deviceHash, null);
-  assert.equal(earn.calls.length, 0);
+  assert.equal(accrue.calls.length, 0);
   assert.equal(store.rows.length, 1);
   assert.deepEqual(store.counts, [0, 1, 0]);
 
   // A malformed/short fingerprint is treated the same way.
   const store2 = new FakeStore();
   const result2 = await castPollVote(
-    { store: store2, earn: earn.fn },
+    { store: store2, accrue: accrue.fn },
     { pollId: POLL, anonId: "anon-10", optionIndex: 0, deviceHash: "deadbeef" },
   );
   assert.equal(result2.status, "created");
   assert.equal(result2.deviceHash, null);
-  assert.equal(earn.calls.length, 0);
+  assert.equal(accrue.calls.length, 0);
+});
+
+test("accrual declined (cap): vote still succeeds, nothing accrued", async () => {
+  const store = new FakeStore();
+  const result = await castPollVote(
+    {
+      store,
+      accrue: async () => ({ accrued: false, code: "cap_exceeded" }),
+    },
+    { pollId: POLL, anonId: "anon-1", optionIndex: 0, deviceHash: HASH },
+  );
+  assert.equal(result.status, "created");
+  assert.equal(result.dosrAccrued, false);
+  assert.equal(result.accrueOutcome?.code, "cap_exceeded");
+  assert.equal(store.rows.length, 1);
+  assert.deepEqual(store.counts, [1, 0, 0]);
+});
+
+test("accrual store throws: vote still records, nothing accrued", async () => {
+  const store = new FakeStore();
+  const result = await castPollVote(
+    {
+      store,
+      accrue: async () => {
+        throw new Error("db down");
+      },
+    },
+    { pollId: POLL, anonId: "anon-1", optionIndex: 2, deviceHash: HASH_B },
+  );
+  assert.equal(result.status, "created");
+  assert.equal(result.dosrAccrued, false);
+  assert.equal(result.accrueOutcome?.code, "store_error");
+  assert.equal(store.rows.length, 1);
+  assert.deepEqual(store.counts, [0, 0, 1]);
+});
+
+test("accrue hooks write pending claims (5 DOSR poll, 1 DOSR share), once each", async () => {
+  const claims = new FakeClaimsStore();
+  const first = await accrueForPollVote(HASH, POLL, claims);
+  assert.equal(first.accrued, true);
+  const dupe = await accrueForPollVote(HASH, POLL, claims);
+  assert.equal(dupe.accrued, false);
+  assert.equal(dupe.code, "already_accrued");
+
+  const share = await accrueForScorecardShared(HASH, "some-official", claims);
+  assert.equal(share.accrued, true);
+
+  assert.equal(claims.claims.length, 2);
+  const poll = claims.claims.find((c) => c.eventType === "poll_vote");
+  const card = claims.claims.find((c) => c.eventType === "scorecard_share");
+  assert.equal(poll?.amountDosr, 5);
+  assert.equal(poll?.refId, POLL);
+  assert.equal(poll?.status, "unclaimed");
+  assert.equal(card?.amountDosr, 1);
+  assert.equal(card?.refId, "some-official");
 });
 
 function fakeFetchResponse(status: number, body: unknown): typeof fetch {
@@ -175,54 +234,6 @@ function fakeFetchResponse(status: number, body: unknown): typeof fetch {
       headers: { "Content-Type": "application/json" },
     })) as typeof fetch;
 }
-
-test("cap behaviour: partner API 422 cap error — vote still succeeds, no earn", async () => {
-  const client = createDosrClient({
-    base: "https://partner.example/v1",
-    key: "test-key",
-    fetchFn: fakeFetchResponse(422, {
-      error: { code: "cap_exceeded", message: "Epoch cap reached." },
-    }),
-  });
-  const store = new FakeStore();
-  const result = await castPollVote(
-    {
-      store,
-      earn: ({ deviceHash, pollId }) =>
-        earnForPollVote(deviceHash, pollId, (e) => client.earn(e)),
-    },
-    { pollId: POLL, anonId: "anon-1", optionIndex: 0, deviceHash: HASH },
-  );
-  assert.equal(result.status, "created");
-  assert.equal(result.dosrEarned, false);
-  assert.equal(result.earnOutcome?.code, "cap_exceeded");
-  assert.equal(store.rows.length, 1);
-  assert.deepEqual(store.counts, [1, 0, 0]);
-});
-
-test("DOSR down: fetch rejects — vote still records, no earn", async () => {
-  const client = createDosrClient({
-    base: "https://partner.example/v1",
-    key: "test-key",
-    fetchFn: (async () => {
-      throw new Error("connection refused");
-    }) as typeof fetch,
-  });
-  const store = new FakeStore();
-  const result = await castPollVote(
-    {
-      store,
-      earn: ({ deviceHash, pollId }) =>
-        earnForPollVote(deviceHash, pollId, (e) => client.earn(e)),
-    },
-    { pollId: POLL, anonId: "anon-1", optionIndex: 2, deviceHash: HASH_B },
-  );
-  assert.equal(result.status, "created");
-  assert.equal(result.dosrEarned, false);
-  assert.equal(result.earnOutcome?.code, "network_error");
-  assert.equal(store.rows.length, 1);
-  assert.deepEqual(store.counts, [0, 0, 1]);
-});
 
 test("DOSR client is inert without a key: no fetch, not_configured outcome", async () => {
   let fetchCalled = false;
@@ -236,9 +247,10 @@ test("DOSR client is inert without a key: no fetch, not_configured outcome", asy
   });
   assert.equal(client.configured, false);
   const outcome = await client.earn({
-    identity: HASH,
+    phone: "08030000000",
+    platformUserId: "acct-1",
     eventType: "poll_vote",
-    idempotencyKey: `${POLL}:${HASH}`,
+    idempotencyKey: `claim:poll_vote:${POLL}:${HASH}`,
   });
   assert.equal(outcome.ok, false);
   assert.equal(outcome.code, "not_configured");
@@ -246,7 +258,7 @@ test("DOSR client is inert without a key: no fetch, not_configured outcome", asy
   assert.equal(await client.balance(HASH), null);
 });
 
-test("earn request carries the pre-hashed identity and idempotency key", async () => {
+test("claim earn request carries the account phone, account id and idempotency key", async () => {
   let seenBody: any = null;
   let seenKey: string | null = null;
   const client = createDosrClient({
@@ -261,27 +273,21 @@ test("earn request carries the pre-hashed identity and idempotency key", async (
       );
     }) as typeof fetch,
   });
-  const outcome = await earnForPollVote(HASH, POLL, (e) => client.earn(e));
+  const outcome = await client.earn({
+    phone: "08030000000",
+    platformUserId: "acct-1",
+    eventType: "poll_vote",
+    idempotencyKey: `claim:poll_vote:${POLL}:${HASH}`,
+    reference: POLL,
+  });
   assert.equal(outcome.ok, true);
   assert.equal(outcome.amountDosr, "5");
   assert.equal(seenKey, "test-key");
-  assert.equal(seenBody.user_phone, HASH);
-  assert.equal(seenBody.platform_user_id, HASH);
+  assert.equal(seenBody.user_phone, "08030000000");
+  assert.equal(seenBody.platform_user_id, "acct-1");
   assert.equal(seenBody.event_type, "poll_vote");
-  assert.equal(seenBody.idempotency_key, `${POLL}:${HASH}`);
-});
-
-test("scorecard_shared hook uses event scorecard_shared and `${deviceHash}:${cardId}` key", async () => {
-  const seen: any[] = [];
-  const outcome = await earnForScorecardShared(HASH, "some-official", async (e) => {
-    seen.push(e);
-    return { ok: true };
-  });
-  assert.equal(outcome.ok, true);
-  assert.equal(seen.length, 1);
-  assert.equal(seen[0].eventType, "scorecard_shared");
-  assert.equal(seen[0].idempotencyKey, `${HASH}:some-official`);
-  assert.equal(seen[0].identity, HASH);
+  assert.equal(seenBody.idempotency_key, `claim:poll_vote:${POLL}:${HASH}`);
+  assert.equal(seenBody.reference, POLL);
 });
 
 test("balance returns null on 404 and the balance string on 200", async () => {
@@ -298,4 +304,30 @@ test("balance returns null on 404 and the balance string on 200", async () => {
     fetchFn: fakeFetchResponse(200, { balance_dosr: "7" }),
   });
   assert.equal(await found.balance(HASH), "7");
+});
+
+test("accrueDosrEvent enforces the poll_vote cap at 30 per device", async () => {
+  const claims = new FakeClaimsStore();
+  for (let i = 0; i < 30; i++) {
+    const r = await accrueDosrEvent(claims, {
+      deviceHash: HASH,
+      eventType: "poll_vote",
+      refId: `poll-${i}`,
+    });
+    assert.equal(r.accrued, true);
+  }
+  const over = await accrueDosrEvent(claims, {
+    deviceHash: HASH,
+    eventType: "poll_vote",
+    refId: "poll-30",
+  });
+  assert.equal(over.accrued, false);
+  assert.equal(over.code, "cap_exceeded");
+  // Another device is unaffected.
+  const other = await accrueDosrEvent(claims, {
+    deviceHash: HASH_B,
+    eventType: "poll_vote",
+    refId: "poll-30",
+  });
+  assert.equal(other.accrued, true);
 });

@@ -17,6 +17,7 @@
     "db:migrate": "node scripts/add-missing-tables.js",
     "db:civic": "node scripts/add-civic-features-tables.js",
     "db:poll-device-hash": "node scripts/add-poll-vote-device-hash.js",
+    "db:dosr-claims": "node scripts/add-dosr-claims-accounts.js",
     "db:elections": "node scripts/seed-historical-elections.js",
     "db:candidates": "node scripts/seed-2027-candidates.js",
     "db:governors": "node scripts/seed-2027-governorship.js",

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { getDeviceFingerprint } from '@/lib/device-fingerprint';
 
 interface PollOption {
@@ -17,6 +17,18 @@ interface Poll {
   closes_at: string | null;
 }
 
+interface UnclaimedEvent {
+  event_type: string;
+  ref_id: string;
+  amount_dosr: number;
+}
+
+interface Account {
+  id: string;
+  phone: string;
+  name: string | null;
+}
+
 const DEVICE_HASH_RE = /^[0-9a-f]{64}$/i;
 
 export default function PollsPage() {
@@ -25,8 +37,50 @@ export default function PollsPage() {
   const [myVotes, setMyVotes] = useState<Record<string, number>>({});
   const [anonId, setAnonId] = useState<string>('');
   const [deviceHash, setDeviceHash] = useState<string>('');
-  const [earnedPolls, setEarnedPolls] = useState<Record<string, boolean>>({});
+  const [unclaimed, setUnclaimed] = useState<UnclaimedEvent[]>([]);
+  const [unclaimedTotal, setUnclaimedTotal] = useState(0);
+  const [account, setAccount] = useState<Account | null>(null);
   const [dosrBalance, setDosrBalance] = useState<string | null>(null);
+  const [authMode, setAuthMode] = useState<'register' | 'login'>('register');
+  const [authName, setAuthName] = useState('');
+  const [authPhone, setAuthPhone] = useState('');
+  const [authPassword, setAuthPassword] = useState('');
+  const [authBusy, setAuthBusy] = useState(false);
+  const [authError, setAuthError] = useState('');
+  const [claimBusy, setClaimBusy] = useState(false);
+  const [claimMsg, setClaimMsg] = useState('');
+
+  const refreshBalance = useCallback(async (hash: string) => {
+    try {
+      const res = await fetch('/api/dosr/balance', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ device_hash: hash }),
+      });
+      const data = await res.json();
+      if (typeof data.balance === 'string') setDosrBalance(data.balance);
+    } catch {
+      // balance is display-only
+    }
+  }, []);
+
+  const refreshClaims = useCallback(async (hash: string) => {
+    try {
+      const res = await fetch('/api/dosr/claims', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ device_hash: hash }),
+      });
+      const data = await res.json();
+      setUnclaimed(Array.isArray(data.events) ? data.events : []);
+      setUnclaimedTotal(typeof data.unclaimed_total === 'number' ? data.unclaimed_total : 0);
+      if (data.account) {
+        setAccount(prev => prev ?? { id: data.account.id, phone: data.account.phone, name: null });
+      }
+    } catch {
+      // claim panel is best-effort display
+    }
+  }, []);
 
   useEffect(() => {
     // Generate or load anon ID
@@ -37,36 +91,30 @@ export default function PollsPage() {
     }
     setAnonId(id);
 
-    // Load saved votes and DOSR earn state
+    // Load saved votes
     try {
       const saved = JSON.parse(localStorage.getItem('nr_poll_votes') || '{}');
       setMyVotes(saved);
     } catch {
       // ignore
     }
-    try {
-      const savedEarned = JSON.parse(localStorage.getItem('nr_poll_dosr_earned') || '{}');
-      setEarnedPolls(savedEarned);
-    } catch {
-      // ignore
-    }
 
-    // Device fingerprint = the verified-device identity. When it is
-    // available, also fetch the DOSR balance (null → show nothing).
+    fetch('/api/account/me')
+      .then(res => res.json())
+      .then(data => {
+        if (data.account) setAccount(data.account);
+      })
+      .catch(() => {});
+
+    // Device fingerprint = the device identity DOSR accrues on.
+    // With it, fetch the unclaimed total for this device and the
+    // DOSR balance (null → show nothing).
     getDeviceFingerprint()
       .then(hash => {
         if (!DEVICE_HASH_RE.test(hash)) return;
         setDeviceHash(hash);
-        return fetch('/api/dosr/balance', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ device_hash: hash }),
-        })
-          .then(res => res.json())
-          .then(data => {
-            if (typeof data.balance === 'string') setDosrBalance(data.balance);
-          })
-          .catch(() => {});
+        void refreshClaims(hash);
+        void refreshBalance(hash);
       })
       .catch(() => {});
 
@@ -77,7 +125,71 @@ export default function PollsPage() {
       })
       .catch(console.error)
       .finally(() => setLoading(false));
-  }, []);
+  }, [refreshClaims, refreshBalance]);
+
+  const doClaim = useCallback(async (hash: string) => {
+    setClaimBusy(true);
+    setClaimMsg('');
+    try {
+      const res = await fetch('/api/dosr/claim', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ device_hash: hash }),
+      });
+      const data = await res.json().catch(() => ({} as any));
+      if (res.ok) {
+        if (data.claimed_dosr > 0) {
+          setClaimMsg(`Claimed ${data.claimed_dosr} DOSR to your account.`);
+        } else if (data.remaining_dosr > 0) {
+          setClaimMsg('Some DOSR could not be claimed yet. It stays saved on this device — try again later.');
+        }
+        if (typeof data.balance === 'string') setDosrBalance(data.balance);
+        await refreshClaims(hash);
+      } else if (data.error === 'phone_required') {
+        setClaimMsg('Add your phone number below to claim your DOSR.');
+      } else {
+        setClaimMsg('Claim failed. Your DOSR is still saved on this device.');
+      }
+    } catch {
+      setClaimMsg('Claim failed. Your DOSR is still saved on this device.');
+    } finally {
+      setClaimBusy(false);
+    }
+  }, [refreshClaims]);
+
+  const handleAuth = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAuthBusy(true);
+    setAuthError('');
+    try {
+      const res = await fetch(`/api/account/${authMode}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          phone: authPhone,
+          password: authPassword,
+          ...(authMode === 'register' ? { name: authName } : {}),
+        }),
+      });
+      const data = await res.json().catch(() => ({} as any));
+      if (!res.ok) {
+        setAuthError(data.error || 'Something went wrong. Try again.');
+        return;
+      }
+      setAccount(data.account);
+      setAuthPassword('');
+      // An account that signs in with DOSR waiting claims it right away.
+      if (deviceHash && unclaimedTotal > 0) {
+        await doClaim(deviceHash);
+      } else if (deviceHash) {
+        await refreshBalance(deviceHash);
+      }
+    } catch {
+      setAuthError('Something went wrong. Try again.');
+    } finally {
+      setAuthBusy(false);
+    }
+  };
 
   const handleVote = async (pollId: string, optionIndex: number) => {
     const previousOption = myVotes[pollId];
@@ -102,10 +214,8 @@ export default function PollsPage() {
         setMyVotes(newVotes);
         localStorage.setItem('nr_poll_votes', JSON.stringify(newVotes));
 
-        if (data.dosr_earned) {
-          const newEarned = { ...earnedPolls, [pollId]: true };
-          setEarnedPolls(newEarned);
-          localStorage.setItem('nr_poll_dosr_earned', JSON.stringify(newEarned));
+        if (data.dosr_accrued && deviceHash) {
+          void refreshClaims(deviceHash);
         }
 
         // Optimistically update poll data: a first vote increments
@@ -132,6 +242,10 @@ export default function PollsPage() {
     }
   };
 
+  const unclaimedPollIds = new Set(
+    unclaimed.filter(ev => ev.event_type === 'poll_vote').map(ev => ev.ref_id),
+  );
+
   return (
     <div className="min-h-screen bg-[#141714] text-[#f8f7f2] font-sans pb-16">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
@@ -146,7 +260,105 @@ export default function PollsPage() {
           <h2 className="text-2xl font-extrabold font-display text-white mb-2">Vote &amp; Earn</h2>
           <p className="text-[#a7ada0]">
             Vote in a poll and earn 5 DOSR. You can change your vote any time; DOSR is earned on your first vote in each poll.
+            Create a free account to claim your DOSR.
           </p>
+
+          {unclaimedTotal > 0 && (
+            <div className="mt-4 bg-[#141714] border border-[#2c312a] rounded-lg p-4">
+              <p className="font-bold text-white">
+                You have {unclaimedTotal} DOSR to claim from this device.
+              </p>
+              {account ? (
+                <button
+                  type="button"
+                  onClick={() => deviceHash && doClaim(deviceHash)}
+                  disabled={claimBusy}
+                  className="mt-3 px-5 py-2.5 bg-[#00b368] hover:bg-[#009e5c] disabled:opacity-50 text-white font-bold rounded-lg text-sm transition-all"
+                >
+                  {claimBusy ? 'Claiming…' : `Claim ${unclaimedTotal} DOSR`}
+                </button>
+              ) : (
+                <p className="mt-2 text-sm text-[#a7ada0]">
+                  Create a free account — or sign in — with your phone number to claim it.
+                </p>
+              )}
+            </div>
+          )}
+
+          {!account && (
+            <form onSubmit={handleAuth} className="mt-4 space-y-3">
+              <div className="flex gap-2 text-sm font-bold">
+                <button
+                  type="button"
+                  onClick={() => setAuthMode('register')}
+                  className={`px-4 py-2 rounded-lg border ${authMode === 'register' ? 'border-[#00b368] text-[#00b368]' : 'border-[#2c312a] text-[#a7ada0]'}`}
+                >
+                  Create free account
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setAuthMode('login')}
+                  className={`px-4 py-2 rounded-lg border ${authMode === 'login' ? 'border-[#00b368] text-[#00b368]' : 'border-[#2c312a] text-[#a7ada0]'}`}
+                >
+                  Sign in
+                </button>
+              </div>
+              {authMode === 'register' && (
+                <input
+                  type="text"
+                  value={authName}
+                  onChange={e => setAuthName(e.target.value)}
+                  placeholder="Your name (optional)"
+                  className="w-full bg-[#141714] border border-[#2c312a] rounded-lg px-4 py-2.5 text-white placeholder-[#6b7163]"
+                />
+              )}
+              <input
+                type="tel"
+                required
+                value={authPhone}
+                onChange={e => setAuthPhone(e.target.value)}
+                placeholder="Phone number"
+                className="w-full bg-[#141714] border border-[#2c312a] rounded-lg px-4 py-2.5 text-white placeholder-[#6b7163]"
+              />
+              <input
+                type="password"
+                required
+                value={authPassword}
+                onChange={e => setAuthPassword(e.target.value)}
+                placeholder="Password"
+                className="w-full bg-[#141714] border border-[#2c312a] rounded-lg px-4 py-2.5 text-white placeholder-[#6b7163]"
+              />
+              {authError && <p className="text-sm font-bold text-red-400">{authError}</p>}
+              <button
+                type="submit"
+                disabled={authBusy}
+                className="px-5 py-2.5 bg-[#00b368] hover:bg-[#009e5c] disabled:opacity-50 text-white font-bold rounded-lg text-sm transition-all"
+              >
+                {authBusy ? 'Please wait…' : authMode === 'register' ? 'Create account' : 'Sign in'}
+              </button>
+            </form>
+          )}
+
+          {account && (
+            <p className="mt-3 text-sm text-[#a7ada0]">
+              Signed in as {account.phone}.{' '}
+              <button
+                type="button"
+                className="font-bold text-[#00b368]"
+                onClick={() => {
+                  void fetch('/api/account/logout', { method: 'POST' }).then(() => {
+                    setAccount(null);
+                    setDosrBalance(null);
+                  });
+                }}
+              >
+                Sign out
+              </button>
+            </p>
+          )}
+
+          {claimMsg && <p className="mt-3 text-sm font-bold text-[#00b368]">{claimMsg}</p>}
+
           {dosrBalance !== null && (
             <p className="mt-3 text-sm font-bold text-[#00b368]">
               Your DOSR balance: {dosrBalance} DOSR
@@ -223,8 +435,8 @@ export default function PollsPage() {
 
                   <div className="mt-6 flex justify-between items-center text-xs font-bold uppercase tracking-wider text-[#6b7163] pt-4 border-t border-[#2c312a]">
                     <span>{poll.total_votes.toLocaleString()} vote{poll.total_votes !== 1 ? 's' : ''}</span>
-                    {earnedPolls[poll.id] ? (
-                      <span className="text-[#00b368]">+5 DOSR earned</span>
+                    {unclaimedPollIds.has(poll.id) ? (
+                      <span className="text-[#00b368]">+5 DOSR to claim</span>
                     ) : hasVoted ? (
                       <span className="text-[#00b368]">Voted ✓</span>
                     ) : (

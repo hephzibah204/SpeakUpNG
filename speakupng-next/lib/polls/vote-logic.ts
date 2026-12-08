@@ -10,12 +10,15 @@
  * - Identity is (poll_id, device fingerprint) when a fingerprint is
  *   present, otherwise (poll_id, anon_id). Anonymous voting keeps
  *   working without a fingerprint.
- * - Only fingerprinted ("verified device") users earn DOSR, and
- *   only on their FIRST vote in a poll: event `poll_vote`,
- *   idempotency key `${pollId}:${deviceHash}`. Vote changes and
- *   repeat votes fire nothing.
- * - The earn is fire-and-log: any DOSR failure (cap reached, API
- *   down, not configured) leaves the recorded vote untouched.
+ * - CLAIM MODEL (2026-12-08): a first vote by a fingerprinted
+ *   ("verified device") user no longer credits DOSR directly.
+ *   It ACCRUES a pending claim (event `poll_vote`, 5 DOSR) tied
+ *   to the device; the DOSR is credited only when a user with an
+ *   Evote account claims from that device. Vote changes and
+ *   repeat votes accrue nothing.
+ * - The accrual is fire-and-log: any accrual failure (already
+ *   accrued, cap reached, store down) leaves the recorded vote
+ *   untouched.
  */
 
 export interface PollVoteRow {
@@ -40,16 +43,16 @@ export interface PollVoteStore {
   adjustOptionCount(pollId: string, optionIndex: number, delta: number): Promise<void>;
 }
 
-export interface EarnOutcomeLike {
-  ok: boolean;
+export interface AccrueOutcomeLike {
+  accrued: boolean;
   code?: string;
   message?: string;
 }
 
-export type PollVoteEarnFn = (input: {
+export type PollVoteAccrueFn = (input: {
   deviceHash: string;
   pollId: string;
-}) => Promise<EarnOutcomeLike>;
+}) => Promise<AccrueOutcomeLike>;
 
 export interface CastVoteInput {
   pollId: string;
@@ -61,9 +64,9 @@ export interface CastVoteInput {
 
 export interface CastVoteResult {
   status: "created" | "changed" | "unchanged";
-  /** True only when a first vote by a fingerprinted user was credited. */
-  dosrEarned: boolean;
-  earnOutcome?: EarnOutcomeLike;
+  /** True only when a first vote by a fingerprinted user accrued a DOSR claim. */
+  dosrAccrued: boolean;
+  accrueOutcome?: AccrueOutcomeLike;
   /** The validated device fingerprint, or null for anonymous voters. */
   deviceHash: string | null;
 }
@@ -81,7 +84,7 @@ function isUniqueViolation(err: unknown): boolean {
 }
 
 export async function castPollVote(
-  deps: { store: PollVoteStore; earn?: PollVoteEarnFn },
+  deps: { store: PollVoteStore; accrue?: PollVoteAccrueFn },
   input: CastVoteInput,
 ): Promise<CastVoteResult> {
   if (!input.pollId || !input.anonId) throw new Error("Invalid data");
@@ -113,23 +116,23 @@ export async function castPollVote(
     if (!existing) {
       await store.adjustOptionCount(input.pollId, input.optionIndex, 1);
 
-      // Earn on FIRST vote only, fingerprinted users only,
-      // fire-and-log: a DOSR failure never affects the vote.
-      let dosrEarned = false;
-      let earnOutcome: EarnOutcomeLike | undefined;
-      if (deviceHash && deps.earn) {
+      // Accrue on FIRST vote only, fingerprinted users only,
+      // fire-and-log: an accrual failure never affects the vote.
+      let dosrAccrued = false;
+      let accrueOutcome: AccrueOutcomeLike | undefined;
+      if (deviceHash && deps.accrue) {
         try {
-          earnOutcome = await deps.earn({ deviceHash, pollId: input.pollId });
-          dosrEarned = earnOutcome.ok;
+          accrueOutcome = await deps.accrue({ deviceHash, pollId: input.pollId });
+          dosrAccrued = accrueOutcome.accrued;
         } catch (err) {
-          earnOutcome = {
-            ok: false,
-            code: "network_error",
-            message: err instanceof Error ? err.message : "DOSR earn request failed.",
+          accrueOutcome = {
+            accrued: false,
+            code: "store_error",
+            message: err instanceof Error ? err.message : "DOSR accrual failed.",
           };
         }
       }
-      return { status: "created", dosrEarned, earnOutcome, deviceHash };
+      return { status: "created", dosrAccrued, accrueOutcome, deviceHash };
     }
   }
 
@@ -137,12 +140,12 @@ export async function castPollVote(
   // that updateVote then mutates.
   const previousOption = existing.option_index;
   if (previousOption === input.optionIndex) {
-    return { status: "unchanged", dosrEarned: false, deviceHash };
+    return { status: "unchanged", dosrAccrued: false, deviceHash };
   }
 
   await store.updateVote(existing.id, input.optionIndex, deviceHash);
   await store.adjustOptionCount(input.pollId, previousOption, -1);
   await store.adjustOptionCount(input.pollId, input.optionIndex, 1);
-  // Vote changes fire no earn event.
-  return { status: "changed", dosrEarned: false, deviceHash };
+  // Vote changes accrue nothing.
+  return { status: "changed", dosrAccrued: false, deviceHash };
 }
