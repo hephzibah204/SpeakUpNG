@@ -78,6 +78,46 @@ export function validDeviceHash(value: unknown): string | null {
   return typeof value === "string" && DEVICE_HASH_RE.test(value) ? value.toLowerCase() : null;
 }
 
+/**
+ * The "polls this device voted in" query, built here (DB-free) so
+ * its shape is unit-testable. The WHERE clause is assembled from
+ * whichever identities are present — a parameter must NEVER sit
+ * in an `IS NOT NULL` / `IS NULL` position: Postgres cannot infer
+ * such a parameter's type in the extended protocol and rejects
+ * the whole query (error 42P18, "could not determine data type of
+ * parameter"). The first version of this query did exactly that
+ * (`? IS NOT NULL AND ...`), which is why /api/dashboard returned
+ * 500 for every real browser request — browsers always send a
+ * device hash and/or an anon id — while requests carrying neither
+ * identity short-circuited and looked healthy. (`pv.device_hash
+ * IS NULL` in the SQL tests the COLUMN, which is fine; only
+ * parameter positions are the hazard.)
+ */
+export function deviceVotesQuery(
+  deviceHash: string | null,
+  anonId: string | null,
+): { sql: string; params: unknown[] } | null {
+  if (!deviceHash && !anonId) return null;
+  const branches: string[] = [];
+  const params: unknown[] = [];
+  if (deviceHash) {
+    branches.push(`pv.device_hash = ?`);
+    params.push(deviceHash);
+  }
+  if (anonId) {
+    branches.push(`(pv.device_hash IS NULL AND pv.anon_id = ?)`);
+    params.push(anonId);
+  }
+  return {
+    sql: `SELECT pv.poll_id, pv.option_index, p.question, p.options, p.total_votes, p.status, p.closes_at
+     FROM poll_votes pv
+     JOIN polls p ON p.id = pv.poll_id
+     WHERE ${branches.join(" OR ")}
+     ORDER BY p.created_at DESC`,
+    params,
+  };
+}
+
 function isUniqueViolation(err: unknown): boolean {
   const message = err instanceof Error ? err.message : String(err ?? "");
   return /unique|duplicate|constraint/i.test(message);
