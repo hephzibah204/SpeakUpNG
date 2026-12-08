@@ -1,7 +1,9 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
+import Link from 'next/link';
 import { getDeviceFingerprint } from '@/lib/device-fingerprint';
+import { AccountAuthForm, type AuthAccount } from '@/components/AccountAuthForm';
 
 interface PollOption {
   text: string;
@@ -41,12 +43,6 @@ export default function PollsPage() {
   const [unclaimedTotal, setUnclaimedTotal] = useState(0);
   const [account, setAccount] = useState<Account | null>(null);
   const [dosrBalance, setDosrBalance] = useState<string | null>(null);
-  const [authMode, setAuthMode] = useState<'register' | 'login'>('register');
-  const [authName, setAuthName] = useState('');
-  const [authPhone, setAuthPhone] = useState('');
-  const [authPassword, setAuthPassword] = useState('');
-  const [authBusy, setAuthBusy] = useState(false);
-  const [authError, setAuthError] = useState('');
   const [claimBusy, setClaimBusy] = useState(false);
   const [claimMsg, setClaimMsg] = useState('');
 
@@ -157,37 +153,13 @@ export default function PollsPage() {
     }
   }, [refreshClaims]);
 
-  const handleAuth = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setAuthBusy(true);
-    setAuthError('');
-    try {
-      const res = await fetch(`/api/account/${authMode}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          phone: authPhone,
-          password: authPassword,
-          ...(authMode === 'register' ? { name: authName } : {}),
-        }),
-      });
-      const data = await res.json().catch(() => ({} as any));
-      if (!res.ok) {
-        setAuthError(data.error || 'Something went wrong. Try again.');
-        return;
-      }
-      setAccount(data.account);
-      setAuthPassword('');
-      // An account that signs in with DOSR waiting claims it right away.
-      if (deviceHash && unclaimedTotal > 0) {
-        await doClaim(deviceHash);
-      } else if (deviceHash) {
-        await refreshBalance(deviceHash);
-      }
-    } catch {
-      setAuthError('Something went wrong. Try again.');
-    } finally {
-      setAuthBusy(false);
+  const handleSignedIn = async (signedIn: AuthAccount) => {
+    setAccount(signedIn);
+    // An account that signs in with DOSR waiting claims it right away.
+    if (deviceHash && unclaimedTotal > 0) {
+      await doClaim(deviceHash);
+    } else if (deviceHash) {
+      await refreshBalance(deviceHash);
     }
   };
 
@@ -286,62 +258,18 @@ export default function PollsPage() {
           )}
 
           {!account && (
-            <form onSubmit={handleAuth} className="mt-4 space-y-3">
-              <div className="flex gap-2 text-sm font-bold">
-                <button
-                  type="button"
-                  onClick={() => setAuthMode('register')}
-                  className={`px-4 py-2 rounded-lg border ${authMode === 'register' ? 'border-[#00b368] text-[#00b368]' : 'border-[#2c312a] text-[#a7ada0]'}`}
-                >
-                  Create free account
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setAuthMode('login')}
-                  className={`px-4 py-2 rounded-lg border ${authMode === 'login' ? 'border-[#00b368] text-[#00b368]' : 'border-[#2c312a] text-[#a7ada0]'}`}
-                >
-                  Sign in
-                </button>
-              </div>
-              {authMode === 'register' && (
-                <input
-                  type="text"
-                  value={authName}
-                  onChange={e => setAuthName(e.target.value)}
-                  placeholder="Your name (optional)"
-                  className="w-full bg-[#141714] border border-[#2c312a] rounded-lg px-4 py-2.5 text-white placeholder-[#6b7163]"
-                />
-              )}
-              <input
-                type="tel"
-                required
-                value={authPhone}
-                onChange={e => setAuthPhone(e.target.value)}
-                placeholder="Phone number"
-                className="w-full bg-[#141714] border border-[#2c312a] rounded-lg px-4 py-2.5 text-white placeholder-[#6b7163]"
-              />
-              <input
-                type="password"
-                required
-                value={authPassword}
-                onChange={e => setAuthPassword(e.target.value)}
-                placeholder="Password"
-                className="w-full bg-[#141714] border border-[#2c312a] rounded-lg px-4 py-2.5 text-white placeholder-[#6b7163]"
-              />
-              {authError && <p className="text-sm font-bold text-red-400">{authError}</p>}
-              <button
-                type="submit"
-                disabled={authBusy}
-                className="px-5 py-2.5 bg-[#00b368] hover:bg-[#009e5c] disabled:opacity-50 text-white font-bold rounded-lg text-sm transition-all"
-              >
-                {authBusy ? 'Please wait…' : authMode === 'register' ? 'Create account' : 'Sign in'}
-              </button>
-            </form>
+            <div className="mt-4">
+              <AccountAuthForm onSignedIn={handleSignedIn} />
+            </div>
           )}
 
           {account && (
             <p className="mt-3 text-sm text-[#a7ada0]">
               Signed in as {account.phone}.{' '}
+              <Link href="/dashboard" className="font-bold text-[#00b368]">
+                Your dashboard
+              </Link>{' '}
+              ·{' '}
               <button
                 type="button"
                 className="font-bold text-[#00b368]"

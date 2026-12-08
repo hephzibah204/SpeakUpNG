@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { getUnclaimedSummary } from '@/lib/dosr/claims';
 import { dosrClaimsStore } from '@/lib/dosr/claims-store';
 import { validDeviceHash } from '@/lib/polls/vote-logic';
-import { getUserSession } from '@/lib/user-auth';
+import { getAuthenticatedAccount } from '@/lib/user-accounts';
 
 /**
  * The unclaimed DOSR accrued on THIS device, plus whether the
@@ -14,8 +14,8 @@ export async function POST(request: Request) {
   try {
     const { device_hash } = await request.json();
     const deviceHash = validDeviceHash(device_hash);
-    const session = await getUserSession();
-    const account = session ? { id: session.sub, phone: session.phone } : null;
+    const signedIn = await getAuthenticatedAccount();
+    const account = signedIn ? { id: signedIn.id, phone: signedIn.phone } : null;
     if (!deviceHash) {
       return NextResponse.json({ unclaimed_total: 0, unclaimed_count: 0, events: [], account });
     }

@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { UserNavLink } from './UserNavLink';
 
 interface NavItem {
   href: string;
@@ -151,8 +152,9 @@ export function Navbar() {
           ))}
         </div>
 
-        {/* Mock Vote CTA */}
+        {/* Mock Vote CTA + account entry */}
         <div className="hidden sm:flex items-center gap-3 ml-4">
+          <UserNavLink variant="desktop" />
           <Link
             href="/elections/2027"
             className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold bg-accent hover:brightness-110 text-paper transition-colors"
@@ -178,13 +180,14 @@ export function Navbar() {
       {/* Mobile Accordion Menu */}
       {mobileOpen && (
         <div className="lg:hidden bg-paper-2 border-t border-rule px-4 pb-6 pt-3 space-y-2 max-h-[80vh] overflow-y-auto">
-          <div className="pb-2">
+          <div className="pb-2 space-y-2">
             <Link
               href="/elections/2027"
               className="flex items-center justify-center gap-2 w-full py-2.5 rounded bg-accent hover:brightness-110 text-paper font-semibold text-xs transition-colors"
             >
               <span>Cast 2027 mock vote</span>
             </Link>
+            <UserNavLink variant="mobile" />
           </div>
           {MENU.map((category) => {
             const isExpanded = openCategory === category.title;

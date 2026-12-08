@@ -1,16 +1,22 @@
 import { NextResponse } from 'next/server';
-import { getUserSession } from '@/lib/user-auth';
-import { findAccountById } from '@/lib/user-accounts';
+import { getAuthenticatedAccount } from '@/lib/user-accounts';
 
-/** The signed-in Evote user account, or { account: null }. */
+/**
+ * The signed-in Evote user account, or { account: null }.
+ * Version-checked: a session invalidated by a password change
+ * elsewhere reads as signed out here too.
+ */
 export async function GET() {
   try {
-    const session = await getUserSession();
-    if (!session) return NextResponse.json({ account: null });
-    const account = await findAccountById(session.sub);
+    const account = await getAuthenticatedAccount();
     if (!account) return NextResponse.json({ account: null });
     return NextResponse.json({
-      account: { id: account.id, phone: account.phone, name: account.name },
+      account: {
+        id: account.id,
+        phone: account.phone,
+        name: account.name,
+        created_at: account.createdAt,
+      },
     });
   } catch {
     return NextResponse.json({ account: null });

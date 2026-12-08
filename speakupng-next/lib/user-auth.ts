@@ -78,16 +78,44 @@ export interface UserSession {
   sub: string; // account id
   phone: string;
   exp: number; // unix seconds
+  /**
+   * Session version — the account's session_version at issue
+   * time. Sessions are stateless HMAC tokens, so this counter is
+   * how a password change invalidates every OTHER session: the
+   * account's version is bumped, and version-checked routes
+   * (getAuthenticatedAccount) reject tokens issued before it.
+   * Tokens minted before versions existed carry no `v` and read
+   * as 0, matching accounts that have never changed a password.
+   */
+  v?: number;
 }
 
-export function createUserSessionToken(account: { id: string; phone: string }): string {
+export function createUserSessionToken(account: {
+  id: string;
+  phone: string;
+  sessionVersion?: number;
+}): string {
   const payload: UserSession = {
     sub: account.id,
     phone: account.phone,
     exp: Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS,
+    v: account.sessionVersion ?? 0,
   };
   const body = b64urlEncode(JSON.stringify(payload));
   return `${body}.${sign(body)}`;
+}
+
+/**
+ * True when the session was issued at the account's current
+ * session version — i.e. it has not been invalidated by a
+ * password change since it was minted. Pure: callers load the
+ * account and compare.
+ */
+export function sessionMatchesAccountVersion(
+  session: UserSession,
+  account: { sessionVersion: number },
+): boolean {
+  return (session.v ?? 0) === account.sessionVersion;
 }
 
 export function verifyUserSessionToken(

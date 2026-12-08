@@ -42,6 +42,19 @@ export interface DosrClientDeps {
 const DEFAULT_BASE = "https://dossier.ng/api/partners/v1";
 const TIMEOUT_MS = 5_000;
 
+export interface DosrHistoryEntry {
+  journalId: string;
+  /** Ledger movement type (e.g. "earn"). */
+  type: string;
+  /** Signed DOSR amount as a decimal string ("5", "-5"). */
+  deltaDosr: string;
+  /** Crediting platform slug, when the entry carries one. */
+  platform: string | null;
+  eventType: string | null;
+  /** Epoch milliseconds. */
+  createdAt: number;
+}
+
 export interface DosrClient {
   configured: boolean;
   earn(input: {
@@ -54,6 +67,7 @@ export interface DosrClient {
     reference?: string;
   }): Promise<DosrEarnOutcome>;
   balance(identity: string): Promise<string | null>;
+  history(phone: string, limit?: number): Promise<DosrHistoryEntry[] | null>;
 }
 
 /**
@@ -133,6 +147,44 @@ export function createDosrClient(deps: DosrClientDeps = {}): DosrClient {
         return null;
       }
     },
+
+    /**
+     * The user's consolidated DOSR history (every platform's
+     * movements on the one account), newest first. Same read
+     * rule as balance: the API only answers for users THIS
+     * platform has credited before. Returns null whenever there
+     * is nothing readable — unconfigured, never credited by
+     * Evote (404), or unreachable — and the caller degrades to
+     * Evote's local claim history. Never throws.
+     */
+    async history(phone, limit = 50) {
+      if (!key) return null;
+      try {
+        const res = await fetchFn(
+          `${base}/users/${encodeURIComponent(phone)}/history?limit=${limit}`,
+          {
+            headers: { "X-Platform-Key": key },
+            signal: AbortSignal.timeout(TIMEOUT_MS),
+          },
+        );
+        if (!res.ok) return null;
+        const body = (await res.json().catch(() => null)) as Record<string, unknown> | null;
+        if (!Array.isArray(body?.entries)) return null;
+        return body.entries.map((raw) => {
+          const e = (raw ?? {}) as Record<string, unknown>;
+          return {
+            journalId: String(e.journal_id ?? ""),
+            type: typeof e.type === "string" ? e.type : "",
+            deltaDosr: typeof e.delta_dosr === "string" ? e.delta_dosr : "0",
+            platform: typeof e.platform === "string" ? e.platform : null,
+            eventType: typeof e.event_type === "string" ? e.event_type : null,
+            createdAt: Number(e.created_at ?? 0),
+          };
+        });
+      } catch {
+        return null;
+      }
+    },
   };
 }
 
@@ -153,4 +205,11 @@ export async function earnDosr(input: {
 
 export async function getDosrBalance(identity: string): Promise<string | null> {
   return createDosrClient().balance(identity);
+}
+
+export async function getDosrHistory(
+  phone: string,
+  limit?: number,
+): Promise<DosrHistoryEntry[] | null> {
+  return createDosrClient().history(phone, limit);
 }

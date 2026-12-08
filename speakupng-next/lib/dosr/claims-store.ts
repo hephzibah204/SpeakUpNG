@@ -94,3 +94,31 @@ export const dosrClaimsStore: DosrClaimsStore = {
     );
   },
 };
+
+/** Prizes this account has claimed, newest first — the dashboard's local DOSR activity. */
+export async function listClaimedByAccount(accountId: string): Promise<PendingClaim[]> {
+  await ensureTable();
+  const rows = await queryAll<ClaimRow>(
+    `SELECT id, device_hash, event_type, ref_id, amount_dosr, status, claimed_by, claimed_at
+     FROM dosr_pending_claims
+     WHERE claimed_by = ? AND status = 'claimed'
+     ORDER BY claimed_at DESC NULLS LAST, created_at DESC`,
+    [accountId],
+  );
+  return rows.map(toClaim);
+}
+
+/**
+ * How many prizes this account has claimed. A claim is the only
+ * way DOSR is ever earned to an account, so a count above zero
+ * means the partner API has bound (account id → phone) — the
+ * fact the dashboard's phone-change rule keys off.
+ */
+export async function countClaimedByAccount(accountId: string): Promise<number> {
+  await ensureTable();
+  const row = await queryFirst<{ count: string }>(
+    `SELECT COUNT(*) AS count FROM dosr_pending_claims WHERE claimed_by = ? AND status = 'claimed'`,
+    [accountId],
+  );
+  return Number(row?.count ?? 0);
+}

@@ -1,11 +1,13 @@
 import { NextResponse } from 'next/server';
 import { getDosrBalance } from '@/lib/dosr/client';
 import { validDeviceHash } from '@/lib/polls/vote-logic';
-import { getUserSession } from '@/lib/user-auth';
+import { getAuthenticatedAccount } from '@/lib/user-accounts';
 
 /**
  * Balance proxy. For a signed-in account the identity is the
- * account's phone number (the DOSR identity claims credit).
+ * account's phone number (the DOSR identity claims credit),
+ * read from the account record — so a phone change or a
+ * password-change session invalidation is honoured here too.
  * For an anonymous visitor the client sends its device
  * fingerprint — the pre-claim-model identity, under which any
  * DOSR credited directly before the claim model stays credited.
@@ -15,9 +17,9 @@ import { getUserSession } from '@/lib/user-auth';
  */
 export async function POST(request: Request) {
   try {
-    const session = await getUserSession();
-    if (session?.phone) {
-      const balance = await getDosrBalance(session.phone);
+    const account = await getAuthenticatedAccount();
+    if (account?.phone) {
+      const balance = await getDosrBalance(account.phone);
       return NextResponse.json({ balance });
     }
     const { device_hash } = await request.json().catch(() => ({}));

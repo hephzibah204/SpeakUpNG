@@ -1,5 +1,38 @@
-import { execute, queryFirst } from "@/lib/db";
+import { execute, queryAll, queryFirst } from "@/lib/db";
 import type { PollVoteRow, PollVoteStore } from "./vote-logic";
+
+/** One row of "polls this device voted in", joined with the poll itself. */
+export interface DeviceVoteRow {
+  poll_id: string;
+  option_index: number;
+  question: string;
+  options: unknown; // JSONB: [{ text, votes }] (may arrive as a string)
+  total_votes: number | string;
+  status: string;
+  closes_at: string | null;
+}
+
+/**
+ * Every poll this device has voted in (device fingerprint match,
+ * falling back to rows recorded under the browser's anon id
+ * before it had a fingerprint), newest polls first. Votes in
+ * Evote are device-based, so this is honestly "this device's
+ * votes" — the dashboard labels it exactly that way.
+ */
+export async function listDeviceVotes(
+  deviceHash: string | null,
+  anonId: string | null,
+): Promise<DeviceVoteRow[]> {
+  if (!deviceHash && !anonId) return [];
+  return queryAll<DeviceVoteRow>(
+    `SELECT pv.poll_id, pv.option_index, p.question, p.options, p.total_votes, p.status, p.closes_at
+     FROM poll_votes pv
+     JOIN polls p ON p.id = pv.poll_id
+     WHERE pv.device_hash = ? OR (? IS NOT NULL AND pv.device_hash IS NULL AND pv.anon_id = ?)
+     ORDER BY p.created_at DESC`,
+    [deviceHash, anonId, anonId],
+  );
+}
 
 /**
  * Production PollVoteStore backed by lib/db (Neon Postgres).

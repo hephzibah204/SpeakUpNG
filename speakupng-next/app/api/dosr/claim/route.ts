@@ -2,23 +2,19 @@ import { NextResponse } from 'next/server';
 import { claimAccrualsForAccount } from '@/lib/dosr/claim-service';
 import { getDosrBalance } from '@/lib/dosr/client';
 import { validDeviceHash } from '@/lib/polls/vote-logic';
-import { getUserSession } from '@/lib/user-auth';
-import { findAccountById } from '@/lib/user-accounts';
+import { getAuthenticatedAccount } from '@/lib/user-accounts';
 
 /**
  * Claim this device's accrued DOSR for the signed-in account.
- * Requires an Evote account; the credit goes to the account's
- * phone number (the DOSR identity). Each accrued event is
- * credited exactly once (see lib/dosr/claims.ts); events whose
- * earn fails stay unclaimed and can be claimed again later.
+ * Requires an Evote account (version-checked session); the
+ * credit goes to the account's phone number (the DOSR
+ * identity). Each accrued event is credited exactly once (see
+ * lib/dosr/claims.ts); events whose earn fails stay unclaimed
+ * and can be claimed again later.
  */
 export async function POST(request: Request) {
   try {
-    const session = await getUserSession();
-    if (!session) {
-      return NextResponse.json({ error: 'account_required' }, { status: 401 });
-    }
-    const account = await findAccountById(session.sub);
+    const account = await getAuthenticatedAccount();
     if (!account) {
       return NextResponse.json({ error: 'account_required' }, { status: 401 });
     }
