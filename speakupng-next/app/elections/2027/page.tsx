@@ -684,7 +684,9 @@ export default function Race2027Page() {
                                 )}
                               </div>
                               <h4 className="font-extrabold text-base sm:text-lg text-white group-hover:text-[#00b368] transition-colors leading-tight">
-                                {cand.candidate_name}
+                                <Link href={`/candidate/${cand.id}`} className="hover:text-[#00b368] transition-colors">
+                                  {cand.candidate_name}
+                                </Link>
                               </h4>
                               <span className="text-[11px] text-zinc-400 font-medium block truncate mt-0.5">
                                 {cand.party}
@@ -971,7 +973,9 @@ export default function Race2027Page() {
                                 )}
                               </div>
                               <h4 className="font-extrabold text-base sm:text-lg text-white group-hover:text-[#00b368] transition-colors leading-tight">
-                                {cand.candidate_name}
+                                <Link href={`/candidate/${cand.id}`} className="hover:text-[#00b368] transition-colors">
+                                  {cand.candidate_name}
+                                </Link>
                               </h4>
                               <span className="text-[11px] text-zinc-400 font-medium block truncate mt-0.5">
                                 {cand.party}

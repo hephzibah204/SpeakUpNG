@@ -33,8 +33,13 @@ interface InecRow {
 
 function shapeStatic(type: string, rows: InecRow[], stateFilter: string) {
   return rows
-    .filter((r) => !stateFilter || r.state === stateFilter)
-    .map((r, i) => ({
+    // Attach the candidate's index in the FULL dataset before any
+    // filtering, so the id is stable no matter which state filter a
+    // page fetches with. /candidate/[id] profiles and the biography
+    // dataset key on this id — it must never depend on the filter.
+    .map((r, i) => ({ r, i }))
+    .filter(({ r }) => !stateFilter || r.state === stateFilter)
+    .map(({ r, i }) => ({
       id: `inec-2027-${type}-${i}`,
       election_year: 2027,
       election_type: type,

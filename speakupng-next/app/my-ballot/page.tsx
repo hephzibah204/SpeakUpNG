@@ -1,12 +1,14 @@
 'use client';
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import Link from 'next/link';
 import { BallotCard, BallotCandidate, BallotPick } from '@/components/BallotCard';
 import { getCandidatePhoto, getFallbackAvatar } from '@/lib/candidate-portraits';
 import { PartyFlagSvg } from '@/components/PartyFlag';
 import { downloadNodeAsPng, shareNodeAsImage, whatsappShareUrl } from '@/lib/share-image';
 
 interface Candidate extends BallotCandidate {
+  id?: string;
   district?: string | null;
   state?: string;
 }
@@ -40,6 +42,7 @@ function CandidateOption({
   onToggle: () => void;
 }) {
   return (
+    <div>
     <button
       type="button"
       onClick={onToggle}
@@ -75,6 +78,17 @@ function CandidateOption({
         }`}
       />
     </button>
+    {candidate.id && (
+      <div className="text-right mt-1 pr-1">
+        <Link
+          href={`/candidate/${candidate.id}`}
+          className="text-[11px] font-semibold text-zinc-400 hover:text-[#00b368] transition-colors"
+        >
+          Read bio & manifesto →
+        </Link>
+      </div>
+    )}
+    </div>
   );
 }
 

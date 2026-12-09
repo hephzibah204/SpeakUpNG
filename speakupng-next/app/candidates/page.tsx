@@ -127,9 +127,10 @@ export default function CandidatesPage() {
                 <div key={c.id} className="bg-[#1d211b] border border-[#2c312a] hover:border-zinc-600 transition-colors rounded-2xl p-5 shadow-xl flex flex-col justify-between">
                   <div>
                     <div className="flex gap-3.5 items-start mb-3">
-                      {/* Candidate Picture */}
-                      <div
-                        className="w-16 h-16 rounded-xl overflow-hidden border-2 flex-shrink-0 bg-zinc-900 shadow-md"
+                      {/* Candidate Picture — links to the central profile */}
+                      <Link
+                        href={`/candidate/${c.id}`}
+                        className="w-16 h-16 rounded-xl overflow-hidden border-2 flex-shrink-0 bg-zinc-900 shadow-md block"
                         style={{ borderColor: partyColor }}
                       >
                         <img
@@ -140,7 +141,7 @@ export default function CandidatesPage() {
                             e.currentTarget.src = getFallbackAvatar(c.candidate_name, c.party, c.party_code);
                           }}
                         />
-                      </div>
+                      </Link>
 
                       {/* Info & Party Flag */}
                       <div className="flex-1 min-w-0">
@@ -155,7 +156,9 @@ export default function CandidatesPage() {
                             <span className="px-2 py-0.5 bg-[#e8a020]/10 text-[#e8a020] rounded text-[9px] font-bold uppercase">Expected</span>
                           )}
                         </div>
-                        <h3 className="font-extrabold text-white text-base leading-snug truncate">{c.candidate_name}</h3>
+                        <h3 className="font-extrabold text-white text-base leading-snug truncate">
+                          <Link href={`/candidate/${c.id}`} className="hover:text-[#00b368] transition-colors">{c.candidate_name}</Link>
+                        </h3>
                         <p className="text-xs text-zinc-400 truncate mt-0.5">{c.party}</p>
                       </div>
                     </div>
@@ -167,7 +170,13 @@ export default function CandidatesPage() {
                     )}
                   </div>
 
-                  <div className="mt-4 pt-3 border-t border-[#2c312a] flex justify-end">
+                  <div className="mt-4 pt-3 border-t border-[#2c312a] flex justify-between items-center">
+                    <Link
+                      href={`/candidate/${c.id}`}
+                      className="text-xs font-semibold text-zinc-300 hover:text-[#00b368] transition-colors"
+                    >
+                      Bio & manifesto →
+                    </Link>
                     <Link
                       href="/elections/2027"
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-paper-3 hover:bg-paper-2 text-accent border border-rule text-xs font-medium transition-colors"

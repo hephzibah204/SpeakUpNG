@@ -176,10 +176,10 @@ export default async function HomePage() {
           </Link>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
-          {INEC_2027_PRESIDENTIAL.map((t) => (
+          {INEC_2027_PRESIDENTIAL.map((t, i) => (
             <Link
               key={t.party_code}
-              href="/elections/2027"
+              href={`/candidate/inec-2027-presidential-${i}`}
               className="bg-paper-2 border border-rule hover:border-accent rounded-2xl p-4 transition-colors"
             >
               <div className="flex items-center gap-3 mb-3">
