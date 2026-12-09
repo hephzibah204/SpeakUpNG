@@ -1,9 +1,11 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import Link from 'next/link';
 import PartyFlag, { getPartyColorHex } from '@/components/PartyFlag';
 import { getCandidatePhoto, getFallbackAvatar } from '@/lib/candidate-portraits';
 import { getDeviceFingerprint } from '@/lib/device-fingerprint';
+import { DOSR_EVENT_AMOUNTS, DOSR_LAUNCH_LINE } from '@/lib/dosr/rules';
 
 type RaceTier = 'presidential' | 'governorship' | 'senate' | 'reps' | 'assembly' | 'lga';
 
@@ -98,8 +100,26 @@ export default function Race2027Page() {
     race: string;
     district?: string;
     state?: string;
+    dosrAccrued?: boolean;
   } | null>(null);
   const [copied, setCopied] = useState(false);
+
+  // Whether the visitor has an Evote account session — decides
+  // the claim prompt in the vote modal (the claim itself happens
+  // on the dashboard, signed in, from this same device).
+  const [hasAccount, setHasAccount] = useState(false);
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/account/me')
+      .then(res => res.json())
+      .then(data => {
+        if (!cancelled) setHasAccount(Boolean(data.account));
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const handleCopyLink = async (text: string) => {
     try {
@@ -256,6 +276,7 @@ export default function Race2027Page() {
           device_hash: activeHash,
         }),
       });
+      const data = await res.json().catch(() => null);
 
       if (res.ok) {
         setHasVotedPres(true);
@@ -273,6 +294,7 @@ export default function Race2027Page() {
           partyCode: votingFor.partyCode,
           photoUrl: votingFor.photoUrl,
           race: 'Presidential General Election',
+          dosrAccrued: Boolean(data?.dosr_accrued),
         });
         setTimeout(() => setToast(null), 6000);
         setVotingFor(null);
@@ -313,6 +335,7 @@ export default function Race2027Page() {
           device_hash: activeHash,
         }),
       });
+      const data = await res.json().catch(() => null);
 
       if (res.ok) {
         const filterKey = cand.tier === 'governorship' ? cand.state : (cand.district || cand.state);
@@ -345,6 +368,7 @@ export default function Race2027Page() {
           race: raceLabels[cand.tier],
           district: cand.district,
           state: cand.state,
+          dosrAccrued: Boolean(data?.dosr_accrued),
         });
 
         setTimeout(() => setToast(null), 6000);
@@ -1113,6 +1137,28 @@ export default function Race2027Page() {
                   You voted for <strong className="text-[#00b368]">{shareModal.name}</strong> {shareModal.party && `(${shareModal.party})`} in the <strong>{shareModal.race}</strong>.
                 </p>
               </div>
+
+              {shareModal.dosrAccrued && (
+                <div className="bg-[#141714] border border-[#00b368]/40 rounded-2xl p-4 text-center space-y-3">
+                  <p className="text-sm font-extrabold text-white">
+                    You just earned <span className="text-[#00b368]">{DOSR_EVENT_AMOUNTS.poll_vote} DOSR</span> for this vote!
+                  </p>
+                  <p className="text-xs font-semibold text-[#00b368] leading-relaxed">
+                    {DOSR_LAUNCH_LINE}
+                  </p>
+                  <Link
+                    href="/dashboard"
+                    className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-[#00b368] hover:bg-[#009e5c] text-white font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all shadow-lg active:translate-y-0.5"
+                  >
+                    <span>Claim your DOSR</span>
+                  </Link>
+                  <p className="text-[11px] text-zinc-400">
+                    {hasAccount
+                      ? 'Your DOSR is waiting in your dashboard — claim it there.'
+                      : 'Create a free account — or sign in — with your phone number to claim it.'}
+                  </p>
+                </div>
+              )}
 
               <div className="bg-[#141714] border border-[#2c312a] rounded-2xl p-4 text-center space-y-1">
                 <span className="text-[10px] uppercase tracking-wider font-extrabold text-[#00b368] block">

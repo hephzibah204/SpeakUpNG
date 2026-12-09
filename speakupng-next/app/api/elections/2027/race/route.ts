@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { queryAll, execute } from '@/lib/db';
 import { randomUUID } from 'crypto';
+import { accrueForElectionVote, election2027RaceRefId } from '@/lib/dosr/hook';
 
 const TABLE_MAP: Record<string, string> = {
   senate: 'mock_senate_votes_2027',
@@ -103,7 +104,25 @@ export async function POST(request: Request) {
       }
     }
 
-    return NextResponse.json({ success: true, voteId: id, verifiedDevice: Boolean(device_hash) });
+    // Vote & Earn (claim model): a fingerprinted device's vote
+    // accrues the 5 DOSR poll_vote pending claim for THIS race —
+    // once per device per race. The ref id keys on the same race
+    // key the client keys the vote by: the state for
+    // governorship, the district (else the state) for the other
+    // tiers. Fire-and-log: it never fails or delays the vote;
+    // the response only reports whether it accrued.
+    const raceKey = raceType === 'governorship' ? state : district || state;
+    const dosrAccrued = await accrueForElectionVote(
+      device_hash,
+      election2027RaceRefId(raceType, raceKey),
+    );
+
+    return NextResponse.json({
+      success: true,
+      voteId: id,
+      verifiedDevice: Boolean(device_hash),
+      dosr_accrued: dosrAccrued,
+    });
   } catch (error: any) {
     console.error('Cast mock race vote error:', error);
     return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 });

@@ -1,5 +1,6 @@
 import { accrueDosrEvent, type AccrueResult } from "./claims";
 import type { DosrClaimsStore } from "./claims";
+import { validDeviceHash } from "../polls/vote-logic";
 
 /**
  * DOSR accrual hooks — fire-and-log.
@@ -55,6 +56,51 @@ export async function accrueForPollVote(
     logFailure("poll_vote", result);
     return result;
   }
+}
+
+/**
+ * 2027 mock-election votes earn the same `poll_vote` claim as a
+ * citizen poll (5 DOSR) — the elections surface is the flagship
+ * voting surface, so it accrues under the same event, amount and
+ * cap. Ref ids are deterministic per race, so the claims store's
+ * (device, event, ref) uniqueness gives exactly one accrual per
+ * device per race no matter how often the vote is cast or changed.
+ */
+export const ELECTION_2027_PRESIDENTIAL_REF_ID = "2027:presidential";
+
+/**
+ * Claims ref id for a 2027 sub-presidential race:
+ * `2027:{tier}:{slug}`, where the slug is the race key the client
+ * itself keys the vote by — the state for governorship, the
+ * district (falling back to the state) for senate/reps/assembly/
+ * lga — slugified so the same race always produces the same id.
+ */
+export function election2027RaceRefId(tier: string, raceKey: string): string {
+  const slug = raceKey
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+  return `2027:${tier}:${slug}`;
+}
+
+/**
+ * Accrue the 5 DOSR `poll_vote` claim for one 2027 mock-election
+ * vote. Returns whether this vote accrued; a device accrues once
+ * per race, so repeat votes return false. Fire-and-log like every
+ * hook here: no fingerprint (or a malformed one) accrues nothing,
+ * a store failure accrues nothing, and it never throws — the vote
+ * response must not depend on it.
+ */
+export async function accrueForElectionVote(
+  deviceHash: unknown,
+  refId: string,
+  store?: DosrClaimsStore,
+): Promise<boolean> {
+  const hash = validDeviceHash(deviceHash);
+  if (!hash) return false;
+  const result = await accrueForPollVote(hash, refId, store);
+  return result.accrued;
 }
 
 /** A shared/downloaded score card accrues one `scorecard_share` claim (1 DOSR). */
