@@ -137,6 +137,6 @@ Answer the user's question accurately using only the provided context. If the an
     return NextResponse.json({ response: responseText });
   } catch (error: any) {
     console.error('AI Chat Error:', error);
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 });
+    return NextResponse.json({ error: 'The assistant is unavailable right now. Please try again shortly.' }, { status: 500 });
   }
 }

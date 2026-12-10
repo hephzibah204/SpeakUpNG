@@ -64,6 +64,6 @@ Return ONLY the JSON object, no markdown fences.`;
     return NextResponse.json({ ok: true, analysis: parsed });
   } catch (error: any) {
     console.error('official-sentiment error:', error);
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 });
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }

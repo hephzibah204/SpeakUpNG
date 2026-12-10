@@ -21,3 +21,12 @@ test('presidential vote validation rejects invented candidates', () => {
   assert.deepEqual(canonicalPresidentialTicket('bola ahmed tinubu', 'APC'),
     { candidateName: 'Bola Ahmed Tinubu', party: 'All Progressives Congress' });
 });
+import { readFileSync, readdirSync } from 'node:fs';
+import { join } from 'node:path';
+test('AI routes never return raw error.message to clients (provider/internals leak)', () => {
+  const base = join(process.cwd(), 'app/api/ai');
+  for (const dir of readdirSync(base)) {
+    const src = readFileSync(join(base, dir, 'route.ts'), 'utf8');
+    assert.ok(!/NextResponse\.json\(\{ error: error\.message/.test(src), dir);
+  }
+});

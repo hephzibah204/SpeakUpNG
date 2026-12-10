@@ -108,6 +108,6 @@ Output only the biography text, no headings, no markdown.`;
     });
   } catch (error: any) {
     console.error('generate-profile error:', error);
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 });
+    return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
   }
 }
