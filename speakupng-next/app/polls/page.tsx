@@ -142,6 +142,8 @@ export default function PollsPage() {
         }
         if (typeof data.balance === 'string') setDosrBalance(data.balance);
         await refreshClaims(hash);
+      } else if (data.error === 'phone_verification_required') {
+        setClaimMsg('One step left: verify your phone number on your dashboard to claim your DOSR.');
       } else if (data.error === 'phone_required') {
         setClaimMsg('Add your phone number below to claim your DOSR.');
       } else {

@@ -35,6 +35,7 @@ const ACCOUNT: UserAccount = {
   phone: "08031234567",
   name: "DOSR Claim Test",
   sessionVersion: 0,
+  phoneVerifiedAt: "2026-12-10T00:00:00.000Z",
   createdAt: "2026-12-08T00:00:00.000Z",
 };
 
@@ -230,6 +231,7 @@ test("phone rule: keeping the same number is fine even when locked; another acco
       phone: "08031112222",
       name: null,
       sessionVersion: 0,
+  phoneVerifiedAt: "2026-12-10T00:00:00.000Z",
       createdAt: "2026-12-08T00:00:00.000Z",
       passwordHash: "y",
     });
@@ -362,4 +364,21 @@ test("shapeVote: percentages, my choice, open/closed from status and close date"
 
   const closedByStatus = shapeVote({ ...base, status: "closed" });
   assert.equal(closedByStatus.status, "closed");
+});
+
+test("dashboard: unverified phone hides balance and partner history", async () => {
+  let balanceReads = 0;
+  const deps = dashboardDeps({
+    loadAccount: async () => ({ ...ACCOUNT, phoneVerifiedAt: null }),
+    balance: async () => { balanceReads += 1; return "999"; },
+    partnerHistory: async () => [{ journalId: "1", type: "earn", deltaDosr: "5", platform: "evote", eventType: "poll_vote", createdAt: 1 }],
+  });
+  const data = await buildDashboardData(deps, { deviceHash: HASH, anonId: null });
+  assert.equal(data.signedOut, false);
+  if (!data.signedOut) {
+    assert.equal(data.account.phoneVerified, false);
+    assert.equal(data.dosr.balance, null);
+    assert.equal(data.dosr.activitySource, "claims");
+  }
+  assert.equal(balanceReads, 0);
 });

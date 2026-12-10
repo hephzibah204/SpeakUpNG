@@ -40,6 +40,7 @@ const ACCOUNT: UserAccount = {
   phone: "08031234567",
   name: "DOSR Claim Test",
   sessionVersion: 0,
+  phoneVerifiedAt: "2026-12-10T00:00:00.000Z",
   createdAt: "2026-12-08T06:42:36.192Z",
 };
 
