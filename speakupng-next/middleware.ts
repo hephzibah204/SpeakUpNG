@@ -1,8 +1,12 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { ADMIN_COOKIE, verifySessionToken } from '@/lib/auth';
+import { isAdminGatedPath } from '@/lib/rate-limit';
 
-// Protect the admin UI and admin APIs. Login + session endpoints stay public.
+// Protect the admin UI, admin APIs and admin AI tools (/api/ai/* except
+// the public, rate-limited /api/ai/chat — the rest write AI-generated
+// content to the database and must never be anonymous). Login + session
+// endpoints stay public.
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
@@ -13,6 +17,7 @@ export async function middleware(request: NextRequest) {
     pathname === '/api/admin/session';
 
   if (isLoginPage || isAuthApi) return NextResponse.next();
+  if (!isAdminGatedPath(pathname)) return NextResponse.next();
 
   const token = request.cookies.get(ADMIN_COOKIE)?.value;
   const session = await verifySessionToken(token);
@@ -29,5 +34,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/api/admin/:path*'],
+  matcher: ['/admin/:path*', '/api/admin/:path*', '/api/ai/:path*'],
 };

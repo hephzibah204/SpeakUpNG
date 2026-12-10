@@ -1,10 +1,22 @@
 import { NextResponse } from 'next/server';
 import { queryFirst, queryAll } from '@/lib/db';
 import { generateContent } from '@/lib/ai';
+import { createRateLimiter, clientIp } from '@/lib/rate-limit';
+
+// Anonymous by design (public assistant), so brake abuse: 20 questions
+// per IP per hour, prompt capped at 2,000 characters.
+const chatLimiter = createRateLimiter(20, 60 * 60 * 1000);
 
 export async function POST(request: Request) {
   try {
-    const { prompt, politician_id, official_id } = await request.json();
+    if (!chatLimiter.check(clientIp(request))) {
+      return NextResponse.json(
+        { error: 'You have asked a lot of questions in a short time. Please wait a while and try again.' },
+        { status: 429 }
+      );
+    }
+    const { prompt: rawPrompt, politician_id, official_id } = await request.json();
+    const prompt = typeof rawPrompt === 'string' ? rawPrompt.trim().slice(0, 2000) : '';
 
     if (!prompt) {
       return NextResponse.json({ error: 'Prompt is required' }, { status: 400 });

@@ -26,7 +26,7 @@ export async function GET() {
     return NextResponse.json({ totalVotes, regionalBreakdowns });
   } catch (error: any) {
     console.error('2027 API error:', error);
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 });
+    return NextResponse.json({ error: 'Something went wrong. Please try again.' }, { status: 500 });
   }
 }
 
@@ -37,6 +37,10 @@ export async function POST(request: Request) {
 
     if (!candidate_name || !party || !voter_region) {
       return NextResponse.json({ error: 'Missing required parameters' }, { status: 400 });
+    }
+    const ticket = canonicalPresidentialTicket(candidate_name, party);
+    if (!ticket) {
+      return NextResponse.json({ error: 'That candidate is not on the 2027 presidential list.' }, { status: 400 });
     }
 
     const id = randomUUID();
@@ -52,13 +56,13 @@ export async function POST(request: Request) {
            party = EXCLUDED.party,
            voter_region = EXCLUDED.voter_region,
            updated_at = NOW()`,
-        [id, candidate_name, party, voter_region, device_hash]
+        [id, ticket.candidateName, ticket.party, voter_region, device_hash]
       );
     } else {
       await execute(
         `INSERT INTO mock_votes_2027 (id, candidate_name, party, voter_region)
          VALUES (?, ?, ?, ?)`,
-        [id, candidate_name, party, voter_region]
+        [id, ticket.candidateName, ticket.party, voter_region]
       );
     }
 
@@ -80,6 +84,6 @@ export async function POST(request: Request) {
     });
   } catch (error: any) {
     console.error('Cast mock vote error:', error);
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 });
+    return NextResponse.json({ error: 'Something went wrong. Please try again.' }, { status: 500 });
   }
 }
