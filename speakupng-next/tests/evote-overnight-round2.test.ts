@@ -68,10 +68,21 @@ test("Ekiti Irepodun/Ifelodun: two seats, clean names, ids unrenumbered", () => 
   assert.match(parser, /bleed = \[t for t in toks/);
 });
 
-test("canonical: canonical and Twitter metadata (share UI gated to morning)", () => {
+test("share + canonical: profile share UI, canonical and Twitter metadata", () => {
   const profile = read("app/candidate/[id]/page.tsx");
   assert.match(profile, /alternates: \{ canonical \}/);
   assert.match(profile, /twitter: \{ card: 'summary'/);
+  assert.match(profile, /<ShareProfile/);
+  assert.match(profile, /url=\{`https:\/\/evote\.ng\/candidate\/\$\{rec\.id\}`\}/);
+  const share = read("components/ShareProfile.tsx");
+  assert.match(share, /navigator\.share/);
+  assert.match(share, /api\.whatsapp\.com\/send/);
+  assert.match(share, /twitter\.com\/intent\/tweet/);
+  assert.match(share, /Copy link/);
+  assert.doesNotMatch(share, /www\.evote\.ng/);
+  // Share text must not promise a biography/platform most profiles lack.
+  assert.match(share, /See the INEC record on Evote/);
+  assert.doesNotMatch(share, /biography and party platform/);
   // One canonical host everywhere share links are built.
   for (const f of ["app/my-ballot/page.tsx", "app/my-ballot/layout.tsx", "components/ShareScoreCard.tsx"]) {
     assert.doesNotMatch(read(f), /www\.evote\.ng/, f);

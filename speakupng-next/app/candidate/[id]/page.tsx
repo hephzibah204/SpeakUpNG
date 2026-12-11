@@ -14,6 +14,7 @@ import { getTicketBios, PersonBio } from '@/lib/candidate-bios';
 import { getPartyManifesto } from '@/lib/party-manifestos';
 import { CandidateAvatar } from '@/components/CandidateAvatar';
 import PartyFlag from '@/components/PartyFlag';
+import { ShareProfile } from '@/components/ShareProfile';
 
 export const dynamic = 'force-dynamic';
 
@@ -140,6 +141,13 @@ export default async function CandidateProfilePage({
           </div>
         </div>
 
+
+        <ShareProfile
+          candidateName={rec.candidate_name}
+          seat={seatLabel(rec)}
+          partyCode={rec.party_code}
+          url={`https://evote.ng/candidate/${rec.id}`}
+        />
 
         <div className="flex flex-wrap gap-3 mt-6">
           <Link
