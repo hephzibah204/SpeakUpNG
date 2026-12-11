@@ -67,6 +67,10 @@ export interface DosrClient {
     reference?: string;
   }): Promise<DosrEarnOutcome>;
   balance(identity: string): Promise<string | null>;
+  /** Send a one-time ownership code to the account's phone. */
+  requestClaimCode(phone: string, platformUserId: string): Promise<DosrEarnOutcome>;
+  /** Present the code: binds this account to the phone only on proof. */
+  verifyClaimCode(phone: string, platformUserId: string, code: string): Promise<DosrEarnOutcome>;
   history(phone: string, limit?: number): Promise<DosrHistoryEntry[] | null>;
 }
 
@@ -157,6 +161,42 @@ export function createDosrClient(deps: DosrClientDeps = {}): DosrClient {
      * Evote (404), or unreachable — and the caller degrades to
      * Evote's local claim history. Never throws.
      */
+    async requestClaimCode(phone, platformUserId) {
+      if (!key) return { ok: false, code: "not_configured", message: "DOSR is not configured." };
+      try {
+        const res = await fetchFn(`${base}/users/claim/request-code`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Platform-Key": key },
+          body: JSON.stringify({ user_phone: phone, platform_user_id: platformUserId }),
+          signal: AbortSignal.timeout(TIMEOUT_MS),
+        });
+        const body = (await res.json().catch(() => null)) as Record<string, any> | null;
+        if (res.ok && body?.status === "code_sent") return { ok: true, status: res.status };
+        return { ok: false, status: res.status, code: body?.error?.code ?? "code_send_failed",
+          message: body?.error?.message ?? "Could not send the code. Please try again." };
+      } catch {
+        return { ok: false, code: "network_error", message: "Could not send the code. Please try again." };
+      }
+    },
+
+    async verifyClaimCode(phone, platformUserId, code) {
+      if (!key) return { ok: false, code: "not_configured", message: "DOSR is not configured." };
+      try {
+        const res = await fetchFn(`${base}/users/claim`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "X-Platform-Key": key },
+          body: JSON.stringify({ user_phone: phone, platform_user_id: platformUserId, verification_code: code }),
+          signal: AbortSignal.timeout(TIMEOUT_MS),
+        });
+        const body = (await res.json().catch(() => null)) as Record<string, any> | null;
+        if (res.ok && body?.status === "claimed") return { ok: true, status: res.status };
+        return { ok: false, status: res.status, code: body?.error?.code ?? "claim_failed",
+          message: body?.error?.message ?? "That code did not work. Check it and try again." };
+      } catch {
+        return { ok: false, code: "network_error", message: "Could not verify the code. Please try again." };
+      }
+    },
+
     async history(phone, limit = 50) {
       if (!key) return null;
       try {
@@ -212,4 +252,11 @@ export async function getDosrHistory(
   limit?: number,
 ): Promise<DosrHistoryEntry[] | null> {
   return createDosrClient().history(phone, limit);
+}
+
+export async function requestDosrClaimCode(phone: string, platformUserId: string): Promise<DosrEarnOutcome> {
+  return createDosrClient().requestClaimCode(phone, platformUserId);
+}
+export async function verifyDosrClaimCode(phone: string, platformUserId: string, code: string): Promise<DosrEarnOutcome> {
+  return createDosrClient().verifyClaimCode(phone, platformUserId, code);
 }

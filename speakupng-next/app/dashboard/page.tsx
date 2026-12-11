@@ -39,6 +39,7 @@ interface DashboardPayload {
     name: string | null;
     memberSince: string;
     phoneLocked: boolean;
+    phoneVerified: boolean;
   };
   dosr: {
     balance: string | null;
@@ -75,6 +76,8 @@ export default function DashboardPage() {
   const [anonId, setAnonId] = useState('');
 
   const [claimBusy, setClaimBusy] = useState(false);
+  const [verifyCode, setVerifyCode] = useState('');
+  const [codeSent, setCodeSent] = useState(false);
   const [claimMsg, setClaimMsg] = useState('');
 
   const [nameInput, setNameInput] = useState('');
@@ -140,6 +143,25 @@ export default function DashboardPage() {
     [load, deviceHash, anonId],
   );
 
+  const sendVerifyCode = async () => {
+    setClaimBusy(true);
+    setClaimMsg('');
+    try {
+      const res = await fetch('/api/dosr/claim/request-code', { method: 'POST' });
+      const result = await res.json().catch(() => ({} as any));
+      if (res.ok) {
+        setCodeSent(true);
+        setClaimMsg('We sent a 6-digit code to your phone number. Enter it below to claim.');
+      } else {
+        setClaimMsg(result.error || 'Could not send the code. Please try again.');
+      }
+    } catch {
+      setClaimMsg('Could not send the code. Please try again.');
+    } finally {
+      setClaimBusy(false);
+    }
+  };
+
   const doClaim = async () => {
     if (!deviceHash) return;
     setClaimBusy(true);
@@ -148,7 +170,7 @@ export default function DashboardPage() {
       const res = await fetch('/api/dosr/claim', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ device_hash: deviceHash }),
+        body: JSON.stringify({ device_hash: deviceHash, verification_code: verifyCode.trim() }),
       });
       const result = await res.json().catch(() => ({} as any));
       if (res.ok) {
@@ -159,7 +181,7 @@ export default function DashboardPage() {
         );
         await load(deviceHash, anonId);
       } else {
-        setClaimMsg('Claim failed. Your DOSR is still saved on this device.');
+        setClaimMsg(result.message || 'Claim failed. Your DOSR is still saved on this device.');
       }
     } catch {
       setClaimMsg('Claim failed. Your DOSR is still saved on this device.');
@@ -336,10 +358,32 @@ export default function DashboardPage() {
                   <p className="font-bold text-white">
                     You have {data.dosr.unclaimedTotal} DOSR to claim from this device.
                   </p>
+                  {!data.account.phoneVerified && (
+                    <div className="mt-3">
+                      <p className="text-sm text-[#a7ada0]">
+                        First, prove this phone number is yours — we send a 6-digit code to it.
+                        Your DOSR is credited to this number.
+                      </p>
+                      {!codeSent ? (
+                        <button type="button" onClick={sendVerifyCode} disabled={claimBusy} className={`mt-3 ${primaryBtn}`}>
+                          {claimBusy ? 'Sending…' : 'Send code to my phone'}
+                        </button>
+                      ) : (
+                        <input
+                          value={verifyCode}
+                          onChange={(e) => setVerifyCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                          inputMode="numeric"
+                          autoComplete="one-time-code"
+                          placeholder="6-digit code"
+                          className={`${inputCls} mt-3 max-w-[220px] tracking-[0.3em]`}
+                        />
+                      )}
+                    </div>
+                  )}
                   <button
                     type="button"
                     onClick={doClaim}
-                    disabled={claimBusy || !deviceHash}
+                    disabled={claimBusy || !deviceHash || (!data.account.phoneVerified && verifyCode.length !== 6)}
                     className={`mt-3 ${primaryBtn}`}
                   >
                     {claimBusy ? 'Claiming…' : `Claim ${data.dosr.unclaimedTotal} DOSR`}

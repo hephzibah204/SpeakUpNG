@@ -33,4 +33,5 @@ CREATE TABLE IF NOT EXISTS user_accounts (
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 ALTER TABLE user_accounts ADD COLUMN IF NOT EXISTS session_version INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE user_accounts ADD COLUMN IF NOT EXISTS phone_verified_at TIMESTAMPTZ;
 `;

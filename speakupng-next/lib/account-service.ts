@@ -42,6 +42,7 @@ function stripHash(account: UserAccount & { passwordHash: string }): UserAccount
     phone: account.phone,
     name: account.name,
     sessionVersion: account.sessionVersion,
+    phoneVerifiedAt: account.phoneVerifiedAt,
     createdAt: account.createdAt,
   };
 }

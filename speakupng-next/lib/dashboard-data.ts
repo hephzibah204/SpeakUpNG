@@ -78,6 +78,7 @@ export type DashboardData =
         name: string | null;
         memberSince: string;
         phoneLocked: boolean;
+        phoneVerified: boolean;
       };
       dosr: {
         balance: string | null;
@@ -157,11 +158,15 @@ export async function buildDashboardData(
   const account = await deps.loadAccount();
   if (!account) return { signedOut: true };
 
+  // Until the account proves it owns its phone number, that number's
+  // DOSR balance and history stay hidden — registering with someone
+  // else's number must reveal nothing about their DOSR.
+  const phoneVerified = Boolean(account.phoneVerifiedAt);
   const [balance, unclaimed, claimed, partner, votes, locked] = await Promise.all([
-    deps.balance(account.phone),
+    phoneVerified ? deps.balance(account.phone) : Promise.resolve(null),
     deps.unclaimed(input.deviceHash),
     deps.claimedByAccount(account.id),
-    deps.partnerHistory(account.phone),
+    phoneVerified ? deps.partnerHistory(account.phone) : Promise.resolve(null),
     deps.deviceVotes(input.deviceHash, input.anonId),
     deps.phoneLocked(account.id),
   ]);
@@ -194,6 +199,7 @@ export async function buildDashboardData(
       name: account.name,
       memberSince: account.createdAt,
       phoneLocked: locked,
+      phoneVerified,
     },
     dosr: {
       balance,

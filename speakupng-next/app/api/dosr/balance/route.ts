@@ -18,7 +18,7 @@ import { getAuthenticatedAccount } from '@/lib/user-accounts';
 export async function POST(request: Request) {
   try {
     const account = await getAuthenticatedAccount();
-    if (account?.phone) {
+    if (account?.phone && account.phoneVerifiedAt) {
       const balance = await getDosrBalance(account.phone);
       return NextResponse.json({ balance });
     }

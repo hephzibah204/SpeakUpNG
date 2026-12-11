@@ -37,6 +37,7 @@ export interface UserAccount {
   name: string | null;
   /** Bumped on every password change; older sessions stop matching. */
   sessionVersion: number;
+  phoneVerifiedAt: string | null;
   createdAt: string;
 }
 
@@ -46,10 +47,11 @@ interface AccountRow {
   name: string | null;
   password_hash: string;
   session_version: number | string | null;
+  phone_verified_at: string | null;
   created_at: string;
 }
 
-const ACCOUNT_COLUMNS = `id, phone, name, password_hash, session_version, created_at`;
+const ACCOUNT_COLUMNS = `id, phone, name, password_hash, session_version, phone_verified_at, created_at`;
 
 function toAccount(row: AccountRow): UserAccount {
   return {
@@ -57,6 +59,7 @@ function toAccount(row: AccountRow): UserAccount {
     phone: row.phone,
     name: row.name,
     sessionVersion: Number(row.session_version ?? 0),
+    phoneVerifiedAt: row.phone_verified_at ?? null,
     createdAt: row.created_at,
   };
 }
@@ -113,7 +116,7 @@ export async function createAccount(input: {
 
 export async function updateAccountPhone(id: string, phone: string): Promise<UserAccount> {
   await ensureTable();
-  await execute(`UPDATE user_accounts SET phone = ? WHERE id = ?`, [phone, id]);
+  await execute(`UPDATE user_accounts SET phone = ?, phone_verified_at = NULL WHERE id = ?`, [phone, id]);
   const account = await findAccountById(id);
   if (!account) throw new Error("Account not found.");
   return account;
@@ -159,4 +162,10 @@ export async function getAuthenticatedAccount(): Promise<UserAccount | null> {
   const account = await findAccountById(session.sub);
   if (!account) return null;
   return sessionMatchesAccountVersion(session, account) ? account : null;
+}
+
+/** Record that this account proved ownership of its current phone number. */
+export async function markPhoneVerified(id: string): Promise<void> {
+  await ensureTable();
+  await execute(`UPDATE user_accounts SET phone_verified_at = now() WHERE id = ?`, [id]);
 }
