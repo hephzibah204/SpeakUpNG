@@ -34,7 +34,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ posts: res.rows });
   } catch (err: any) {
     console.error('Error fetching posts:', err);
-    return NextResponse.json({ error: 'Internal server error', details: err.message }, { status: 500 });
+    return NextResponse.json({ error: 'Something went wrong. Try again.' }, { status: 500 });
   }
 }
 
@@ -76,6 +76,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ message: 'Post created successfully', post: res.rows[0] });
   } catch (err: any) {
     console.error('Error creating post:', err);
-    return NextResponse.json({ error: 'Internal server error', details: err.message }, { status: 500 });
+    return NextResponse.json({ error: 'Something went wrong. Try again.' }, { status: 500 });
   }
 }

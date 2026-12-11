@@ -9,6 +9,6 @@ export async function GET() {
     return NextResponse.json({ budgets });
   } catch (error: any) {
     console.error('Budgets API Error:', error);
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 });
+    return NextResponse.json({ error: 'Something went wrong. Try again.' }, { status: 500 });
   }
 }

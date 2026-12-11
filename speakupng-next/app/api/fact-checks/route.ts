@@ -81,6 +81,6 @@ Give a brief (3-4 sentence) preliminary assessment of how verifiable this claim 
     return NextResponse.json({ ok: true, id, ai_assessment: aiAssessment });
   } catch (error: any) {
     console.error('fact-checks POST error:', error);
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 });
+    return NextResponse.json({ error: 'Something went wrong. Try again.' }, { status: 500 });
   }
 }

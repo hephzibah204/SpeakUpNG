@@ -7,7 +7,8 @@ export async function GET() {
     const polls = await queryAll('SELECT * FROM polls ORDER BY created_at DESC');
     return NextResponse.json({ polls });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    console.error(error);
+    return NextResponse.json({ error: 'Something went wrong. Try again.' }, { status: 500 });
   }
 }
 
@@ -28,6 +29,7 @@ export async function POST(request: Request) {
     );
     return NextResponse.json({ success: true, id });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    console.error(error);
+    return NextResponse.json({ error: 'Something went wrong. Try again.' }, { status: 500 });
   }
 }

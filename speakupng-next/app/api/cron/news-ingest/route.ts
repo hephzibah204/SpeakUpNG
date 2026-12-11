@@ -219,7 +219,8 @@ export async function GET(request: Request) {
       totalInserted += inserted;
       results.push({ source: source.name, fetched: items.length, inserted });
     } catch (err) {
-      results.push({ source: source.name, error: err instanceof Error ? err.message : String(err) });
+      console.error('news-ingest source failed:', err);
+      results.push({ source: source.name, error: 'ingest failed' });
     }
   }
 

@@ -49,6 +49,6 @@ export async function GET(request: Request) {
     });
   } catch (err: any) {
     console.error('Error looking up representatives:', err);
-    return NextResponse.json({ error: 'Internal server error', details: err.message }, { status: 500 });
+    return NextResponse.json({ error: 'Something went wrong. Try again.' }, { status: 500 });
   }
 }

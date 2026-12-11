@@ -25,6 +25,6 @@ export async function GET() {
     return NextResponse.json({ modules: modulesWithQuizzes });
   } catch (error: any) {
     console.error('Civic API Error:', error);
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 });
+    return NextResponse.json({ error: 'Something went wrong. Try again.' }, { status: 500 });
   }
 }

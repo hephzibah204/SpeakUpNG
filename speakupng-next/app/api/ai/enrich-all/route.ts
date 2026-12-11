@@ -101,7 +101,7 @@ export async function POST(request: Request) {
     for (let i = 0; i < officials.length; i += CONCURRENCY) {
       const batch = officials.slice(i, i + CONCURRENCY);
       const batchResults = await Promise.all(
-        batch.map(r => enrichOne(r, 'officials').catch(e => ({ success: false, name: r.full_name, reason: e.message })))
+        batch.map(r => enrichOne(r, 'officials').catch(e => { console.error(e); return ({ success: false, name: r.full_name, reason: 'enrichment failed' }); }))
       );
       batchResults.forEach(r => (r.success ? results : errors).push(r));
       if (i + CONCURRENCY < officials.length) await sleep(1200);
@@ -111,7 +111,7 @@ export async function POST(request: Request) {
     for (let i = 0; i < politicians.length; i += CONCURRENCY) {
       const batch = politicians.slice(i, i + CONCURRENCY);
       const batchResults = await Promise.all(
-        batch.map(r => enrichOne(r, 'politicians').catch(e => ({ success: false, name: r.full_name, reason: e.message })))
+        batch.map(r => enrichOne(r, 'politicians').catch(e => { console.error(e); return ({ success: false, name: r.full_name, reason: 'enrichment failed' }); }))
       );
       batchResults.forEach(r => (r.success ? results : errors).push(r));
       if (i + CONCURRENCY < politicians.length) await sleep(1200);

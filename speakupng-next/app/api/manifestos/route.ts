@@ -17,7 +17,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ manifestos });
   } catch (error: any) {
     console.error('Manifestos API Error:', error);
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 });
+    return NextResponse.json({ error: 'Something went wrong. Try again.' }, { status: 500 });
   }
 }
 
@@ -29,7 +29,8 @@ export async function DELETE(request: Request) {
     await execute('DELETE FROM official_manifestos WHERE id = ?', [id]);
     return NextResponse.json({ ok: true });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    console.error(error);
+    return NextResponse.json({ error: 'Something went wrong. Try again.' }, { status: 500 });
   }
 }
 
@@ -104,6 +105,6 @@ Analyze the provided manifesto text and extract a structured analysis strictly a
     return NextResponse.json({ success: true, id });
   } catch (error: any) {
     console.error('Create Manifesto Analysis Error:', error);
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 });
+    return NextResponse.json({ error: 'Something went wrong. Try again.' }, { status: 500 });
   }
 }

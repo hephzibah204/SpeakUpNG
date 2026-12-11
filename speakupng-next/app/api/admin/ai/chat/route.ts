@@ -35,6 +35,6 @@ export async function POST(request: Request) {
     });
   } catch (error: any) {
     console.error('Vercel AI SDK Chat route error:', error);
-    return NextResponse.json({ error: 'Internal Server Error', details: error.message }, { status: 500 });
+    return NextResponse.json({ error: 'Something went wrong. Try again.' }, { status: 500 });
   }
 }

@@ -16,7 +16,8 @@ export async function PUT(request: Request, context: any) {
     await queryRun(`UPDATE news_sources SET ${sets.join(', ')} WHERE id = ?`, params);
     return NextResponse.json({ success: true });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    console.error(error);
+    return NextResponse.json({ error: 'Something went wrong. Try again.' }, { status: 500 });
   }
 }
 
@@ -26,6 +27,7 @@ export async function DELETE(request: Request, context: any) {
     await queryRun('DELETE FROM news_sources WHERE id = ?', [id]);
     return NextResponse.json({ success: true });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    console.error(error);
+    return NextResponse.json({ error: 'Something went wrong. Try again.' }, { status: 500 });
   }
 }

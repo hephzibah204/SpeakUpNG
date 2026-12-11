@@ -21,6 +21,7 @@ export async function GET(request: Request) {
       points_to_next: next ? next.minPoints - points : 0,
     });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    console.error(error);
+    return NextResponse.json({ error: 'Something went wrong. Try again.' }, { status: 500 });
   }
 }

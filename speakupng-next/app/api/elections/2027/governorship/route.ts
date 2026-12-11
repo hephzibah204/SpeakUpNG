@@ -13,7 +13,7 @@ export async function GET() {
     return NextResponse.json({ totalVotes });
   } catch (error: any) {
     console.error('Governorship API error:', error);
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 });
+    return NextResponse.json({ error: 'Something went wrong. Try again.' }, { status: 500 });
   }
 }
 
@@ -51,6 +51,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ success: true, voteId: id, verifiedDevice: Boolean(device_hash) });
   } catch (error: any) {
     console.error('Cast mock governorship vote error:', error);
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 });
+    return NextResponse.json({ error: 'Something went wrong. Try again.' }, { status: 500 });
   }
 }

@@ -1,23 +1,21 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 import { ADMIN_COOKIE, verifySessionToken } from '@/lib/auth';
-import { isAdminGatedPath } from '@/lib/rate-limit';
+import { requiresAdminAuth } from '@/lib/rate-limit';
 
-// Protect the admin UI, admin APIs and admin AI tools (/api/ai/* except
-// the public, rate-limited /api/ai/chat — the rest write AI-generated
-// content to the database and must never be anonymous). Login + session
-// endpoints stay public.
+// Default-deny write gate (Loop 18 P0). The admin UI, admin APIs and
+// admin AI tools need the admin session on every method; every other
+// API write (POST/PUT/PATCH/DELETE) needs it too, except the genuine
+// public submissions listed in lib/rate-limit.ts (citizen reports,
+// votes, ratings, account/DOSR self-service — each handler still runs
+// its own validation and device/account checks). Public reads and the
+// login/session endpoints stay open. Before this, manifesto, blog,
+// coalition, political-event, project and fact-check-verdict writes
+// were anonymous.
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  const isLoginPage = pathname === '/admin/login';
-  const isAuthApi =
-    pathname === '/api/admin/login' ||
-    pathname === '/api/admin/logout' ||
-    pathname === '/api/admin/session';
-
-  if (isLoginPage || isAuthApi) return NextResponse.next();
-  if (!isAdminGatedPath(pathname)) return NextResponse.next();
+  if (!requiresAdminAuth(pathname, request.method)) return NextResponse.next();
 
   const token = request.cookies.get(ADMIN_COOKIE)?.value;
   const session = await verifySessionToken(token);
@@ -34,5 +32,5 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ['/admin/:path*', '/api/admin/:path*', '/api/ai/:path*'],
+  matcher: ['/admin/:path*', '/api/:path*'],
 };

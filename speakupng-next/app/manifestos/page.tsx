@@ -50,6 +50,7 @@ export default function ManifestosPage() {
   const [titleInput, setTitleInput] = useState('');
   const [manifestoText, setManifestoText] = useState('');
   const [analyzing, setAnalyzing] = useState(false);
+  const [isAdmin, setIsAdmin] = useState(false);
   const [analysisStatus, setAnalysisStatus] = useState('');
 
   const fetchManifestos = () => {
@@ -68,6 +69,9 @@ export default function ManifestosPage() {
 
   useEffect(() => {
     fetchManifestos();
+    // Manifesto creation is admin-only (attribution integrity);
+    // only show the analyze form to a signed-in admin.
+    fetch('/api/admin/session').then((r) => setIsAdmin(r.ok)).catch(() => setIsAdmin(false));
 
     // Fetch politicians for selection dropdown
     fetch('/api/politicians?limit=100')
@@ -110,7 +114,7 @@ export default function ManifestosPage() {
     }
 
     setAnalyzing(true);
-    setAnalysisStatus('Connecting to Gemini policy engine...');
+    setAnalysisStatus('Connecting to the policy engine...');
     
     // Micro-status simulation for visual polish
     const intervals = [
@@ -168,24 +172,26 @@ export default function ManifestosPage() {
               AI-assisted analysis of candidate manifestos, including estimated costs, implementation timelines, and SDG alignments.
             </p>
           </div>
+          {isAdmin && (
           <button
             onClick={() => setShowForm(!showForm)}
             className="bg-[#008751] hover:bg-[#00b368] text-white px-5 py-3 rounded-xl font-bold text-xs uppercase tracking-wider transition-colors shadow-lg"
           >
             {showForm ? 'View Manifestos' : 'Analyze New Manifesto'}
           </button>
+          )}
         </div>
 
         {loading ? (
           <div className="text-center py-20">
             <div className="inline-block animate-spin rounded-full h-10 w-10 border-b-2 border-[#00b368]"></div>
           </div>
-        ) : showForm ? (
+        ) : showForm && isAdmin ? (
           /* Upload/Paste Form */
           <div className="max-w-3xl mx-auto bg-[#1d211b] border border-[#2c312a] rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
             <h3 className="text-xl font-black text-white">Paste Manifesto for AI Assessment</h3>
             <p className="text-xs text-zinc-400">
-              Paste the official manifesto of a candidate below. The text is sent to Google Gemini, which analyses it and returns feasibility ratings and UN SDG alignments. Treat the result as an AI reading of the document, not as a verified judgement.
+              Paste the official manifesto of a candidate below. The text is analysed and returns feasibility ratings and UN SDG alignments. Treat the result as an AI reading of the document, not as a verified judgement.
             </p>
 
             <form onSubmit={handleFormSubmit} className="space-y-4">

@@ -27,7 +27,8 @@ export async function GET(request: Request) {
 
     return NextResponse.json({ verifications, stats });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 });
+    console.error(error);
+    return NextResponse.json({ error: 'Something went wrong. Try again.' }, { status: 500 });
   }
 }
 
@@ -59,6 +60,7 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ success: true, verificationId: id });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 });
+    console.error(error);
+    return NextResponse.json({ error: 'Something went wrong. Try again.' }, { status: 500 });
   }
 }

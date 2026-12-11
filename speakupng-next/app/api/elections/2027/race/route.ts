@@ -41,7 +41,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ totalVotes });
   } catch (error: any) {
     console.error('Race votes API error:', error);
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 });
+    return NextResponse.json({ error: 'Something went wrong. Try again.' }, { status: 500 });
   }
 }
 
@@ -125,6 +125,6 @@ export async function POST(request: Request) {
     });
   } catch (error: any) {
     console.error('Cast mock race vote error:', error);
-    return NextResponse.json({ error: error.message || 'Internal server error' }, { status: 500 });
+    return NextResponse.json({ error: 'Something went wrong. Try again.' }, { status: 500 });
   }
 }

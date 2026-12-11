@@ -17,7 +17,8 @@ export async function GET(request: Request, context: any) {
     if (!claim) return NextResponse.json({ error: 'Not found' }, { status: 404 });
     return NextResponse.json({ claim });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    console.error(error);
+    return NextResponse.json({ error: 'Something went wrong. Try again.' }, { status: 500 });
   }
 }
 
@@ -32,7 +33,8 @@ export async function PUT(request: Request, context: any) {
     );
     return NextResponse.json({ ok: true });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    console.error(error);
+    return NextResponse.json({ error: 'Something went wrong. Try again.' }, { status: 500 });
   }
 }
 
@@ -65,6 +67,7 @@ export async function POST(request: Request, context: any) {
     await awardPoints(device_hash, 'fact_check_vote', { fact_check_id: params.id });
     return NextResponse.json({ ok: true });
   } catch (error: any) {
-    return NextResponse.json({ error: error.message }, { status: 500 });
+    console.error(error);
+    return NextResponse.json({ error: 'Something went wrong. Try again.' }, { status: 500 });
   }
 }
