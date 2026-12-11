@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import PartyFlag, { getPartyColorHex } from '@/components/PartyFlag';
 import { getCandidatePhoto, getFallbackAvatar } from '@/lib/candidate-portraits';
@@ -26,22 +26,72 @@ export default function CandidatesPage() {
   const [candidates, setCandidates] = useState<Candidate[]>([]);
   const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(60);
+  const [reloadKey, setReloadKey] = useState(0);
+
+  // Carry the race in from links like /candidates?tab=senate (homepage
+  // race cards, profile back-links) instead of always landing on
+  // Presidential.
+  const hydrated = useRef(false);
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const t = params.get('tab');
+    if (t && ['presidential', 'governorship', 'senate', 'reps', 'assembly', 'lga'].includes(t)) {
+      setTab(t as RaceTier);
+    }
+    // Refresh mid-search / shared link: the search term rides in ?q=.
+    const qParam = params.get('q');
+    if (qParam) setSearch(qParam.slice(0, 80));
+    hydrated.current = true;
+  }, []);
+
+  // Keep the URL shareable and refresh-safe without a router round-trip.
+  useEffect(() => {
+    if (!hydrated.current) return;
+    const params = new URLSearchParams(window.location.search);
+    params.set('tab', tab);
+    if (search.trim()) params.set('q', search.trim());
+    else params.delete('q');
+    window.history.replaceState(null, '', `${window.location.pathname}?${params.toString()}`);
+  }, [tab, search]);
 
   useEffect(() => {
     setLoading(true);
-    fetch(`/api/election-candidates?year=2027&type=${tab}`)
-      .then(res => res.json())
+    setLoadError(false);
+    setVisibleCount(60);
+    const controller = new AbortController();
+    fetch(`/api/election-candidates?year=2027&type=${tab}`, { signal: controller.signal })
+      .then(res => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
       .then(data => setCandidates(data.candidates || []))
-      .catch(() => setCandidates([]))
-      .finally(() => setLoading(false));
-  }, [tab]);
+      .catch(err => {
+        if (err?.name === 'AbortError') return;
+        setCandidates([]);
+        setLoadError(true);
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
+    return () => controller.abort();
+  }, [tab, reloadKey]);
 
-  const filtered = candidates.filter(c =>
-    c.candidate_name.toLowerCase().includes(search.toLowerCase()) ||
-    c.party.toLowerCase().includes(search.toLowerCase()) ||
-    c.state?.toLowerCase().includes(search.toLowerCase()) ||
-    c.district?.toLowerCase().includes(search.toLowerCase())
-  );
+  const q = search.trim().toLowerCase();
+  // Assembly is 9,802 rows — memoise so re-renders don't rescan it.
+  const filtered = useMemo(() => candidates.filter(c =>
+    !q ||
+    c.candidate_name.toLowerCase().includes(q) ||
+    c.party.toLowerCase().includes(q) ||
+    c.party_code?.toLowerCase().includes(q) ||
+    c.running_mate?.toLowerCase().includes(q) ||
+    c.state?.toLowerCase().includes(q) ||
+    c.district?.toLowerCase().includes(q)
+  ), [candidates, q]);
+  // Assembly alone is 9,802 rows: rendering every card at once hangs
+  // phone browsers. Render a page at a time; search still scans all.
+  const visible = filtered.slice(0, visibleCount);
 
   const tierLabels: Record<RaceTier, { label: string }> = {
     presidential: { label: 'Presidential' },
@@ -61,7 +111,7 @@ export default function CandidatesPage() {
             <p className="text-[#6b7163] text-sm">Official party flagbearers and declared contestants across all tiers of the 2027 general elections.</p>
           </div>
           <Link
-            href="/elections/2027"
+            href={`/elections/2027?tab=${tab}`}
             className="inline-flex items-center gap-2 px-5 py-2.5 bg-accent hover:brightness-110 text-paper font-semibold text-xs rounded transition-colors self-start sm:self-auto"
           >
             <span>Cast mock vote</span>
@@ -74,6 +124,7 @@ export default function CandidatesPage() {
           {(['presidential', 'governorship', 'senate', 'reps', 'assembly', 'lga'] as RaceTier[]).map((tierKey) => (
             <button
               key={tierKey}
+              aria-pressed={tab === tierKey}
               onClick={() => setTab(tierKey)}
               className={`px-3 py-1.5 rounded text-xs font-medium border transition-colors whitespace-nowrap ${
                 tab === tierKey
@@ -94,32 +145,68 @@ export default function CandidatesPage() {
             </p>
           </div>
           <Link
-            href="/elections/2027"
+            href={`/elections/2027?tab=${tab}`}
             className="px-4 py-1.5 bg-accent hover:brightness-110 text-paper text-xs font-semibold rounded flex-shrink-0"
           >
             Vote now &rarr;
           </Link>
         </div>
 
-        <p className="text-xs text-[#6b7163] mb-6">
-          Showing {filtered.length} candidates in {tierLabels[tab].label}.
+        <p className="text-xs text-[#6b7163] mb-6" aria-live="polite">
+          {loading
+            ? `Loading ${tierLabels[tab].label} candidates…`
+            : `Showing ${visible.length} of ${filtered.length} candidates in ${tierLabels[tab].label}.`}
         </p>
 
         <input
-          type="text"
+          type="search"
+          aria-label="Search candidates by name, party, district, or state"
           placeholder="Search by candidate name, party, district, or state..."
           value={search}
-          onChange={(e) => setSearch(e.target.value)}
+          onChange={(e) => { setSearch(e.target.value); setVisibleCount(60); }}
           className="w-full max-w-md mb-8 px-4 py-3 border border-[#2c312a] rounded-lg bg-[#1d211b] text-[#f8f7f2] placeholder-[#6b7163] focus:outline-none focus:border-[#00b368] text-sm"
         />
 
         {loading ? (
           <div className="text-center py-20"><div className="inline-block animate-spin rounded-full h-12 w-12 border-b-2 border-[#00b368]"></div></div>
+        ) : loadError ? (
+          <div className="text-center py-20 bg-[#1d211b] border border-[#2c312a] rounded-xl text-[#6b7163]">
+            <p className="mb-4">The candidate list could not be loaded. Check your connection and try again.</p>
+            <button onClick={() => setReloadKey(k => k + 1)} className="px-4 py-2 bg-accent text-paper text-xs font-semibold rounded" >
+              Retry
+            </button>
+          </div>
         ) : filtered.length === 0 ? (
-          <div className="text-center py-20 bg-[#1d211b] border border-[#2c312a] rounded-xl text-[#6b7163]">No candidates found.</div>
+          <div className="text-center py-20 bg-[#1d211b] border border-[#2c312a] rounded-xl text-[#6b7163]">
+            <p className="mb-4">{search ? `No candidates match “${search}” in ${tierLabels[tab].label}.` : `No candidates listed in ${tierLabels[tab].label} yet.`}</p>
+            {search && (
+              <div className="flex flex-col items-center gap-4">
+                <button onClick={() => setSearch('')} className="px-4 py-2 bg-accent text-paper text-xs font-semibold rounded">
+                  Clear search and browse all {tierLabels[tab].label} candidates
+                </button>
+                <p className="text-xs">Or try a party code:</p>
+                <div className="flex flex-wrap justify-center gap-2">
+                  {['APC', 'PDP', 'LP', 'ADC', 'NNPP'].map(code => (
+                    <button
+                      key={code}
+                      onClick={() => { setSearch(code); setVisibleCount(60); }}
+                      className="px-3 py-1.5 border border-[#2c312a] rounded-full text-xs font-bold text-zinc-200 hover:border-[#00b368] hover:text-[#00b368] transition-colors"
+                    >
+                      {code}
+                    </button>
+                  ))}
+                </div>
+                <p className="text-xs max-w-sm leading-relaxed">
+                  Still nothing? The candidate may be contesting a different race — switch the
+                  race tabs above; your search stays in place.
+                </p>
+              </div>
+            )}
+          </div>
         ) : (
+          <>
           <div className="grid sm:grid-cols-2 gap-4">
-            {filtered.map(c => {
+            {visible.map(c => {
               const photoSrc = getCandidatePhoto(c.candidate_name, c.photo_url, c.party, c.party_code);
               const partyColor = getPartyColorHex(c.party, c.party_code);
 
@@ -134,6 +221,7 @@ export default function CandidatesPage() {
                         style={{ borderColor: partyColor }}
                       >
                         <img
+                          loading="lazy"
                           src={photoSrc}
                           alt={c.candidate_name}
                           className="w-full h-full object-cover object-top"
@@ -178,7 +266,7 @@ export default function CandidatesPage() {
                       Bio & manifesto →
                     </Link>
                     <Link
-                      href="/elections/2027"
+                      href={`/elections/2027?tab=${tab}`}
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-paper-3 hover:bg-paper-2 text-accent border border-rule text-xs font-medium transition-colors"
                     >
                       <span>Vote {c.candidate_name.split(' ')[0]}</span>
@@ -189,6 +277,17 @@ export default function CandidatesPage() {
               );
             })}
           </div>
+          {visible.length < filtered.length && (
+            <div className="text-center mt-8">
+              <button
+                onClick={() => setVisibleCount(n => n + 60)}
+                className="px-5 py-2.5 bg-accent hover:brightness-110 text-paper text-sm font-semibold rounded"
+              >
+                Show more candidates ({filtered.length - visible.length} remaining)
+              </button>
+            </div>
+          )}
+          </>
         )}
 
         {candidates[0]?.source_url && (

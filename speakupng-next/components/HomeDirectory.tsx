@@ -395,28 +395,6 @@ export default function HomeDirectory() {
         )}
       </section>
 
-      {/* ── CIVIC INSIGHTS ── */}
-      <section className="border-t border-rule bg-paper-2">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <h2 className="text-2xl font-extrabold text-ink mb-1 font-display">Civic insights and public briefings</h2>
-          <p className="text-muted text-sm mb-8">Explanatory reporting and data guides connected to officials and public institutions.</p>
-          <div className="grid sm:grid-cols-3 gap-5">
-            {[
-              { kicker: 'Governance guides', title: 'Accountability frameworks and oversight methods', copy: 'Clear guides on statutory budget timelines, constitutional duties, and citizen petition channels.', href: '/blog', cta: 'Read guides' },
-              { kicker: 'Policy updates', title: 'Governance decisions and national policy monitoring', copy: 'Track legislative votes, executive orders, and agency compliance records as they develop.', href: '/news', cta: 'Read news coverage' },
-              { kicker: 'Editorial reviews', title: 'Contextual analysis on Nigerian public affairs', copy: 'Focused editorial summaries separating signal from noise across key governance sectors.', href: '/news?tab=editorial', cta: 'Read editorial review' },
-            ].map(({ kicker, title, copy, href, cta }) => (
-              <article key={kicker} className="bg-paper border border-rule rounded-2xl p-6">
-                <span className="text-xs font-semibold text-accent-light">{kicker}</span>
-                <h3 className="font-bold text-ink mt-2 mb-2 text-sm leading-snug font-display">{title}</h3>
-                <p className="text-muted text-xs leading-relaxed mb-4">{copy}</p>
-                <Link href={href} className="text-xs font-semibold text-accent-light hover:underline">{cta}</Link>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* Modals */}
       {activeModal === 'rate' && modalTarget && (
         <RatingModal

@@ -26,13 +26,23 @@ export async function generateMetadata({
   const rec = getCandidateById(id);
   if (!rec) return { title: 'Candidate not found' };
   const title = `${rec.candidate_name} — ${seatLabel(rec)} (${rec.party_code})`;
+  const hasBio = !!getTicketBios(rec.id).candidate;
+  const hasManifesto = !!getPartyManifesto(rec.party_code);
+  const extras = [
+    hasBio ? 'the verified biography' : null,
+    hasManifesto ? 'the party platform' : null,
+    'the full INEC record',
+  ].filter(Boolean).join(', ');
   const description = `${rec.candidate_name} is the ${rec.party} candidate for ${seatLabel(
     rec
-  )} in the 2027 elections. Read the verified biography, the party platform and the full INEC record before you vote.`;
+  )} in the 2027 elections. Read ${extras} before you vote.`;
+  const canonical = `https://evote.ng/candidate/${rec.id}`;
   return {
     title,
     description,
-    openGraph: { title, description, url: `https://evote.ng/candidate/${rec.id}` },
+    alternates: { canonical },
+    openGraph: { title, description, url: canonical, type: 'profile' },
+    twitter: { card: 'summary', title, description },
   };
 }
 
@@ -105,7 +115,7 @@ export default async function CandidateProfilePage({
   return (
     <div className="min-h-screen bg-paper text-ink">
       <div className="max-w-3xl mx-auto px-4 py-8">
-        <Link href="/candidates" className="text-sm text-accent-light hover:underline font-semibold">
+        <Link href={`/candidates?tab=${rec.type}`} className="text-sm text-accent-light hover:underline font-semibold">
           ← All 2027 candidates
         </Link>
 
@@ -129,6 +139,7 @@ export default async function CandidateProfilePage({
             </p>
           </div>
         </div>
+
 
         <div className="flex flex-wrap gap-3 mt-6">
           <Link
@@ -180,9 +191,9 @@ export default async function CandidateProfilePage({
             <BioBlock name={rec.candidate_name} bio={bios.candidate} />
           ) : (
             <p className="text-ink-2 leading-[1.85]">
-              A verified public biography for {rec.candidate_name} has not been published yet —
-              Evote does not invent life stories, so this section stays empty until a reliable
-              source exists. What is confirmed is the INEC record above: the party, the seat and
+              Evote has not verified a public biography for {rec.candidate_name} yet — we do
+              not invent life stories, so this section stays empty until a reliable source
+              can be checked against the INEC record. What is confirmed is the INEC record above: the party, the seat and
               the election date are facts you can rely on.
             </p>
           )}
@@ -196,7 +207,7 @@ export default async function CandidateProfilePage({
                 <BioBlock name={rec.running_mate} bio={bios.running_mate} />
               ) : (
                 <p className="text-ink-2 leading-relaxed">
-                  No verified public biography published yet for {rec.running_mate}.
+                  Evote has not verified a public biography for {rec.running_mate} yet.
                 </p>
               )}
             </div>
@@ -209,7 +220,7 @@ export default async function CandidateProfilePage({
           {manifesto ? (
             <div className="bg-paper-2 border border-rule rounded-2xl p-5">
               <div className="font-bold">
-                {rec.party} 2027 platform: {manifesto.title}
+                {rec.party} 2027 {rec.type === 'presidential' ? 'platform' : 'presidential platform'}: {manifesto.title}
               </div>
               <p className="text-ink-2 leading-relaxed mt-2">{manifesto.note}</p>
               {manifesto.points.length > 0 && (
@@ -243,7 +254,8 @@ export default async function CandidateProfilePage({
           ) : (
             <p className="text-ink-2 leading-[1.85]">
               {rec.party} has not published a 2027 manifesto document that Evote can verify, and{' '}
-              {rec.candidate_name} has not published a personal manifesto we can link to. When one
+              {rec.candidate_name}{' '}
+              has not published a personal manifesto we can link to. When one
               is published, it will appear here. Until then, judge this candidacy by the
               candidate&apos;s record and the party&apos;s past performance — not by promises
               nobody has written down.

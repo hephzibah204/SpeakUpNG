@@ -23,11 +23,13 @@ const RACE_LABELS: Record<RaceKey, string> = {
   assembly: 'State Assembly',
 };
 
-async function fetchRace(type: RaceKey, state?: string): Promise<Candidate[]> {
+async function fetchRace(type: RaceKey, state?: string, signal?: AbortSignal): Promise<Candidate[]> {
   const qs = new URLSearchParams({ type });
   if (state) qs.set('state', state);
-  const res = await fetch(`/api/election-candidates?${qs.toString()}`);
-  if (!res.ok) return [];
+  const res = await fetch(`/api/election-candidates?${qs.toString()}`, { signal });
+  // A failed load is not an empty ballot — throw so the page can show
+  // a designed retry state instead of "no candidates listed".
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const data = await res.json();
   return (data.candidates || []) as Candidate[];
 }
@@ -104,18 +106,25 @@ export default function MyBallotPage() {
   const [loading, setLoading] = useState(false);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState('');
+  const [loadError, setLoadError] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
   const cardRef = useRef<HTMLDivElement>(null);
 
   // Presidential list + the state list (from the senate dataset) on mount.
   useEffect(() => {
-    fetchRace('presidential').then(setPresidential).catch(() => setPresidential([]));
-    fetchRace('senate')
+    const controller = new AbortController();
+    setLoadError(false);
+    fetchRace('presidential', undefined, controller.signal)
+      .then(setPresidential)
+      .catch((err) => { if (err?.name !== 'AbortError') setLoadError(true); });
+    fetchRace('senate', undefined, controller.signal)
       .then((rows) => {
         const names = [...new Set(rows.map((r) => r.state || '').filter(Boolean))].sort();
         setStates(names);
       })
-      .catch(() => setStates([]));
-  }, []);
+      .catch((err) => { if (err?.name !== 'AbortError') setLoadError(true); });
+    return () => controller.abort();
+  }, [reloadKey]);
 
   // Per-state race data.
   useEffect(() => {
@@ -124,22 +133,31 @@ export default function MyBallotPage() {
       return;
     }
     setLoading(true);
+    setLoadError(false);
+    const controller = new AbortController();
     setSenateDistrict('');
     setRepsConstituency('');
     setAssemblyConstituency('');
     setPicks((prev) => ({ presidential: prev.presidential }));
     Promise.all([
-      fetchRace('governorship', state),
-      fetchRace('senate', state),
-      fetchRace('reps', state),
-      fetchRace('assembly', state),
+      fetchRace('governorship', state, controller.signal),
+      fetchRace('senate', state, controller.signal),
+      fetchRace('reps', state, controller.signal),
+      fetchRace('assembly', state, controller.signal),
     ])
       .then(([governorship, senate, reps, assembly]) => {
         setRaceData({ governorship, senate, reps, assembly });
       })
-      .catch(() => setRaceData({}))
-      .finally(() => setLoading(false));
-  }, [state]);
+      .catch((err) => {
+        if (err?.name === 'AbortError') return;
+        setRaceData({});
+        setLoadError(true);
+      })
+      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
+    // Rapid state switching: abort the previous state's requests so a
+    // slow response can't paint the wrong state's ballot.
+    return () => controller.abort();
+  }, [state, reloadKey]);
 
   const districtsOf = (rows?: Candidate[]) =>
     [...new Set((rows || []).map((r) => r.district || '').filter(Boolean))].sort();
@@ -178,7 +196,7 @@ export default function MyBallotPage() {
     const lines = cardPicks.map(
       (p) => `${p.office}: ${p.candidate.candidate_name} (${p.candidate.party_code})`
     );
-    return `My 2027 ballot on Evote.ng${state ? ` — ${state} State` : ''}:\n${lines.join('\n')}\n\nBuild yours: https://www.evote.ng/my-ballot`;
+    return `My 2027 ballot on Evote.ng${state ? ` — ${state} State` : ''}:\n${lines.join('\n')}\n\nBuild yours: https://evote.ng/my-ballot`;
   }, [cardPicks, state]);
 
   const handleDownload = async () => {
@@ -292,6 +310,21 @@ export default function MyBallotPage() {
         <div className="grid lg:grid-cols-[1fr_560px] gap-10 mt-4 items-start">
           {/* Step 2: pick your lineup */}
           <div>
+            {loadError && (
+              <div className="mt-8 rounded-2xl border border-red-500/30 bg-red-500/10 p-5 text-center">
+                <p className="font-bold text-white mb-1">Your ballot could not be loaded.</p>
+                <p className="text-sm text-zinc-300 mb-4">
+                  That is a loading problem on our side — not an empty ballot paper.
+                  Check your connection and try again.
+                </p>
+                <button
+                  onClick={() => setReloadKey(k => k + 1)}
+                  className="px-4 py-2 bg-[#00b368] hover:bg-[#00c977] text-black text-xs font-extrabold rounded-lg transition-colors"
+                >
+                  Retry
+                </button>
+              </div>
+            )}
             {renderRaceSection('presidential', presidential)}
             {state && !loading && (
               <>

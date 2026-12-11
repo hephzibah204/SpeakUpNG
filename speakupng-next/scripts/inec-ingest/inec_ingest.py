@@ -236,6 +236,22 @@ def parse_pdf(path, race, state_hint=None):
             # it sits on the column boundary and lands in the name range.
             toks = cur["name_tokens"]
             district_str = " ".join(cur.get("const_tokens", [])).strip()
+            # The numeral can also land MID-name when the name cell wraps
+            # (Ekiti Irepodun/Ifelodun II, 2026-12-10: every II candidate
+            # carried a bare "Ii" token and the two seats merged into
+            # one). A bare II..VI is never a name token (initials print
+            # as "I."), so pull it out wherever it sits; bare "I" is
+            # only trusted at the front.
+            bleed = [t for t in toks if t in ("II", "III", "IV", "V", "VI")]
+            if bleed and not re.search(r"\b(I|II|III|IV|V|VI)$", district_str) \
+                    and bleed[0] not in district_str.split():
+                cur["const_tokens"] = cur.get("const_tokens", []) + [bleed[0]]
+                district_str = " ".join(cur["const_tokens"]).strip()
+            if bleed:
+                cur["name_tokens"] = [t for t in toks
+                                      if t not in ("II", "III", "IV", "V", "VI")]
+                toks = cur["name_tokens"]
+                name = " ".join(toks).strip()
             if toks and toks[0] in ("I", "II", "III", "IV", "V", "VI"):
                 if toks[0] in district_str.split():
                     # district already carries this numeral (possibly

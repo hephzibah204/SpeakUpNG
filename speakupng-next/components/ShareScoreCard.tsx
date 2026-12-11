@@ -63,7 +63,7 @@ export function ShareScoreCard({ official, slug }: { official: ScoreCardOfficial
     official.photo_url ||
     `https://ui-avatars.com/api/?name=${encodeURIComponent(official.full_name)}&size=256&background=0B5D43&color=ffffff&bold=true&format=png`;
   const profilePath = `/official/${slug}`;
-  const shareText = `${official.full_name}${official.role ? ` (${official.role})` : ''} scores ${count ? avg.toFixed(1) + '/5' : '—'} from ${count} citizen review${count === 1 ? '' : 's'} on Evote.ng. Rate them yourself: https://www.evote.ng${profilePath}`;
+  const shareText = `${official.full_name}${official.role ? ` (${official.role})` : ''} scores ${count ? avg.toFixed(1) + '/5' : '—'} from ${count} citizen review${count === 1 ? '' : 's'} on Evote.ng. Rate them yourself: https://evote.ng${profilePath}`;
 
   const handleShare = async () => {
     if (!cardRef.current || busy) return;

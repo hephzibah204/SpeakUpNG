@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import PartyFlag, { getPartyColorHex } from '@/components/PartyFlag';
 import { getCandidatePhoto, getFallbackAvatar } from '@/lib/candidate-portraits';
@@ -40,6 +40,15 @@ interface Candidate {
   photo_url?: string;
 }
 
+/**
+ * A seat is state + district, never district alone: "Tudun Wada" is an
+ * Assembly constituency in both Kano and Kaduna, and keying on the name
+ * merged two different ballots into one list.
+ */
+function seatKey(state?: string, district?: string): string {
+  return `${state || ''}::${district || state || ''}`;
+}
+
 export default function Race2027Page() {
   const [activeTab, setActiveTab] = useState<RaceTier>('presidential');
   
@@ -71,10 +80,10 @@ export default function Race2027Page() {
 
   const [selectedFilterByTier, setSelectedFilterByTier] = useState<Record<string, string>>({
     governorship: 'Lagos',
-    senate: 'Lagos West',
-    reps: 'Eti-Osa Federal Constituency',
-    assembly: 'Agege I Constituency',
-    lga: 'Ikeja Local Government',
+    senate: 'Lagos::Lagos West',
+    reps: 'Lagos::Eti-Osa Federal Constituency',
+    assembly: 'Lagos::Agege I Constituency',
+    lga: 'Lagos::Ikeja Local Government',
   });
 
   const [userVotesByTier, setUserVotesByTier] = useState<Record<string, Record<string, string>>>({
@@ -88,6 +97,10 @@ export default function Race2027Page() {
   const [deviceHash, setDeviceHash] = useState<string>('');
   const [deviceLoaded, setDeviceLoaded] = useState<boolean>(false);
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
+  const [filterSearch, setFilterSearch] = useState('');
+  const [filterVisible, setFilterVisible] = useState(80);
   const [submittingVote, setSubmittingVote] = useState(false);
   const [toast, setToast] = useState<{ message: string; type: 'success' | 'error' } | null>(null);
 
@@ -120,6 +133,26 @@ export default function Race2027Page() {
       cancelled = true;
     };
   }, []);
+
+  // Race deep links: /elections/2027?tab=assembly lands on that race
+  // (homepage/directory vote links carry it); unknown tabs fall back
+  // to Presidential instead of breaking the page.
+  const tabHydrated = useRef(false);
+  useEffect(() => {
+    const t = new URLSearchParams(window.location.search).get('tab');
+    if (t && ['presidential', 'governorship', 'senate', 'reps', 'assembly', 'lga'].includes(t)) {
+      setActiveTab(t as RaceTier);
+    }
+    tabHydrated.current = true;
+  }, []);
+  useEffect(() => {
+    if (!tabHydrated.current) return;
+    const params = new URLSearchParams(window.location.search);
+    params.set('tab', activeTab);
+    window.history.replaceState(null, '', `${window.location.pathname}?${params.toString()}`);
+    setFilterSearch('');
+    setFilterVisible(80);
+  }, [activeTab]);
 
   const handleCopyLink = async (text: string) => {
     try {
@@ -210,9 +243,10 @@ export default function Race2027Page() {
   }, []);
 
   // Fetch candidates for current active race
-  const fetchCandidates = async (tier: RaceTier) => {
+  const fetchCandidates = async (tier: RaceTier, signal?: AbortSignal) => {
     try {
-      const res = await fetch(`/api/election-candidates?year=2027&type=${tier}`);
+      const res = await fetch(`/api/election-candidates?year=2027&type=${tier}`, { signal });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       const list = data.candidates || [];
       if (tier === 'presidential') {
@@ -222,43 +256,52 @@ export default function Race2027Page() {
         // Auto-select first available district/state if current selection is empty
         const keys = tier === 'governorship'
           ? Array.from(new Set(list.map((c: Candidate) => c.state || ''))).filter(Boolean).sort()
-          : Array.from(new Set(list.map((c: Candidate) => c.district || c.state || ''))).filter(Boolean).sort();
-        if (keys.length > 0 && !keys.includes(selectedFilterByTier[tier])) {
-          setSelectedFilterByTier((prev) => ({ ...prev, [tier]: String(keys[0]) }));
-        }
+          : Array.from(new Set(list.map((c: Candidate) => seatKey(c.state, c.district)))).sort();
+        setSelectedFilterByTier((prev) =>
+          keys.length > 0 && !keys.includes(prev[tier]) ? { ...prev, [tier]: String(keys[0]) } : prev
+        );
       }
-    } catch (err) {
+    } catch (err: any) {
+      if (err?.name === 'AbortError') return;
       console.error(`Failed to load ${tier} candidates:`, err);
+      setLoadError(true);
     }
   };
 
   // Fetch votes for active tab
-  const fetchVotes = () => {
+  const fetchVotes = (signal?: AbortSignal) => {
     setLoading(true);
     if (activeTab === 'presidential') {
-      fetch('/api/elections/2027')
-        .then((res) => res.json())
+      fetch('/api/elections/2027', { signal })
+        .then((res) => { if (!res.ok) throw new Error(`HTTP ${res.status}`); return res.json(); })
         .then((data) => {
           setTotals(data.totalVotes || []);
           setRegional(data.regionalBreakdowns || []);
         })
-        .catch(console.error)
-        .finally(() => setLoading(false));
+        .catch((err) => { if (err?.name !== 'AbortError') console.error(err); })
+        .finally(() => { if (!signal?.aborted) setLoading(false); });
     } else {
-      fetch(`/api/elections/2027/race?type=${activeTab}`)
-        .then((res) => res.json())
+      fetch(`/api/elections/2027/race?type=${activeTab}`, { signal })
+        .then((res) => { if (!res.ok) throw new Error(`HTTP ${res.status}`); return res.json(); })
         .then((data) => {
           setVotesByTier((prev) => ({ ...prev, [activeTab]: data.totalVotes || [] }));
         })
-        .catch(console.error)
-        .finally(() => setLoading(false));
+        .catch((err) => { if (err?.name !== 'AbortError') console.error(err); })
+        .finally(() => { if (!signal?.aborted) setLoading(false); });
     }
   };
 
+  // Rapid tab switching: abort the previous race's requests so a slow
+  // response can never overwrite the race now on screen, and only the
+  // current request may clear the loading state.
   useEffect(() => {
-    fetchCandidates(activeTab);
-    fetchVotes();
-  }, [activeTab]);
+    setLoadError(false);
+    const controller = new AbortController();
+    fetchCandidates(activeTab, controller.signal);
+    fetchVotes(controller.signal);
+    return () => controller.abort();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeTab, reloadKey]);
 
   // Handle Presidential Vote Submit
   const handleVoteSubmit = async () => {
@@ -338,7 +381,7 @@ export default function Race2027Page() {
       const data = await res.json().catch(() => null);
 
       if (res.ok) {
-        const filterKey = cand.tier === 'governorship' ? cand.state : (cand.district || cand.state);
+        const filterKey = cand.tier === 'governorship' ? cand.state : seatKey(cand.state, cand.district);
         setUserVotesByTier((prev) => {
           const nextTier = { ...prev[cand.tier], [filterKey]: cand.name };
           try {
@@ -411,27 +454,84 @@ export default function Race2027Page() {
   const currentList = activeTab === 'presidential' ? presidentialList : (candidatesByTier[activeTab] || []);
   const currentVotes = activeTab === 'presidential' ? totals : (votesByTier[activeTab] || []);
 
-  const availableFilters = activeTab === 'governorship'
-    ? Array.from(new Set(currentList.map((c) => c.state || ''))).filter(Boolean).sort()
-    : Array.from(new Set(currentList.map((c) => c.district || c.state || ''))).filter(Boolean).sort();
+  // Constituency options, memoised: Assembly alone is 9,802 rows /
+  // 994 seats — recomputing (and rendering) all of it on every render
+  // hangs phone browsers. Labels disambiguate same-named seats.
+  const availableFilters = useMemo(() => {
+    if (activeTab === 'governorship') {
+      return Array.from(new Set(currentList.map((c) => c.state || '')))
+        .filter(Boolean).sort()
+        .map((state) => ({ key: state, label: state, district: state }));
+    }
+    const byKey = new Map<string, { key: string; label: string; district: string }>();
+    const nameStates = new Map<string, Set<string>>();
+    for (const c of currentList) {
+      const district = c.district || c.state || '';
+      if (!district) continue;
+      if (!nameStates.has(district)) nameStates.set(district, new Set());
+      nameStates.get(district)!.add(c.state || '');
+    }
+    for (const c of currentList) {
+      const district = c.district || c.state || '';
+      if (!district) continue;
+      const key = seatKey(c.state, c.district);
+      if (!byKey.has(key)) {
+        const ambiguous = (nameStates.get(district)?.size || 0) > 1;
+        byKey.set(key, {
+          key,
+          district,
+          label: ambiguous ? `${district} — ${c.state}` : district,
+        });
+      }
+    }
+    return Array.from(byKey.values()).sort((a, b) => a.label.localeCompare(b.label));
+  }, [activeTab, currentList]);
 
-  const activeFilter = selectedFilterByTier[activeTab] || availableFilters[0] || '';
+  const activeFilterObj =
+    availableFilters.find((f) => f.key === selectedFilterByTier[activeTab]) || availableFilters[0];
+  const activeFilter = activeFilterObj?.key || '';
+  const activeFilterLabel = activeFilterObj?.label || '';
 
-  const activeContestants = activeTab === 'presidential'
+  const activeContestants = useMemo(() => activeTab === 'presidential'
     ? presidentialList
-    : currentList.filter((c) => (activeTab === 'governorship' ? c.state === activeFilter : (c.district || c.state) === activeFilter));
+    : currentList.filter((c) => (activeTab === 'governorship'
+        ? c.state === activeFilter
+        : seatKey(c.state, c.district) === activeFilter)),
+  [activeTab, presidentialList, currentList, activeFilter]);
 
   const totalTierVotes = currentVotes.reduce((acc, t) => acc + Number(t.vote_count), 0);
 
+  // Vote totals per seat, computed once — not re-filtered per sidebar row.
+  const votesBySeat = useMemo(() => {
+    const map = new Map<string, number>();
+    for (const t of votesByTier[activeTab] || []) {
+      const key = activeTab === 'governorship' ? t.state : seatKey(t.state, t.district);
+      map.set(key, (map.get(key) || 0) + Number(t.vote_count));
+    }
+    return map;
+  }, [votesByTier, activeTab]);
+
   const activeDistrictVotes = activeTab === 'presidential'
     ? totalTierVotes
-    : (votesByTier[activeTab] || [])
-        .filter((t) => (activeTab === 'governorship' ? t.state === activeFilter : (t.district || t.state) === activeFilter))
-        .reduce((acc, t) => acc + Number(t.vote_count), 0);
+    : votesBySeat.get(activeFilter) || 0;
 
+  // Older saved votes keyed on district name alone still count.
   const userVotedCandidate = activeTab === 'presidential'
     ? votedPresName
-    : userVotesByTier[activeTab]?.[activeFilter];
+    : userVotesByTier[activeTab]?.[activeFilter] ||
+      (activeFilterObj ? userVotesByTier[activeTab]?.[activeFilterObj.district] : undefined);
+
+  const visibleFilters = useMemo(() => {
+    const q = filterSearch.trim().toLowerCase();
+    const matches = q
+      ? availableFilters.filter((f) => f.label.toLowerCase().includes(q))
+      : availableFilters;
+    return matches.slice(0, filterVisible);
+  }, [availableFilters, filterSearch, filterVisible]);
+  const filterMatchCount = useMemo(() => {
+    const q = filterSearch.trim().toLowerCase();
+    return q ? availableFilters.filter((f) => f.label.toLowerCase().includes(q)).length : availableFilters.length;
+  }, [availableFilters, filterSearch]);
 
   const raceTitles: Record<RaceTier, { label: string; subtitle: string; filterLabel: string }> = {
     presidential: {
@@ -546,6 +646,7 @@ export default function Race2027Page() {
             return (
               <button
                 key={tier}
+                aria-pressed={isActive}
                 onClick={() => setActiveTab(tier)}
                 className={`pb-3 border-b-2 whitespace-nowrap transition-colors flex items-center gap-1.5 px-2 ${
                   isActive ? 'border-accent text-ink font-semibold' : 'border-transparent text-muted hover:text-ink'
@@ -560,8 +661,15 @@ export default function Race2027Page() {
           })}
         </div>
 
-        {/* Loading Indicator */}
-        {loading ? (
+        {loadError && !loading ? (
+          <div className="text-center py-20 bg-[#1d211b] border border-[#2c312a] rounded-xl text-zinc-400">
+            <p className="mb-2 font-bold text-white">This race could not be loaded.</p>
+            <p className="mb-4 text-sm">That is a loading problem on our side — not an empty ballot. Check your connection and try again.</p>
+            <button onClick={() => setReloadKey(k => k + 1)} className="px-4 py-2 bg-accent text-paper text-xs font-semibold rounded">
+              Retry
+            </button>
+          </div>
+        ) : loading ? (
           <div className="text-center py-20">
             <div className="inline-block animate-spin rounded-full h-10 w-10 border-b-2 border-[#00b368]"></div>
           </div>
@@ -592,7 +700,7 @@ export default function Race2027Page() {
                   <div className="flex flex-wrap items-center gap-2">
                     <a
                       href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
-                        `I just cast my mock vote for ${votedPresName} in Nigeria's 2027 Presidential General Election on evote.ng!\n\nSee who is currently leading the national polls and cast your ballot here: https://evote.ng/elections/2027`
+                        `I just cast my mock vote for ${votedPresName} in Nigeria's 2027 Presidential General Election on evote.ng!\n\nSee who is currently leading the national polls and cast your ballot here: https://evote.ng/elections/2027?tab=${activeTab}`
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -603,7 +711,7 @@ export default function Race2027Page() {
 
                     <a
                       href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(
-                        `I just cast my mock vote for ${votedPresName} in Nigeria's 2027 Presidential General Election on evote.ng!\n\nSee who is leading the national polls and vote your candidate: https://evote.ng/elections/2027 #Nigeria2027 #evoteNG`
+                        `I just cast my mock vote for ${votedPresName} in Nigeria's 2027 Presidential General Election on evote.ng!\n\nSee who is leading the national polls and vote your candidate: https://evote.ng/elections/2027?tab=${activeTab} #Nigeria2027 #evoteNG`
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -613,7 +721,7 @@ export default function Race2027Page() {
                     </a>
 
                     <button
-                      onClick={() => handleCopyLink('https://evote.ng/elections/2027')}
+                      onClick={() => handleCopyLink(`https://evote.ng/elections/2027?tab=${activeTab}`)}
                       className="inline-flex items-center gap-1 px-3 py-1.5 bg-zinc-800 hover:bg-zinc-700 border border-[#2c312a] text-zinc-300 text-xs font-bold rounded-lg transition-colors"
                     >
                       <span>{copied ? 'Copied' : 'Copy link'}</span>
@@ -806,18 +914,36 @@ export default function Race2027Page() {
               {availableFilters.length === 0 ? (
                 <div className="text-zinc-500 text-sm">No contestants found for this tier yet.</div>
               ) : (
+                <>
+                <input
+                  type="search"
+                  aria-label={`Search ${raceTitles[activeTab].filterLabel.toLowerCase()}`}
+                  placeholder="Search constituency…"
+                  value={filterSearch}
+                  onChange={(e) => { setFilterSearch(e.target.value); setFilterVisible(80); }}
+                  className="w-full px-3 py-2.5 border border-[#2c312a] rounded-lg bg-[#141714] text-[#f8f7f2] placeholder-zinc-500 focus:outline-none focus:border-[#00b368] text-sm"
+                />
+                {visibleFilters.length === 0 ? (
+                  <div className="text-zinc-400 text-sm py-4 text-center">
+                    <p className="mb-3">No constituency matches “{filterSearch}”.</p>
+                    <button onClick={() => setFilterSearch('')} className="px-3 py-1.5 bg-accent text-paper text-xs font-semibold rounded">
+                      Clear search
+                    </button>
+                  </div>
+                ) : (
                 <div className="flex flex-col gap-2">
-                  {availableFilters.map((filterKey) => {
-                    const isActive = filterKey === activeFilter;
-                    const votesMatch = (votesByTier[activeTab] || [])
-                      .filter((t) => (activeTab === 'governorship' ? t.state === filterKey : (t.district || t.state) === filterKey))
-                      .reduce((acc, t) => acc + Number(t.vote_count), 0);
-                    const hasVotedThisDistrict = !!userVotesByTier[activeTab]?.[filterKey];
-
+                  {visibleFilters.map((filter) => {
+                    const isActive = filter.key === activeFilter;
+                    const votesMatch = votesBySeat.get(filter.key) || 0;
+                    const hasVotedThisDistrict = !!(
+                      userVotesByTier[activeTab]?.[filter.key] ||
+                      userVotesByTier[activeTab]?.[filter.district]
+                    );
                     return (
                       <button
-                        key={filterKey}
-                        onClick={() => setSelectedFilterByTier((prev) => ({ ...prev, [activeTab]: filterKey }))}
+                        key={filter.key}
+                        aria-pressed={isActive}
+                        onClick={() => setSelectedFilterByTier((prev) => ({ ...prev, [activeTab]: filter.key }))}
                         className={`w-full text-left p-3 rounded-xl border text-xs font-bold flex justify-between items-center transition-all ${
                           isActive
                             ? 'bg-[#008751]/15 border-[#008751]/40 text-white shadow-sm'
@@ -825,7 +951,7 @@ export default function Race2027Page() {
                         }`}
                       >
                         <span className="flex items-center gap-2 truncate">
-                          <span className="truncate">{filterKey}</span>
+                          <span className="truncate">{filter.label}</span>
                           {hasVotedThisDistrict && (
                             <span className="w-1.5 h-1.5 rounded-full bg-[#00b368] flex-shrink-0" title="Voted in this race"></span>
                           )}
@@ -836,7 +962,17 @@ export default function Race2027Page() {
                       </button>
                     );
                   })}
+                  {visibleFilters.length < filterMatchCount && (
+                    <button
+                      onClick={() => setFilterVisible(n => n + 80)}
+                      className="w-full p-3 rounded-xl border border-[#2c312a] text-xs font-bold text-zinc-300 hover:border-[#00b368] hover:text-[#00b368] transition-colors"
+                    >
+                      Show more constituencies ({filterMatchCount - visibleFilters.length} remaining)
+                    </button>
+                  )}
                 </div>
+                )}
+                </>
               )}
             </div>
 
@@ -844,9 +980,9 @@ export default function Race2027Page() {
             <div className="lg:col-span-8 space-y-6">
               <div className="flex justify-between items-baseline border-b border-[#2c312a] pb-3">
                 <div>
-                  <h3 className="text-xl font-extrabold text-white">{activeFilter || 'Select Constituency'} Contestants</h3>
+                  <h3 className="text-xl font-extrabold text-white">{activeFilterLabel || 'Select Constituency'} Contestants</h3>
                   <span className="text-xs text-zinc-500">
-                    {activeDistrictVotes} total mock {activeDistrictVotes === 1 ? 'ballot' : 'ballots'} recorded in {activeFilter}
+                    {activeDistrictVotes} total mock {activeDistrictVotes === 1 ? 'ballot' : 'ballots'} recorded in {activeFilterLabel}
                   </span>
                 </div>
                 <span className="text-[10px] uppercase font-bold text-[#00b368] bg-[#008751]/10 border border-[#008751]/20 px-2.5 py-1 rounded-md">
@@ -860,15 +996,15 @@ export default function Race2027Page() {
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 text-xs text-[#00b368] font-bold">
                       <span className="w-5 h-5 rounded-full bg-[#008751]/20 flex items-center justify-center text-xs">✓</span>
-                      <span>You voted for <strong>{userVotedCandidate}</strong> in {activeFilter}.</span>
+                      <span>You voted for <strong>{userVotedCandidate}</strong> in {activeFilterLabel}.</span>
                     </div>
-                    <p className="text-[11px] text-zinc-400">Share with voters in {activeFilter} to boost your candidate:</p>
+                    <p className="text-[11px] text-zinc-400">Share with voters in {activeFilterLabel} to boost your candidate:</p>
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
                     <a
                       href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
-                        `I just cast my mock vote for ${userVotedCandidate} in the 2027 ${activeFilter} ${raceTitles[activeTab].label} election on evote.ng!\n\nSee who is leading and vote your candidate: https://evote.ng/elections/2027`
+                        `I just cast my mock vote for ${userVotedCandidate} in the 2027 ${activeFilterLabel} ${raceTitles[activeTab].label} election on evote.ng!\n\nSee who is leading and vote your candidate: https://evote.ng/elections/2027?tab=${activeTab}`
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -879,7 +1015,7 @@ export default function Race2027Page() {
 
                     <a
                       href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(
-                        `I just cast my mock vote for ${userVotedCandidate} in the 2027 ${activeFilter} ${raceTitles[activeTab].label} election on evote.ng!\n\nSee who is leading: https://evote.ng/elections/2027 #Nigeria2027`
+                        `I just cast my mock vote for ${userVotedCandidate} in the 2027 ${activeFilterLabel} ${raceTitles[activeTab].label} election on evote.ng!\n\nSee who is leading: https://evote.ng/elections/2027?tab=${activeTab} #Nigeria2027`
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
@@ -889,7 +1025,7 @@ export default function Race2027Page() {
                     </a>
 
                     <button
-                      onClick={() => handleCopyLink('https://evote.ng/elections/2027')}
+                      onClick={() => handleCopyLink(`https://evote.ng/elections/2027?tab=${activeTab}`)}
                       className="inline-flex items-center gap-1 px-3 py-1.5 bg-zinc-800 hover:bg-zinc-700 border border-[#2c312a] text-zinc-300 text-xs font-bold rounded-lg transition-colors"
                     >
                       <span>{copied ? 'Copied' : 'Copy link'}</span>
@@ -900,6 +1036,7 @@ export default function Race2027Page() {
                         setUserVotesByTier((prev) => {
                           const nextTier = { ...prev[activeTab] };
                           delete nextTier[activeFilter];
+                          if (activeFilterObj) delete nextTier[activeFilterObj.district];
                           try {
                             localStorage.setItem(`evote_voted_${activeTab}_2027`, JSON.stringify(nextTier));
                           } catch {}
@@ -1015,8 +1152,8 @@ export default function Race2027Page() {
                               tier: activeTab,
                               name: cand.candidate_name,
                               party: cand.party,
-                              state: cand.state || activeFilter,
-                              district: cand.district || activeFilter,
+                              state: cand.state || activeFilterObj?.district || '',
+                              district: cand.district || activeFilterObj?.district || '',
                               partyCode: cand.party_code,
                               photoUrl: photoSrc,
                             })}
@@ -1176,7 +1313,7 @@ export default function Race2027Page() {
               <div className="space-y-3">
                 <a
                   href={`https://api.whatsapp.com/send?text=${encodeURIComponent(
-                    `I just cast my mock vote for ${shareModal.name}${shareModal.party ? ` (${shareModal.party})` : ''} in Nigeria's 2027 ${shareModal.race} on evote.ng!\n\nSee who is leading the polls and cast your vote: https://evote.ng/elections/2027`
+                    `I just cast my mock vote for ${shareModal.name}${shareModal.party ? ` (${shareModal.party})` : ''} in Nigeria's 2027 ${shareModal.race} on evote.ng!\n\nSee who is leading the polls and cast your vote: https://evote.ng/elections/2027?tab=${activeTab}`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -1187,7 +1324,7 @@ export default function Race2027Page() {
 
                 <a
                   href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(
-                    `I just cast my mock vote for ${shareModal.name}${shareModal.party ? ` (${shareModal.party})` : ''} in Nigeria's 2027 ${shareModal.race} on evote.ng!\n\nSee who is leading the polls and cast your vote: https://evote.ng/elections/2027 #Nigeria2027 #evoteNG`
+                    `I just cast my mock vote for ${shareModal.name}${shareModal.party ? ` (${shareModal.party})` : ''} in Nigeria's 2027 ${shareModal.race} on evote.ng!\n\nSee who is leading the polls and cast your vote: https://evote.ng/elections/2027?tab=${activeTab} #Nigeria2027 #evoteNG`
                   )}`}
                   target="_blank"
                   rel="noopener noreferrer"
@@ -1197,7 +1334,7 @@ export default function Race2027Page() {
                 </a>
 
                 <button
-                  onClick={() => handleCopyLink('https://evote.ng/elections/2027')}
+                  onClick={() => handleCopyLink(`https://evote.ng/elections/2027?tab=${activeTab}`)}
                   className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-[#141714] border border-[#2c312a] hover:border-zinc-500 text-zinc-300 font-bold text-xs uppercase tracking-wider rounded-xl transition-all"
                 >
                   <span>{copied ? 'Link copied' : 'Copy share link'}</span>

@@ -31,26 +31,31 @@ const CANDIDATE_TOTAL =
 const RACES = [
   {
     name: 'Presidential',
+    tab: 'presidential',
     detail: `${INEC_2027_PRESIDENTIAL.length} tickets on the ballot`,
     note: 'Every candidate and running mate from INEC’s final list',
   },
   {
     name: 'Governorship',
+    tab: 'governorship',
     detail: `${governorshipData.length.toLocaleString()} tickets · 28 states`,
     note: 'The eight off-cycle states do not vote in 2027',
   },
   {
     name: 'Senate',
+    tab: 'senate',
     detail: `${senateData.length.toLocaleString()} candidates · 109 districts`,
     note: 'Three senatorial districts per state, plus the FCT',
   },
   {
     name: 'House of Representatives',
+    tab: 'reps',
     detail: `${repsData.length.toLocaleString()} candidates · 360 constituencies`,
     note: 'Every federal constituency, every party',
   },
   {
     name: 'State Assembly',
+    tab: 'assembly',
     detail: `${assemblyData.length.toLocaleString()} candidates · 35 states published`,
     note: 'Borno’s list has not been published by INEC yet',
   },
@@ -210,7 +215,7 @@ export default async function HomePage() {
             {RACES.map((r) => (
               <Link
                 key={r.name}
-                href="/elections/2027"
+                href={`/candidates?tab=${r.tab}`}
                 className="bg-paper border border-rule hover:border-accent rounded-2xl p-6 transition-colors"
               >
                 <h3 className="font-bold text-ink font-display">{r.name}</h3>

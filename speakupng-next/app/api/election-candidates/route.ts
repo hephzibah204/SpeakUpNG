@@ -90,17 +90,38 @@ function inec2027(type: string, state: string) {
   }
 }
 
-export async function GET(request: Request) {
-  try {
-    const { searchParams } = new URL(request.url);
-    const year = searchParams.get('year') || '2027';
-    const type = searchParams.get('type') || 'presidential';
-    const state = searchParams.get('state') || '';
+const KNOWN_TYPES = ['presidential', 'governorship', 'senate', 'reps', 'assembly', 'lga'];
 
-    if (year === '2027') {
+/**
+ * Honest error shape: { error: { code, message } } with a real HTTP
+ * status. A database failure must never masquerade as
+ * 200 { candidates: [] } — that reads to a voter as "nobody is
+ * contesting this seat". Messages stay plain and internal-free;
+ * the detail goes to the server log only.
+ */
+function errorResponse(status: number, code: string, message: string) {
+  return NextResponse.json({ error: { code, message } }, { status });
+}
+
+export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url);
+  const yearRaw = searchParams.get('year') || '2027';
+  const type = searchParams.get('type') || 'presidential';
+  const state = searchParams.get('state') || '';
+
+  if (!/^\d{4}$/.test(yearRaw)) {
+    return errorResponse(400, 'invalid_year', 'Choose a valid election year.');
+  }
+  if (!KNOWN_TYPES.includes(type)) {
+    return errorResponse(400, 'invalid_type', 'Choose a valid election race.');
+  }
+  const year = parseInt(yearRaw, 10);
+
+  try {
+    if (year === 2027) {
       const staticCandidates = inec2027(type, state);
       if (staticCandidates) {
-        return NextResponse.json({ candidates: staticCandidates });
+        return NextResponse.json({ candidates: staticCandidates, count: staticCandidates.length });
       }
     }
 
@@ -113,24 +134,30 @@ export async function GET(request: Request) {
       LEFT JOIN officials o ON ec.official_id = o.id OR LOWER(ec.candidate_name) = LOWER(o.full_name)
       WHERE ec.election_year = ? AND ec.election_type = ?
     `;
-    const params: unknown[] = [parseInt(year), type];
+    const params: unknown[] = [year, type];
     if (state) { sql += ' AND ec.state = ?'; params.push(state); }
     sql += ' ORDER BY ec.state ASC, ec.candidate_name ASC';
 
     try {
       const candidates = await queryAll(sql, params);
-      return NextResponse.json({ candidates });
-    } catch {
-      // Fallback in case table structure or joins fail
+      return NextResponse.json({ candidates, count: candidates.length });
+    } catch (joinError) {
+      // Fallback in case table structure or joins fail. If this also
+      // fails, the outer catch returns a real error — never empty 200.
+      console.error('election-candidates join query failed, trying plain query:', joinError);
       let fallbackSql = 'SELECT * FROM election_candidates WHERE election_year = ? AND election_type = ?';
-      const fallbackParams: unknown[] = [parseInt(year), type];
+      const fallbackParams: unknown[] = [year, type];
       if (state) { fallbackSql += ' AND state = ?'; fallbackParams.push(state); }
       fallbackSql += ' ORDER BY state ASC, candidate_name ASC';
       const fallbackCandidates = await queryAll(fallbackSql, fallbackParams);
-      return NextResponse.json({ candidates: fallbackCandidates });
+      return NextResponse.json({ candidates: fallbackCandidates, count: fallbackCandidates.length });
     }
-  } catch (error: any) {
+  } catch (error) {
     console.error('election-candidates error:', error);
-    return NextResponse.json({ candidates: [] });
+    return errorResponse(
+      503,
+      'candidates_unavailable',
+      'The candidate list could not be loaded right now. Please try again in a moment.'
+    );
   }
 }

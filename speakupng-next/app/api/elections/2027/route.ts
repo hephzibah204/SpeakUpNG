@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { queryAll, execute } from '@/lib/db';
 import { randomUUID } from 'crypto';
+import { canonicalPresidentialTicket } from '@/lib/election-vote-validation';
 import {
   accrueForElectionVote,
   ELECTION_2027_PRESIDENTIAL_REF_ID,

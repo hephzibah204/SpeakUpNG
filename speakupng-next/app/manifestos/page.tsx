@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { PARTY_MANIFESTOS_2027 } from '@/lib/party-manifestos';
 
 interface CostFeasibility {
   rating: string;
@@ -43,6 +44,7 @@ export default function ManifestosPage() {
   const [politicians, setPoliticians] = useState<Politician[]>([]);
   const [selectedId, setSelectedId] = useState<string>('');
   const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
 
   // Form State
   const [showForm, setShowForm] = useState(false);
@@ -55,15 +57,19 @@ export default function ManifestosPage() {
 
   const fetchManifestos = () => {
     setLoading(true);
+    setLoadError(false);
     fetch('/api/manifestos')
-      .then((res) => res.json())
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json();
+      })
       .then((data) => {
         setManifestos(data.manifestos || []);
         if (data.manifestos && data.manifestos.length > 0 && !selectedId) {
           setSelectedId(data.manifestos[0].id);
         }
       })
-      .catch(console.error)
+      .catch(() => setLoadError(true))
       .finally(() => setLoading(false));
   };
 
@@ -114,20 +120,7 @@ export default function ManifestosPage() {
     }
 
     setAnalyzing(true);
-    setAnalysisStatus('Connecting to the policy engine...');
-    
-    // Micro-status simulation for visual polish
-    const intervals = [
-      { msg: 'Extracting key political promises...', time: 2500 },
-      { msg: 'Evaluating budget feasibility and economic notes...', time: 6000 },
-      { msg: 'Cross-referencing implementation timelines & UN SDGs...', time: 10000 },
-    ];
-
-    intervals.forEach((step) => {
-      setTimeout(() => {
-        if (analyzing) setAnalysisStatus(step.msg);
-      }, step.time);
-    });
+    setAnalysisStatus('Analysing the manifesto text you pasted. This can take a minute.');
 
     try {
       const res = await fetch('/api/manifestos', {
@@ -182,6 +175,26 @@ export default function ManifestosPage() {
           )}
         </div>
 
+        <section className="mb-12">
+          <h2 className="text-2xl font-extrabold font-display text-white mb-2">Published 2027 party platforms</h2>
+          <p className="text-sm text-[#6b7163] mb-6">
+            The parties below have unveiled a 2027 platform Evote could verify. Parties not
+            listed here have not published one we can link to yet.
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            {Object.entries(PARTY_MANIFESTOS_2027).map(([code, m]) => (
+              <article key={code} className="bg-[#1d211b] border border-[#2c312a] rounded-2xl p-6">
+                <span className="text-[10px] font-black text-[#00b368] bg-[#008751]/10 border border-[#008751]/20 px-2 py-0.5 rounded">{code}</span>
+                <h3 className="font-bold text-white mt-3 mb-2 leading-snug">{m.title}</h3>
+                <p className="text-sm text-zinc-400 leading-relaxed">{m.note}</p>
+                <a href={m.url} target="_blank" rel="noopener noreferrer" className="inline-block mt-3 text-sm font-semibold text-[#00b368] hover:underline">
+                  {m.kind === 'document' ? 'Read the manifesto →' : 'Read the unveiling report →'}
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
+
         {loading ? (
           <div className="text-center py-20">
             <div className="inline-block animate-spin rounded-full h-10 w-10 border-b-2 border-[#00b368]"></div>
@@ -191,7 +204,7 @@ export default function ManifestosPage() {
           <div className="max-w-3xl mx-auto bg-[#1d211b] border border-[#2c312a] rounded-2xl p-6 sm:p-8 shadow-2xl space-y-6">
             <h3 className="text-xl font-black text-white">Paste Manifesto for AI Assessment</h3>
             <p className="text-xs text-zinc-400">
-              Paste the official manifesto of a candidate below. The text is analysed and returns feasibility ratings and UN SDG alignments. Treat the result as an AI reading of the document, not as a verified judgement.
+              Paste the official manifesto of a candidate below. It is analysed automatically and returned with feasibility ratings and UN SDG alignments. Treat the result as an AI reading of the document, not as a verified judgement.
             </p>
 
             <form onSubmit={handleFormSubmit} className="space-y-4">
@@ -250,9 +263,14 @@ export default function ManifestosPage() {
               )}
             </form>
           </div>
+        ) : loadError ? (
+          <div className="text-center py-20 bg-[#1d211b] border border-[#2c312a] rounded-xl">
+            <p className="text-zinc-400 mb-4">Saved manifesto analyses could not be loaded. The published 2027 party platforms above are unaffected.</p>
+            <button onClick={fetchManifestos} className="px-4 py-2 bg-[#008751] hover:bg-[#00b368] text-white text-xs font-bold rounded-lg">Retry</button>
+          </div>
         ) : manifestos.length === 0 ? (
           <div className="text-center py-20 bg-[#1d211b] border border-[#2c312a] rounded-xl">
-            <p className="text-zinc-550">No manifestos analyzed yet. Click "Analyze New Manifesto" to get started.</p>
+            <p className="text-zinc-550">No manifesto analyses saved yet. Click "Analyze New Manifesto" to run one.</p>
           </div>
         ) : (
           /* Main Dash View */
@@ -271,7 +289,7 @@ export default function ManifestosPage() {
                         : 'bg-[#141714] border-[#2c312a] hover:border-zinc-700 text-zinc-300'
                     }`}
                   >
-                    <div>
+                    <div className="min-w-0">
                       <h4 className="font-bold text-sm truncate">{m.politician_name}</h4>
                       <p className="text-[10px] text-zinc-550 mt-1 truncate">{m.title}</p>
                     </div>
