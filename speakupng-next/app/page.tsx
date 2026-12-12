@@ -9,6 +9,7 @@ import governorshipData from '@/lib/inec-2027/governorship.json';
 import senateData from '@/lib/inec-2027/senate.json';
 import repsData from '@/lib/inec-2027/reps.json';
 import assemblyData from '@/lib/inec-2027/assembly.json';
+import { DOSR_EVENT_AMOUNTS } from '@/lib/dosr/rules';
 
 export const dynamic = 'force-dynamic';
 
@@ -168,6 +169,33 @@ export default async function HomePage() {
           ))}
         </div>
       </div>
+
+
+      {/* ── VOTE & EARN (DOSR) ── */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12">
+        <div className="bg-paper-2 border border-rule rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center gap-6">
+          <div className="flex-1">
+            <p className="text-xs font-bold uppercase tracking-wider text-accent-light mb-2">Vote &amp; Earn</p>
+            <h2 className="text-2xl font-extrabold text-ink font-display mb-2">
+              Earn {DOSR_EVENT_AMOUNTS.poll_vote} DOSR for your first vote in each poll
+            </h2>
+            <p className="text-muted text-sm leading-relaxed max-w-2xl">
+              Vote in a poll and {DOSR_EVENT_AMOUNTS.poll_vote} DOSR is saved for you on this device.
+              You can change your vote at any time — DOSR is earned on your first vote in each poll only.
+              Ratings and poll votes are anonymous. Claiming your DOSR is optional and separate:
+              it uses your phone number, and your number is never attached to how you voted.
+            </p>
+          </div>
+          <div className="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0">
+            <Link href="/polls" className="px-6 py-3 bg-accent hover:bg-accent-light text-accent-ink font-bold rounded-xl transition-colors text-sm text-center focus-visible:outline-2 focus-visible:outline-focus active:translate-y-0.5">
+              Vote in a poll
+            </Link>
+            <Link href="/dashboard" className="px-6 py-3 border border-rule hover:border-accent-light text-ink hover:text-accent-light font-bold rounded-xl transition-colors text-sm text-center focus-visible:outline-2 focus-visible:outline-focus active:translate-y-0.5">
+              Claim your DOSR
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* ── PRESIDENTIAL TICKETS ── */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">

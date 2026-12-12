@@ -9,7 +9,16 @@ import { findAccountByPhone, normalizePhone } from '@/lib/user-accounts';
 
 export async function POST(request: Request) {
   try {
-    const { phone, password } = await request.json();
+    // Malformed/null/array bodies are 400, never 500.
+    if (Number(request.headers.get('content-length') ?? 0) > 64 * 1024) {
+      return NextResponse.json({ error: 'Request too large.' }, { status: 413 });
+    }
+    const body = await request.json().catch(() => null);
+    const phone = body && typeof body === 'object' ? body.phone : null;
+    const password = body && typeof body === 'object' ? body.password : null;
+    if (typeof phone !== 'string' || typeof password !== 'string') {
+      return NextResponse.json({ error: 'Invalid phone number or password.' }, { status: 400 });
+    }
     const normalized = normalizePhone(phone);
     if (!normalized || typeof password !== 'string') {
       return NextResponse.json({ error: 'Invalid phone number or password.' }, { status: 401 });

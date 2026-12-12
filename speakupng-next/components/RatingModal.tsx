@@ -193,7 +193,7 @@ export function RatingModal({ targetId, targetType, targetName, categoriesConfig
           )}
 
           <div style={{ fontSize: '0.78rem', color: 'var(--muted)', marginBottom: '1rem', textAlign: 'center' }}>
-            {isAnonymous ? 'All ratings are 100% anonymous. No personal data is stored.' : 'Your rating will be submitted with your name.'}
+            {isAnonymous ? 'This rating is submitted anonymously — no name or phone number is attached to it.' : 'Your rating will be submitted with your name.'}
           </div>
 
           <button className="submit-btn" disabled={!canSubmit} onClick={handleSubmit}>

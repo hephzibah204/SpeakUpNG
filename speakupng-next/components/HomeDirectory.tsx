@@ -94,6 +94,7 @@ export default function HomeDirectory() {
     const [sort, setSort] = useState('rating_count');
     const [page, setPage] = useState(1);
     const [loading, setLoading] = useState(true);
+    const [bestLoaded, setBestLoaded] = useState(false);
   
     const [activeModal, setActiveModal] = useState<'rate' | 'report' | null>(null);
     const [modalTarget, setModalTarget] = useState<{ id: string; type: 'official' | 'politician'; name: string } | null>(null);
@@ -111,15 +112,16 @@ export default function HomeDirectory() {
         .then(d => setFeaturedLeaders(d.officials || []))
         .catch(() => {});
   
-      fetch('/api/officials?sort=rating_avg_desc&limit=5&tier=all_officials&has_ratings=true')
-        .then(r => r.json())
-        .then(d => setBestOfficials(d.officials || []))
-        .catch(() => {});
-  
-      fetch('/api/officials?sort=rating_avg_desc&limit=5&tier=agency&has_ratings=true')
-        .then(r => r.json())
-        .then(d => setBestAgencies(d.officials || []))
-        .catch(() => {});
+      // "No rated entries yet" may only render after these settle —
+      // at first paint it would contradict the live ratings count.
+      Promise.allSettled([
+        fetch('/api/officials?sort=rating_avg_desc&limit=5&tier=all_officials&has_ratings=true')
+          .then(r => r.json())
+          .then(d => setBestOfficials(d.officials || [])),
+        fetch('/api/officials?sort=rating_avg_desc&limit=5&tier=agency&has_ratings=true')
+          .then(r => r.json())
+          .then(d => setBestAgencies(d.officials || [])),
+      ]).then(() => setBestLoaded(true));
   
       fetch('/api/politicians?limit=6')
         .then(r => r.json())
@@ -162,7 +164,9 @@ export default function HomeDirectory() {
           ].map(({ title, items }) => (
             <div key={title} className="bg-paper-2 border border-rule rounded-2xl p-5">
               <h3 className="font-bold text-ink text-sm mb-4 font-display">{title}</h3>
-              {items.length === 0 ? (
+              {!bestLoaded ? (
+                <p className="text-muted text-sm" aria-busy="true">Loading rated entries…</p>
+              ) : items.length === 0 ? (
                 <p className="text-muted text-sm">No rated entries recorded yet.</p>
               ) : (
                 <div className="space-y-2">
@@ -307,7 +311,7 @@ export default function HomeDirectory() {
             <option value="rating_avg_asc">Lowest score</option>
             <option value="name">Alphabetical</option>
           </select>
-          <span className="text-xs text-muted font-semibold tabular-nums">{totalOfficials} officials listed</span>
+          <span className="text-xs text-muted font-semibold tabular-nums">{loading && totalOfficials === 0 ? 'Loading officials…' : `${totalOfficials} officials listed`}</span>
         </div>
 
         {/* Officials grid */}

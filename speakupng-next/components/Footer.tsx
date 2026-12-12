@@ -7,8 +7,8 @@ export function Footer() {
             <h3 className="font-extrabold text-white mb-3 text-lg">evote.ng</h3>
             <p className="text-sm text-[#6b7163] leading-relaxed">
               Nigerian Civic Accountability Platform.<br />
-              All submissions are 100% anonymous.<br />
-              No personal data collected.
+              Ratings and poll votes are anonymous.<br />
+              Claiming DOSR is optional and uses your phone number — kept separate from your votes.
             </p>
           </div>
 

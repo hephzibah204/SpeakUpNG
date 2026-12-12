@@ -5,7 +5,7 @@ export default function PrivacyPolicyPage() {
     <div className="min-h-screen bg-[#141714] text-[#f8f7f2] font-sans pb-16">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <h1 className="text-4xl font-extrabold text-white mb-6">Privacy Policy</h1>
-        <p className="text-sm text-[#6b7163] mb-8">Last Updated: July 7, 2026</p>
+        <p className="text-sm text-[#6b7163] mb-8">Last Updated: December 12, 2026</p>
 
         <div className="space-y-6 text-sm text-zinc-300 leading-relaxed">
           <section className="space-y-3">
@@ -18,7 +18,10 @@ export default function PrivacyPolicyPage() {
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-white">2. Information Collection</h2>
             <p>
-              evote.ng is designed as an anonymous civic accountability platform. We do not require or collect personal identifying information (such as your real name, email, or physical address) to access rankings, DNA scores, or to submit reviews. 
+              evote.ng is designed as an anonymous civic accountability platform. We do not require or collect personal identifying information (such as your real name, email, or physical address) to access rankings, DNA scores, vote in polls, or to submit reviews.
+            </p>
+            <p>
+              One optional exception: if you choose to claim DOSR you have earned, you create an account with your phone number, and your DOSR is credited to that number. Claiming is always your choice — you can vote and rate without an account, and your phone number is never attached to how you voted or rated.
             </p>
             <p>
               Our verification systems (e.g. for mock elections or fact checking) use locally computed device fingerprints and anonymous hashes to prevent coordinated bot manipulation.
@@ -38,7 +41,7 @@ export default function PrivacyPolicyPage() {
           <section className="space-y-3">
             <h2 className="text-xl font-bold text-white">4. Data Security</h2>
             <p>
-              All submissions, ratings, and signatures are stored securely on encrypted server databases. Since we do not collect personal identify records, your participation across the platform remains strictly decoupled from your real-world identity.
+              All submissions, ratings, and signatures are stored securely on encrypted server databases. Ratings and poll votes are stored without your name or phone number, so how you voted or rated stays decoupled from your real-world identity — including from any DOSR account you choose to create.
             </p>
           </section>
 
