@@ -65,7 +65,6 @@ const MENU: NavCategory[] = [
     items: [
       { href: '/news', label: 'News', desc: 'Latest governance updates' },
       { href: '/blog', label: 'Blog', desc: 'In-depth civic articles' },
-      { href: '/admin/blog', label: 'Blog Admin', desc: 'Admin posts & SEO editor' },
       { href: '/media', label: 'Media & Data', desc: 'Open data downloads' },
       { href: '/learn', label: 'Learn', desc: 'Civic education hub' },
     ]
@@ -95,7 +94,11 @@ export function Navbar() {
           href="/"
           className="flex items-center gap-2 flex-shrink-0 mr-8 focus-visible:outline-2 focus-visible:outline-focus focus-visible:outline-offset-2 rounded-lg"
         >
-          <img src="/images/logo.png" alt="evote.ng" className="h-10 w-auto object-contain" />
+          {/* Logo lockup is navy/green on white; on the dark bar it
+              needs its white ground or the brand disappears. */}
+          <span className="inline-flex items-center rounded-lg bg-white px-2 py-1">
+            <img src="/images/logo.png" alt="evote.ng" className="h-8 w-auto object-contain" />
+          </span>
         </Link>
 
         {/* Desktop Mega Menu */}
